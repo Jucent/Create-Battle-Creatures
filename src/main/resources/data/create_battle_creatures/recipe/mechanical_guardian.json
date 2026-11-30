@@ -1,0 +1,23 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " NEN   ",
+    "BPEPB  ",
+    "BPHPTSS",
+    "BPEPB S",
+    " NEN   "
+  ],
+  "key": {
+    "B": { "item": "create:brass_casing" },
+    "E": { "item": "create:electron_tube" },
+    "H": { "item": "minecraft:heart_of_the_sea" },
+    "N": { "item": "create:nixie_tube" },
+    "P": { "item": "create:brass_sheet" },
+    "S": { "item": "minecraft:prismarine_shard" },
+    "T": { "item": "create:precision_mechanism" }
+  },
+  "result": { "id": "create_battle_creatures:mechanical_guardian", "count": 1 },
+  "accept_mirrored": false,
+  "show_notification": false
+}

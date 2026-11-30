@@ -1,0 +1,16 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": ["L C L", "LGEGL", " AMA ", "  A  "],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "C": { "item": "create:copper_sheet" },
+    "A": { "item": "create:andesite_alloy" },
+    "G": { "item": "minecraft:tinted_glass" },
+    "E": { "item": "create:electron_tube" },
+    "M": { "item": "create:precision_mechanism" }
+  },
+  "result": { "id": "create_battle_creatures:recon_bat", "count": 1 },
+  "accept_mirrored": false,
+  "show_notification": false
+}

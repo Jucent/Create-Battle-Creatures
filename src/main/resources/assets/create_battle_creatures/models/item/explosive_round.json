@@ -1,0 +1,6 @@
+{
+  "textures": {
+    "layer0": "create_battle_creatures:item/explosive_round"
+  },
+  "parent": "minecraft:item/generated"
+}

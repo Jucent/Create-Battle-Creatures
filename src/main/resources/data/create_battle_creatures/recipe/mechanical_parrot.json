@@ -1,0 +1,17 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": ["  EB", " FMB", "WFAA", "  T "],
+  "key": {
+    "E": { "item": "create:electron_tube" },
+    "B": { "item": "create:brass_sheet" },
+    "F": { "item": "minecraft:feather" },
+    "M": { "item": "create:precision_mechanism" },
+    "W": { "item": "create:propeller" },
+    "A": { "item": "create:andesite_alloy" },
+    "T": { "item": "create:shaft" }
+  },
+  "result": { "id": "create_battle_creatures:mechanical_parrot", "count": 1 },
+  "accept_mirrored": false,
+  "show_notification": false
+}

@@ -1,0 +1,15 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": ["   E   ", "  ABA  ", "APBMBPA", "  AMA  ", "   A   "],
+  "key": {
+    "E": { "item": "create:electron_tube" },
+    "A": { "item": "create:andesite_alloy" },
+    "B": { "item": "create:brass_sheet" },
+    "P": { "item": "minecraft:phantom_membrane" },
+    "M": { "item": "create:precision_mechanism" }
+  },
+  "result": { "id": "create_battle_creatures:mechanical_phantom", "count": 1 },
+  "accept_mirrored": false,
+  "show_notification": false
+}

@@ -1,0 +1,14 @@
+{
+  "guardian_charge": {
+    "subtitle": "subtitles.create_battle_creatures.guardian_charge",
+    "sounds": [{"name": "minecraft:block/beacon/ambient", "attenuation_distance": 48}]
+  },
+  "guardian_laser_fire": {
+    "subtitle": "subtitles.create_battle_creatures.guardian_laser_fire",
+    "sounds": [{"name": "minecraft:block/beacon/activate", "attenuation_distance": 48}]
+  },
+  "guardian_laser_impact": {
+    "subtitle": "subtitles.create_battle_creatures.guardian_laser_impact",
+    "sounds": [{"name": "minecraft:block/beacon/power1", "attenuation_distance": 48}]
+  }
+}

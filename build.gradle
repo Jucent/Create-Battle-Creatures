@@ -1,0 +1,84 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = '1.0.0-beta.20'
+group = 'net.jucent.createbattlecreatures'
+
+base {
+    archivesName = 'create-battle-creatures'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = 'https://api.modrinth.com/maven' }
+        }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+neoForge {
+    version = '21.1.233'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        create_battle_creatures { sourceSet sourceSets.main }
+    }
+}
+
+configurations {
+    embeddedCompile {
+        transitive = false
+    }
+}
+
+def createDependency = 'maven.modrinth:create:UjX6dr61'
+def sableDependency = 'maven.modrinth:sable:fg9dTRz9'
+def embeddedDirectory = layout.buildDirectory.dir('embedded-compile')
+
+def extractEmbeddedCompile = tasks.register('extractEmbeddedCompile', Sync) {
+    from({ configurations.embeddedCompile.collect { zipTree(it) } }) {
+        include 'META-INF/jarjar/*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into embeddedDirectory
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+dependencies {
+    implementation(createDependency) { transitive = false }
+    compileOnly('maven.modrinth:jei:vlNHlgS9') { transitive = false }
+    compileOnly('maven.modrinth:jade:eYz2YBGT') { transitive = false }
+    compileOnly('maven.modrinth:curios:8lywiRts') { transitive = false }
+    compileOnly(sableDependency) { transitive = false }
+    embeddedCompile(createDependency)
+    embeddedCompile(sableDependency)
+    compileOnly files(provider { fileTree(embeddedDirectory) { include '*.jar' } }).builtBy(extractEmbeddedCompile)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.debug = false
+    options.compilerArgs.add('-proc:none')
+}
+
+tasks.named('processResources') {
+    inputs.property 'modVersion', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(modVersion: project.version)
+    }
+}
+
+tasks.named('jar') {
+    from('LICENSE') { into 'META-INF' }
+    manifest { attributes 'Implementation-Version': project.version }
+}

@@ -1,0 +1,974 @@
+{
+  "materials": [
+    {
+      "name": "create:block/packager_details.png",
+      "resource": "create:block/packager_details",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "name": "create:block/packager_frame.png",
+      "resource": "create_battle_creatures:entity/transport/transport_station_1",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "name": "create:block/packager_horizontal_unpowered.png",
+      "resource": "create:block/packager_horizontal_unpowered",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "name": "create:block/packager_iris_closed.png",
+      "resource": "create:block/packager_iris_closed",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create:block/packager_particle_dock.png",
+      "resource": "create_battle_creatures:entity/transport/transport_station_4",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create:block/packager_horizontal_powered.png",
+      "resource": "create:block/packager_horizontal_powered",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "name": "vault_front_small_dock.png [reference].png",
+      "resource": "create_battle_creatures:entity/transport/transport_station_6",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "funnel_closed.png",
+      "resource": "create:block/funnel/funnel_closed",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "funnel_open.png",
+      "resource": "create:block/funnel/funnel_open",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "depot_top.png",
+      "resource": "create:block/depot_top",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_front_small.png",
+      "resource": "create:block/vault/vault_front_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "framed_glass.png",
+      "resource": "create:block/palettes/framed_glass",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/vault/vault_front_small_dock_unpowered.png [reference]",
+      "resource": "create_battle_creatures:entity/transport/transport_station_12",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_top_small.png",
+      "resource": "create:block/vault/vault_top_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_side_small.png",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "port2.png",
+      "resource": "create:block/port2",
+      "size": [
+        32,
+        32
+      ]
+    },
+    {
+      "name": "create/block/brass_block.png [reference]",
+      "resource": "create:block/brass_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/industrial_iron_block.png [reference]",
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/copper/copper_shingles.png [reference]",
+      "resource": "create:block/copper/copper_shingles",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/copper/oxidized_copper_shingles.png [reference]",
+      "resource": "create:block/copper/oxidized_copper_shingles",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/vault/vault_side_small.png [reference]",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/railway_casing_side.png [reference]",
+      "resource": "create:block/railway_casing_side",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "head",
+      "resource": "create_battle_creatures:entity/transport/transport_station_22",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "head_ft",
+      "resource": "create_battle_creatures:entity/transport/transport_station_23",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "body",
+      "resource": "create_battle_creatures:entity/transport/transport_station_24",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "headhat",
+      "resource": "create_battle_creatures:entity/transport/transport_station_25",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "back",
+      "resource": "create_battle_creatures:entity/transport/transport_station_26",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/industrial_iron_block.png [reference]",
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/copper/copper_shingles.png [reference]",
+      "resource": "create:block/copper/copper_shingles",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/vault/vault_side_small.png [reference]",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/andesite_casing.png [reference]",
+      "resource": "create:block/andesite_casing",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "空白",
+      "resource": "create:particle/soul_base_7",
+      "size": [
+        16,
+        16
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "name": "station_body_运输站固定结构",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "frame_interior",
+          "from": [
+            0.1,
+            0.1,
+            15.9
+          ],
+          "to": [
+            15.9,
+            15.9,
+            0.1
+          ],
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                16,
+                16,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                16,
+                16,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                16,
+                16,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                16,
+                16,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                16,
+                16,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 180
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                16,
+                16,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 180
+            }
+          }
+        },
+        {
+          "name": "frame",
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            16,
+            16
+          ],
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_4",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_12",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/transport/transport_station_12",
+              "on": "create_battle_creatures:entity/transport/transport_station_6",
+              "kind": "transport_mode"
+            },
+            "south": {
+              "texture": "create:block/vault/vault_front_small",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_12",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/transport/transport_station_12",
+              "on": "create_battle_creatures:entity/transport/transport_station_6",
+              "kind": "transport_mode"
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/transport/transport_station_1",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 180
+            },
+            "down": {
+              "texture": "create:block/port2",
+              "uv": [
+                16,
+                16,
+                32,
+                32
+              ],
+              "size": [
+                32,
+                32
+              ],
+              "rotation": 180
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            1,
+            1,
+            1
+          ],
+          "to": [
+            15,
+            2,
+            15
+          ],
+          "origin": [
+            6,
+            0,
+            6
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/vault/vault_front_small",
+              "uv": [
+                1,
+                0,
+                15,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/vault/vault_front_small",
+              "uv": [
+                1,
+                0,
+                15,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/vault/vault_front_small",
+              "uv": [
+                1,
+                0,
+                15,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/vault/vault_front_small",
+              "uv": [
+                1,
+                0,
+                15,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                1,
+                0,
+                15,
+                14
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/vault/vault_front_small",
+              "uv": [
+                1,
+                1,
+                15,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            1,
+            2,
+            1
+          ],
+          "to": [
+            15,
+            15,
+            15
+          ],
+          "origin": [
+            14,
+            8,
+            8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:particle/soul_base_7",
+              "uv": [
+                2,
+                3,
+                16,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/vault/vault_side_small",
+              "uv": [
+                0,
+                1,
+                14,
+                14
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/vault/vault_side_small",
+              "uv": [
+                0,
+                1,
+                14,
+                14
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/vault/vault_side_small",
+              "uv": [
+                0,
+                1,
+                14,
+                14
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:particle/soul_base_7",
+              "uv": [
+                1,
+                2,
+                15,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:particle/soul_base_7",
+              "uv": [
+                1,
+                2,
+                15,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "station_hatch_left_内翻顶盖",
+      "origin": [
+        2,
+        15.5,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "demo_hatch_left",
+          "from": [
+            2,
+            15.5,
+            2
+          ],
+          "to": [
+            8,
+            16,
+            14
+          ],
+          "origin": [
+            2,
+            15.5,
+            8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                8,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                14,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                8,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                14,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/funnel/funnel_closed",
+              "uv": [
+                3,
+                3,
+                8,
+                13
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/funnel/funnel_closed",
+              "on": "create:block/funnel/funnel_open",
+              "kind": "transport_door"
+            },
+            "down": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                1,
+                8,
+                13
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "station_hatch_right_内翻顶盖",
+      "origin": [
+        14,
+        15.5,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "demo_hatch_right",
+          "from": [
+            8,
+            15.5,
+            2
+          ],
+          "to": [
+            14,
+            16,
+            14
+          ],
+          "origin": [
+            14,
+            15.5,
+            8
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                8,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                14,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                8,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                2,
+                0,
+                14,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/funnel/funnel_closed",
+              "uv": [
+                8,
+                3,
+                13,
+                13
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/funnel/funnel_closed",
+              "on": "create:block/funnel/funnel_open",
+              "kind": "transport_door"
+            },
+            "down": {
+              "texture": "create:block/depot_top",
+              "uv": [
+                8,
+                1,
+                14,
+                13
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "hatClearance": 0
+}

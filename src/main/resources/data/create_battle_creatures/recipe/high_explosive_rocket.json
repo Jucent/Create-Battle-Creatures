@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" T ", "ICI", " G "],
+  "key": {
+    "T": { "item": "minecraft:tnt" },
+    "C": { "item": "create:copper_sheet" },
+    "I": { "item": "minecraft:paper" },
+    "G": { "item": "minecraft:gunpowder" }
+  },
+  "result": { "id": "create_battle_creatures:high_explosive_rocket", "count": 4 }
+}

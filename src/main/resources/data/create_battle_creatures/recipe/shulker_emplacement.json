@@ -1,0 +1,43 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": [
+    " SSS ",
+    "SBPBS",
+    "BREEB",
+    "IBVPI",
+    " ICI "
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:chute"
+    },
+    "E": {
+      "item": "create:electron_tube"
+    },
+    "I": {
+      "item": "minecraft:iron_block"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "R": {
+      "item": "create_battle_creatures:bee_gun_component"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    },
+    "V": {
+      "item": "create:item_vault"
+    }
+  },
+  "result": {
+    "id": "create_battle_creatures:shulker_emplacement",
+    "count": 1
+  },
+  "accept_mirrored": false,
+  "show_notification": false
+}

@@ -1,0 +1,16 @@
+{
+  "type": "create:mechanical_crafting",
+  "category": "misc",
+  "pattern": ["  G  ", "WBTBW", " BMB ", "  A  "],
+  "key": {
+    "G": { "item": "create:electron_tube" },
+    "W": { "item": "create:propeller" },
+    "B": { "item": "create:brass_sheet" },
+    "T": { "item": "minecraft:honeycomb" },
+    "M": { "item": "create:precision_mechanism" },
+    "A": { "item": "create:andesite_alloy" }
+  },
+  "result": { "id": "create_battle_creatures:mechanical_bee", "count": 1 },
+  "accept_mirrored": false,
+  "show_notification": false
+}

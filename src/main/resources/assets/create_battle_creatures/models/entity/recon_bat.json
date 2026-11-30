@@ -1,0 +1,3811 @@
+{
+  "materials": [
+    {
+      "name": "industrial_iron_block.png",
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "industrial_iron_block_top.png",
+      "resource": "create:block/industrial_iron_block_top",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "brass_block.png",
+      "resource": "create:block/brass_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "andesite_casing.png",
+      "resource": "create:block/andesite_casing",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "canvas_black.png",
+      "resource": "create:block/sail/canvas_black",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "rose_quartz_lamp.png",
+      "resource": "create:block/rose_quartz_lamp",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "rose_quartz_lamp_powered.png",
+      "resource": "create:block/rose_quartz_lamp_powered",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "funnel_closed.png",
+      "resource": "create:block/funnel_closed",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "funnel_open.png",
+      "resource": "create:block/funnel/funnel_open",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_side_small.png",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "ear",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_10",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "ear2",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_11",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "antenna",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_12",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "back",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_13",
+      "size": [
+        16,
+        16
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "name": "body 机身",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "短机身",
+          "from": [
+            5,
+            6,
+            5
+          ],
+          "to": [
+            11,
+            11,
+            12
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                7,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                7,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "背部黄铜盖",
+          "from": [
+            5,
+            11,
+            6
+          ],
+          "to": [
+            11,
+            12,
+            11
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_13",
+              "uv": [
+                0,
+                5,
+                6,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_13",
+              "uv": [
+                0,
+                6,
+                5,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_13",
+              "uv": [
+                0,
+                5,
+                6,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_13",
+              "uv": [
+                0,
+                6,
+                5,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_13",
+              "uv": [
+                0,
+                0,
+                6,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_13",
+              "uv": [
+                0,
+                0,
+                6,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "天线",
+          "from": [
+            3,
+            15,
+            6
+          ],
+          "to": [
+            9,
+            15,
+            12
+          ],
+          "origin": [
+            7,
+            15,
+            9
+          ],
+          "rotation": [
+            -90,
+            0,
+            180
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_12",
+              "uv": [
+                4,
+                0,
+                10,
+                0
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_12",
+              "uv": [
+                5,
+                0,
+                10,
+                0
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_12",
+              "uv": [
+                4,
+                0,
+                10,
+                0
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_12",
+              "uv": [
+                4,
+                10,
+                9,
+                10
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_12",
+              "uv": [
+                0,
+                0,
+                10,
+                10
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_12",
+              "uv": [
+                0,
+                10,
+                10,
+                0
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "尾部",
+          "from": [
+            7,
+            7,
+            12
+          ],
+          "to": [
+            9,
+            9,
+            14
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "head 侦察头",
+      "origin": [
+        8,
+        10,
+        5
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "头部",
+          "from": [
+            5,
+            8,
+            1
+          ],
+          "to": [
+            11,
+            13,
+            5
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                4,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                4,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左感应镜",
+          "from": [
+            5,
+            10,
+            0.5
+          ],
+          "to": [
+            7,
+            12,
+            1
+          ],
+          "origin": [
+            0,
+            0,
+            0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "east": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                7,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "south": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "west": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                7,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "up": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "down": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            }
+          }
+        },
+        {
+          "name": "右感应镜",
+          "from": [
+            9,
+            10,
+            0.5
+          ],
+          "to": [
+            11,
+            12,
+            1
+          ],
+          "origin": [
+            0,
+            0,
+            0.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "east": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                7,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "south": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "west": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                7,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "up": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            },
+            "down": {
+              "texture": "create:block/rose_quartz_lamp_powered",
+              "uv": [
+                6,
+                6,
+                8,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create:block/rose_quartz_lamp",
+              "on": "create:block/rose_quartz_lamp_powered",
+              "kind": "lamp"
+            }
+          }
+        },
+        {
+          "name": "左耳壳",
+          "from": [
+            4,
+            13,
+            2
+          ],
+          "to": [
+            7,
+            15,
+            3
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                4,
+                4,
+                1,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                5,
+                4,
+                4,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                8,
+                4,
+                5,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                1,
+                4,
+                0,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                1,
+                4,
+                4,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                4,
+                3,
+                7,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左耳壳",
+          "from": [
+            5,
+            15,
+            2
+          ],
+          "to": [
+            7,
+            16,
+            3
+          ],
+          "origin": [
+            0,
+            2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                1,
+                1,
+                3,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                4,
+                1,
+                6,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                3,
+                1,
+                4,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                3,
+                1,
+                1,
+                0
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                5,
+                0,
+                3,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右耳壳",
+          "from": [
+            9,
+            15,
+            2
+          ],
+          "to": [
+            11,
+            16,
+            3
+          ],
+          "origin": [
+            4,
+            2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                1,
+                1,
+                3,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                0,
+                1,
+                1,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                4,
+                1,
+                6,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                3,
+                1,
+                4,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                3,
+                1,
+                1,
+                0
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_11",
+              "uv": [
+                5,
+                0,
+                3,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右耳壳",
+          "from": [
+            11,
+            12,
+            2
+          ],
+          "to": [
+            12,
+            13,
+            3
+          ],
+          "origin": [
+            5,
+            -1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左耳壳",
+          "from": [
+            4,
+            12,
+            2
+          ],
+          "to": [
+            5,
+            13,
+            3
+          ],
+          "origin": [
+            -2,
+            -1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左耳内",
+          "from": [
+            5,
+            13,
+            1.75
+          ],
+          "to": [
+            7,
+            15,
+            2
+          ],
+          "origin": [
+            0,
+            -1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                3,
+                3,
+                5,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                4.25,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                6,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                4.25,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                6,
+                4.25
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                6,
+                4.25
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右耳壳",
+          "from": [
+            9,
+            13,
+            2
+          ],
+          "to": [
+            12,
+            15,
+            3
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                1,
+                4,
+                4,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                0,
+                4,
+                1,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                5,
+                4,
+                8,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                4,
+                4,
+                5,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                4,
+                4,
+                1,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/recon_bat/material_10",
+              "uv": [
+                7,
+                3,
+                4,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右耳内",
+          "from": [
+            9,
+            13,
+            1.75
+          ],
+          "to": [
+            11,
+            15,
+            2
+          ],
+          "origin": [
+            0,
+            -1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                3,
+                6,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                4.25,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                0,
+                6,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                4.25,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                6,
+                4.25
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                4,
+                4,
+                6,
+                4.25
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wing_左 翼根",
+      "origin": [
+        5,
+        10,
+        7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "左翼膜_0",
+          "from": [
+            1,
+            9,
+            5
+          ],
+          "to": [
+            5,
+            9.5,
+            12
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                9,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                9,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                9
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                9
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼前梁_0",
+          "from": [
+            1,
+            9.5,
+            5
+          ],
+          "to": [
+            5,
+            10.5,
+            6
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                4,
+                0,
+                0,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼肋_0",
+          "from": [
+            4,
+            9.5,
+            6
+          ],
+          "to": [
+            5,
+            10,
+            12
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼膜_1",
+          "from": [
+            -3,
+            9,
+            4
+          ],
+          "to": [
+            1,
+            9.5,
+            10
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                8,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                8,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼前梁_1",
+          "from": [
+            -3,
+            9.5,
+            4
+          ],
+          "to": [
+            1,
+            10.5,
+            5
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                4,
+                0,
+                0,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼肋_1",
+          "from": [
+            0,
+            9.5,
+            5
+          ],
+          "to": [
+            1,
+            10,
+            10
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                5,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                5,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼膜_2",
+          "from": [
+            -7,
+            9,
+            3
+          ],
+          "to": [
+            -3,
+            9.5,
+            8
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                7,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                7,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼前梁_2",
+          "from": [
+            -7,
+            9.5,
+            3
+          ],
+          "to": [
+            -3,
+            10.5,
+            4
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                4,
+                0,
+                0,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左翼肋_2",
+          "from": [
+            -4,
+            9.5,
+            4
+          ],
+          "to": [
+            -3,
+            10,
+            8
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                4,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                4,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "wing_右 翼根",
+      "origin": [
+        11,
+        10,
+        7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "右翼膜_0",
+          "from": [
+            11,
+            9,
+            5
+          ],
+          "to": [
+            15,
+            9.5,
+            12
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                9,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                9,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                9
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                9
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼前梁_0",
+          "from": [
+            11,
+            9.5,
+            5
+          ],
+          "to": [
+            15,
+            10.5,
+            6
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                4,
+                0,
+                0,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼肋_0",
+          "from": [
+            14,
+            9.5,
+            6
+          ],
+          "to": [
+            15,
+            10,
+            12
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                6,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼膜_1",
+          "from": [
+            15,
+            9,
+            4
+          ],
+          "to": [
+            19,
+            9.5,
+            10
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                8,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                8,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼前梁_1",
+          "from": [
+            15,
+            9.5,
+            4
+          ],
+          "to": [
+            19,
+            10.5,
+            5
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                4,
+                0,
+                0,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼肋_1",
+          "from": [
+            18,
+            9.5,
+            5
+          ],
+          "to": [
+            19,
+            10,
+            10
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                5,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                5,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼膜_2",
+          "from": [
+            19,
+            9,
+            3
+          ],
+          "to": [
+            23,
+            9.5,
+            8
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                7,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                7,
+                2.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/sail/canvas_black",
+              "uv": [
+                2,
+                2,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼前梁_2",
+          "from": [
+            19,
+            9.5,
+            3
+          ],
+          "to": [
+            23,
+            10.5,
+            4
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                4,
+                0,
+                0,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/brass_block",
+              "uv": [
+                0,
+                0,
+                4,
+                1
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右翼肋_2",
+          "from": [
+            22,
+            9.5,
+            4
+          ],
+          "to": [
+            23,
+            10,
+            8
+          ],
+          "origin": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                4,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                4,
+                0.5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                0,
+                0,
+                1,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

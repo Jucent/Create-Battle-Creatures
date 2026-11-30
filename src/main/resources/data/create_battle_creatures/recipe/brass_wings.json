@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "create:brass_scaffolding"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    }
+  },
+  "result": {
+    "id": "create_battle_creatures:brass_wings",
+    "count": 1
+  }
+}

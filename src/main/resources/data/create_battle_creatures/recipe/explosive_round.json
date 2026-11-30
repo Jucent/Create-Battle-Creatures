@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "create_battle_creatures:bee_dart" },
+    { "item": "create_battle_creatures:bee_dart" },
+    { "item": "create_battle_creatures:bee_dart" },
+    { "item": "create_battle_creatures:bee_dart" },
+    { "item": "minecraft:gunpowder" }
+  ],
+  "result": { "id": "create_battle_creatures:explosive_round", "count": 4 }
+}

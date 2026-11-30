@@ -1,0 +1,53 @@
+{
+  "parent": "create_battle_creatures:item/commander/state_2",
+  "overrides": [
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0
+      },
+      "model": "create_battle_creatures:item/commander/state_0"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0.14285714285714285
+      },
+      "model": "create_battle_creatures:item/commander/state_1"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0.2857142857142857
+      },
+      "model": "create_battle_creatures:item/commander/state_2"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0.42857142857142855
+      },
+      "model": "create_battle_creatures:item/commander/state_3"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0.5714285714285714
+      },
+      "model": "create_battle_creatures:item/commander/state_4"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0.7142857142857143
+      },
+      "model": "create_battle_creatures:item/commander/state_5"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 0.8571428571428571
+      },
+      "model": "create_battle_creatures:item/commander/state_6"
+    },
+    {
+      "predicate": {
+        "create_battle_creatures:field_state": 1
+      },
+      "model": "create_battle_creatures:item/commander/state_7"
+    }
+  ]
+}

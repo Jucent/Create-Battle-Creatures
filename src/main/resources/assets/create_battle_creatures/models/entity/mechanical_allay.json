@@ -1,0 +1,3323 @@
+{
+  "materials": [
+    {
+      "name": "create/block/brass_block.png [reference]",
+      "resource": "create:block/brass_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/industrial_iron_block.png [reference]",
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/copper/copper_shingles.png [reference]",
+      "resource": "create:block/copper/copper_shingles",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/copper/oxidized_copper_shingles.png [reference]",
+      "resource": "create:block/copper/oxidized_copper_shingles",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/vault/vault_side_small.png [reference]",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/railway_casing_side.png [reference]",
+      "resource": "create:block/railway_casing_side",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "head",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_6",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "head_ft",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_7",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "body",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_8",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "headhat",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_9",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "back",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_10",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/industrial_iron_block.png [reference]",
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/copper/copper_shingles.png [reference]",
+      "resource": "create:block/copper/copper_shingles",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/vault/vault_side_small.png [reference]",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "create/block/andesite_casing.png [reference]",
+      "resource": "create:block/andesite_casing",
+      "size": [
+        16,
+        16
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "name": "root_整体飞行",
+      "origin": [
+        0,
+        7,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "body_悦灵核心机身",
+          "origin": [
+            0,
+            6,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "氧化铜机身",
+              "from": [
+                -2,
+                4,
+                -2
+              ],
+              "to": [
+                2,
+                9,
+                1
+              ],
+              "origin": [
+                0,
+                6,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_8",
+                  "uv": [
+                    0,
+                    0,
+                    4,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_8",
+                  "uv": [
+                    0,
+                    5,
+                    3,
+                    10
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_8",
+                  "uv": [
+                    4,
+                    0,
+                    8,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_8",
+                  "uv": [
+                    3,
+                    5,
+                    6,
+                    10
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_8",
+                  "uv": [
+                    6,
+                    5,
+                    10,
+                    8
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_8",
+                  "uv": [
+                    6,
+                    5,
+                    10,
+                    8
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "黄铜胸部横梁",
+              "from": [
+                -2,
+                6,
+                -3
+              ],
+              "to": [
+                2,
+                7,
+                -2
+              ],
+              "origin": [
+                0,
+                6,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "下部悬浮核心",
+              "from": [
+                -1,
+                2,
+                -1
+              ],
+              "to": [
+                1,
+                4,
+                1
+              ],
+              "origin": [
+                0,
+                6,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "head_悦灵头部",
+          "origin": [
+            0,
+            9,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "方形氧化铜头壳",
+              "from": [
+                -3,
+                9,
+                -3
+              ],
+              "to": [
+                3,
+                14,
+                2
+              ],
+              "origin": [
+                0,
+                9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_6",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_6",
+                  "uv": [
+                    6,
+                    5,
+                    11,
+                    10
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_6",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_6",
+                  "uv": [
+                    0,
+                    10,
+                    5,
+                    15
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_6",
+                  "uv": [
+                    0,
+                    5,
+                    6,
+                    10
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_6",
+                  "uv": [
+                    6,
+                    0,
+                    12,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "黄铜额条",
+              "from": [
+                -3.2,
+                12.15,
+                -3.3875
+              ],
+              "to": [
+                3.2,
+                14.15,
+                -3.2625
+              ],
+              "origin": [
+                -0.20000000000000018,
+                8.15,
+                -0.20000000000000018
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_9",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_9",
+                  "uv": [
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_9",
+                  "uv": [
+                    0,
+                    2,
+                    6,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_9",
+                  "uv": [
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_9",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    0
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_9",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    0
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "黄铜额条",
+              "from": [
+                -3.2,
+                12.15,
+                2.1375
+              ],
+              "to": [
+                3.2,
+                14.15,
+                2.2625
+              ],
+              "origin": [
+                -0.20000000000000018,
+                13.15,
+                2.2
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    2,
+                    0,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    2,
+                    0,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    1,
+                    6,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    1,
+                    6,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "黄铜额条",
+              "from": [
+                -3.2,
+                12.15,
+                -3.8625
+              ],
+              "to": [
+                2.200000000000001,
+                14.15,
+                -3.7375
+              ],
+              "origin": [
+                -0.20000000000000018,
+                8.15,
+                -0.7999999999999998
+              ],
+              "rotation": [
+                0,
+                90,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    2,
+                    0,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    2,
+                    0,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    1,
+                    6,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    1,
+                    6,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "黄铜额条",
+              "from": [
+                3.2,
+                12.15,
+                -3.8625
+              ],
+              "to": [
+                8.600000000000001,
+                14.15,
+                -3.7375
+              ],
+              "origin": [
+                6.2,
+                8.15,
+                -0.7999999999999998
+              ],
+              "rotation": [
+                0,
+                90,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    2,
+                    0,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    0,
+                    6,
+                    2
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    2,
+                    0,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    1,
+                    6,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/transport/mechanical_allay_7",
+                  "uv": [
+                    0,
+                    1,
+                    6,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "左方形眼罩",
+              "from": [
+                -2.5,
+                10,
+                -4
+              ],
+              "to": [
+                -0.5,
+                12,
+                -3
+              ],
+              "origin": [
+                0,
+                9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "右方形眼罩",
+              "from": [
+                0.5,
+                10,
+                -4
+              ],
+              "to": [
+                2.5,
+                12,
+                -3
+              ],
+              "origin": [
+                0,
+                9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_left_拾取机械臂",
+          "origin": [
+            -2,
+            8,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "黄铜机械臂",
+              "from": [
+                -3,
+                4,
+                -1
+              ],
+              "to": [
+                -2,
+                8,
+                1
+              ],
+              "origin": [
+                -2,
+                8,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "前伸夹爪基座",
+              "from": [
+                -3,
+                3,
+                -4
+              ],
+              "to": [
+                -2,
+                4,
+                0
+              ],
+              "origin": [
+                -2,
+                8,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "claw_left_可开合夹爪",
+              "origin": [
+                -2.5,
+                3,
+                -4
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "finger_left_a",
+                  "origin": [
+                    -2.5,
+                    3,
+                    -4
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "name": "夹指一",
+                      "from": [
+                        -3.5,
+                        2,
+                        -5
+                      ],
+                      "to": [
+                        -3,
+                        4,
+                        -4
+                      ],
+                      "origin": [
+                        -2.5,
+                        3,
+                        -4
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "finger_left_b",
+                  "origin": [
+                    -2.5,
+                    3,
+                    -4
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "name": "夹指二",
+                      "from": [
+                        -2,
+                        2,
+                        -5
+                      ],
+                      "to": [
+                        -1.5,
+                        4,
+                        -4
+                      ],
+                      "origin": [
+                        -2.5,
+                        3,
+                        -4
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wing_left_悦灵薄翼",
+          "origin": [
+            -1.5,
+            8,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "上半薄翼",
+              "from": [
+                -6.5,
+                7,
+                2
+              ],
+              "to": [
+                -1.5,
+                12,
+                2
+              ],
+              "origin": [
+                -1.5,
+                8,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    2,
+                    0,
+                    7,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    11
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    8,
+                    0,
+                    13,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    11
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    11,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    11,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "下半薄翼",
+              "from": [
+                -4.5,
+                4,
+                2
+              ],
+              "to": [
+                -1.5,
+                7,
+                2
+              ],
+              "origin": [
+                -1.5,
+                8,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    8,
+                    1,
+                    11,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    5,
+                    1,
+                    8,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "arm_right_拾取机械臂",
+          "origin": [
+            2,
+            8,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "黄铜机械臂",
+              "from": [
+                2,
+                4,
+                -1
+              ],
+              "to": [
+                3,
+                8,
+                1
+              ],
+              "origin": [
+                2,
+                8,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    7,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "前伸夹爪基座",
+              "from": [
+                2,
+                3,
+                -4
+              ],
+              "to": [
+                3,
+                4,
+                0
+              ],
+              "origin": [
+                2,
+                8,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "claw_right_可开合夹爪",
+              "origin": [
+                2.5,
+                3,
+                -4
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "finger_right_a",
+                  "origin": [
+                    2.5,
+                    3,
+                    -4
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "name": "夹指一",
+                      "from": [
+                        1.5,
+                        2,
+                        -5
+                      ],
+                      "to": [
+                        2,
+                        4,
+                        -4
+                      ],
+                      "origin": [
+                        2.5,
+                        3,
+                        -4
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "finger_right_b",
+                  "origin": [
+                    2.5,
+                    3,
+                    -4
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "name": "夹指二",
+                      "from": [
+                        3,
+                        2,
+                        -5
+                      ],
+                      "to": [
+                        3.5,
+                        4,
+                        -4
+                      ],
+                      "origin": [
+                        2.5,
+                        3,
+                        -4
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            6,
+                            7
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/industrial_iron_block",
+                          "uv": [
+                            5,
+                            5,
+                            5.5,
+                            6
+                          ],
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "wing_right_悦灵薄翼",
+          "origin": [
+            1.5,
+            8,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "上半薄翼",
+              "from": [
+                1.5,
+                7,
+                2
+              ],
+              "to": [
+                6.5,
+                12,
+                2
+              ],
+              "origin": [
+                1.5,
+                8,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    2,
+                    0,
+                    7,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    11
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    13,
+                    0,
+                    8,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    0,
+                    0,
+                    0,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    1,
+                    11,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    1,
+                    11,
+                    1
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "下半薄翼",
+              "from": [
+                1.5,
+                4,
+                2
+              ],
+              "to": [
+                4.5,
+                7,
+                2
+              ],
+              "origin": [
+                1.5,
+                8,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    9,
+                    1,
+                    12,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    1,
+                    9,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    6,
+                    9,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "storage_独立掉落物收纳箱",
+          "origin": [
+            0,
+            6,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "收纳箱支架",
+              "from": [
+                -2.5,
+                4,
+                1
+              ],
+              "to": [
+                2.5,
+                8,
+                2
+              ],
+              "origin": [
+                0,
+                6,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    10,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    10,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    6,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    10,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    5,
+                    5,
+                    10,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "小型保险箱",
+              "from": [
+                -3,
+                3,
+                2
+              ],
+              "to": [
+                3,
+                9,
+                6
+              ],
+              "origin": [
+                0,
+                6,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    3,
+                    3,
+                    9,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    3,
+                    3,
+                    7,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    4,
+                    0,
+                    10,
+                    6
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    3,
+                    3,
+                    7,
+                    9
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    8,
+                    3,
+                    14,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    5,
+                    3,
+                    11,
+                    7
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "upgrade_armor_护甲预留",
+          "origin": [
+            0,
+            7,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": []
+        },
+        {
+          "name": "upgrade_pickup_拾取升级预留",
+          "origin": [
+            0,
+            3,
+            -4
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": []
+        },
+        {
+          "name": "upgrade_vault_保险库扩容模块",
+          "origin": [
+            0,
+            6,
+            4
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "左扩容箱",
+              "from": [
+                -5,
+                4,
+                2.5
+              ],
+              "to": [
+                -3,
+                8,
+                5.5
+              ],
+              "origin": [
+                0,
+                6,
+                4
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    10,
+                    0,
+                    12,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    5,
+                    0,
+                    8,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    8,
+                    0,
+                    10,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    4,
+                    0,
+                    7,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    2,
+                    8,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    2,
+                    0,
+                    4,
+                    3
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "右扩容箱",
+              "from": [
+                3,
+                4,
+                2.5
+              ],
+              "to": [
+                5,
+                8,
+                5.5
+              ],
+              "origin": [
+                0,
+                6,
+                4
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    0,
+                    8,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    0,
+                    9,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    0,
+                    8,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    0,
+                    9,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    2,
+                    8,
+                    5
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/vault/vault_side_small",
+                  "uv": [
+                    6,
+                    0,
+                    8,
+                    3
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "后部固定束带",
+              "from": [
+                -5,
+                5,
+                6
+              ],
+              "to": [
+                5,
+                6,
+                7
+              ],
+              "origin": [
+                0,
+                6,
+                4
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    3,
+                    3,
+                    13,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    3,
+                    3,
+                    4,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    3,
+                    3,
+                    13,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    3,
+                    3,
+                    4,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    3,
+                    3,
+                    13,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "uv": [
+                    3,
+                    3,
+                    13,
+                    4
+                  ],
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "rotation": 0
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hatClearance": 0.15
+}

@@ -1,0 +1,1689 @@
+{
+  "materials": [
+    {
+      "name": "industrial_iron_block.png",
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "andesite_casing.png",
+      "resource": "create:block/andesite_casing",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "brass_block.png",
+      "resource": "create:block/brass_block",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "depot_top.png",
+      "resource": "create:block/depot_top",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "depot_side.png",
+      "resource": "create:block/depot_side",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "fluid_tank.png",
+      "resource": "create:block/fluid_tank",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "fluid_tank_window_single.png",
+      "resource": "create:block/fluid_tank_window_single",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "fluid_tank_top.png",
+      "resource": "create:block/fluid_tank_top",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_front_small.png",
+      "resource": "create:block/vault/vault_front_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_side_small.png",
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "vault_top_small.png",
+      "resource": "create:block/vault/vault_top_small",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "rose_quartz_lamp.png",
+      "resource": "create:block/rose_quartz_lamp",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "portable_storage_interface.png",
+      "resource": "create:block/portable_storage_interface",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "encased_pipe.png",
+      "resource": "create:block/encased_pipe",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "hose_pulley.png",
+      "resource": "create:block/hose_pulley",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "link_details.png",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "funnel_closed.png",
+      "resource": "create:block/funnel_closed",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "funnel_open.png",
+      "resource": "create:block/funnel/funnel_open",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "antenna_base",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "light",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "light_on",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "name": "link_details.png",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_21",
+      "size": [
+        16,
+        16
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "name": "底座",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "origin": [
+        7,
+        0,
+        9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "create:block/fluid_tank",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "create:block/fluid_tank",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "create:block/fluid_tank",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "create:block/fluid_tank",
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "create:block/encased_pipe",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "create:block/hose_pulley",
+          "uv": [
+            8,
+            0,
+            16,
+            8
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "antenna base",
+      "from": [
+        -1,
+        12,
+        6
+      ],
+      "to": [
+        0,
+        14,
+        10
+      ],
+      "origin": [
+        -2,
+        12,
+        7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+          "uv": [
+            1,
+            4,
+            2,
+            6
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+          "uv": [
+            0,
+            0,
+            4,
+            2
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+          "uv": [
+            2,
+            4,
+            3,
+            6
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+          "uv": [
+            0,
+            2,
+            4,
+            4
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+          "uv": [
+            0,
+            4,
+            1,
+            8
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+          "uv": [
+            4,
+            0,
+            5,
+            4
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "接口",
+      "from": [
+        2,
+        12,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        14
+      ],
+      "origin": [
+        7,
+        12,
+        7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "create:block/depot_top",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "create:block/depot_top",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "create:block/depot_top",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "create:block/depot_top",
+          "uv": [
+            2,
+            0,
+            14,
+            2
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "create:block/funnel_closed",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0,
+          "off": "create:block/funnel_closed",
+          "on": "create:block/funnel/funnel_open",
+          "kind": "door"
+        },
+        "down": {
+          "texture": "create:block/depot_top",
+          "uv": [
+            2,
+            1,
+            14,
+            13
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        }
+      }
+    },
+    {
+      "name": "支架",
+      "origin": [
+        14,
+        12,
+        14
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "cube",
+          "from": [
+            15,
+            12,
+            2
+          ],
+          "to": [
+            27,
+            13,
+            3
+          ],
+          "origin": [
+            15,
+            12,
+            2
+          ],
+          "rotation": [
+            0,
+            -90,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                3,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                13,
+                14,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            14,
+            12,
+            2
+          ],
+          "to": [
+            26,
+            13,
+            3
+          ],
+          "origin": [
+            14,
+            12,
+            2
+          ],
+          "rotation": [
+            0,
+            -180,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                3,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                13,
+                14,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            14,
+            12,
+            15
+          ],
+          "to": [
+            26,
+            13,
+            16
+          ],
+          "origin": [
+            14,
+            12,
+            15
+          ],
+          "rotation": [
+            0,
+            -180,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                3,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                13,
+                14,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            1,
+            12,
+            2
+          ],
+          "to": [
+            13,
+            13,
+            3
+          ],
+          "origin": [
+            1,
+            12,
+            2
+          ],
+          "rotation": [
+            0,
+            -90,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                15,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                3,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                15,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                13,
+                14,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                15,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                15,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            2,
+            12,
+            2
+          ],
+          "to": [
+            14,
+            13,
+            3
+          ],
+          "origin": [
+            2,
+            12,
+            2
+          ],
+          "rotation": [
+            0,
+            -90,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                3,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                13,
+                14,
+                14,
+                16
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_casing",
+              "uv": [
+                2,
+                14,
+                14,
+                15
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            14,
+            12,
+            0
+          ],
+          "to": [
+            16,
+            13,
+            2
+          ],
+          "origin": [
+            14,
+            12,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            14,
+            12,
+            14
+          ],
+          "to": [
+            16,
+            13,
+            16
+          ],
+          "origin": [
+            14,
+            12,
+            14
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            0,
+            12,
+            14
+          ],
+          "to": [
+            2,
+            13,
+            16
+          ],
+          "origin": [
+            0,
+            12,
+            14
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            }
+          }
+        },
+        {
+          "name": "cube",
+          "from": [
+            0,
+            12,
+            0
+          ],
+          "to": [
+            2,
+            13,
+            2
+          ],
+          "origin": [
+            0,
+            12,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                2,
+                2,
+                3
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "uv": [
+                0,
+                0,
+                2,
+                2
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0,
+              "off": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+              "on": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+              "kind": "lamp"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "天线",
+      "from": [
+        0,
+        13,
+        3
+      ],
+      "to": [
+        0,
+        23,
+        13
+      ],
+      "origin": [
+        0,
+        13,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+          "uv": [
+            2,
+            0,
+            2,
+            5
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "east": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+          "uv": [
+            0,
+            3,
+            5,
+            8
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "south": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+          "uv": [
+            0,
+            0,
+            0,
+            5
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "west": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+          "uv": [
+            0,
+            3,
+            5,
+            8
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "up": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+          "uv": [
+            0,
+            0,
+            0,
+            13
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        },
+        "down": {
+          "texture": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+          "uv": [
+            0,
+            0,
+            0,
+            13
+          ],
+          "size": [
+            16,
+            16
+          ],
+          "rotation": 0
+        }
+      }
+    }
+  ]
+}

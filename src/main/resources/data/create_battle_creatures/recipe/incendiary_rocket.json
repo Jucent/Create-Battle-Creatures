@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" F ", "ICI", " G "],
+  "key": {
+    "F": { "item": "minecraft:fire_charge" },
+    "C": { "item": "create:copper_sheet" },
+    "I": { "item": "minecraft:paper" },
+    "G": { "item": "minecraft:gunpowder" }
+  },
+  "result": { "id": "create_battle_creatures:incendiary_rocket", "count": 4 }
+}

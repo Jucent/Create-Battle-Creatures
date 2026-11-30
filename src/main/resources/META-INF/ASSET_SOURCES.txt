@@ -1,0 +1,5 @@
+Third-party notices
+
+Create materials and sounds referenced by this add-on are provided by the
+required Create mod. Create remains subject to its own terms. See
+CREATE_LICENSE.txt for its license and copyright notice.

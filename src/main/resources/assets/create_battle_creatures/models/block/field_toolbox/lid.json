@@ -1,0 +1,840 @@
+{
+  "format_version": "1.9.0",
+  "credit": "Made with Blockbench",
+  "textures": {
+    "shell": "create_battle_creatures:item/field_equipment/red_shell",
+    "brass": "create:block/brass_block",
+    "iron": "create:block/industrial_iron_block",
+    "ironTop": "create:block/industrial_iron_block_top"
+  },
+  "elements": [
+    {
+      "name": "红漆盖壳",
+      "from": [
+        1,
+        7.25,
+        4
+      ],
+      "to": [
+        15,
+        9,
+        12
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            9,
+            7,
+            10
+          ],
+          "texture": "#shell"
+        },
+        "east": {
+          "uv": [
+            0,
+            9,
+            7,
+            10
+          ],
+          "texture": "#shell"
+        },
+        "south": {
+          "uv": [
+            0,
+            9,
+            7,
+            10
+          ],
+          "texture": "#shell"
+        },
+        "west": {
+          "uv": [
+            0,
+            9,
+            7,
+            10
+          ],
+          "texture": "#shell"
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            7,
+            8
+          ],
+          "texture": "#shell"
+        },
+        "down": {
+          "uv": [
+            8,
+            4,
+            15,
+            8
+          ],
+          "texture": "#shell"
+        }
+      }
+    },
+    {
+      "name": "箱盖下沿",
+      "from": [
+        1,
+        7,
+        4
+      ],
+      "to": [
+        15,
+        7.25,
+        12
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            16,
+            4.5
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            16,
+            4.5
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            11,
+            4.5
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            2,
+            4,
+            16,
+            12
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            2,
+            4,
+            16,
+            12
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "黄铜卡扣上座",
+      "from": [
+        2,
+        6.25,
+        3.5
+      ],
+      "to": [
+        4,
+        8,
+        4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            6,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.5,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            6,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            4.5,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            6,
+            4.5
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            6,
+            4.5
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "name": "黄铜卡扣上座",
+      "from": [
+        12,
+        6.25,
+        3.5
+      ],
+      "to": [
+        14,
+        8,
+        4
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            6,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            4.5,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            6,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            4.5,
+            5.75
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            6,
+            4.5
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            6,
+            4.5
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "name": "左提手与底座",
+      "from": [
+        4.5,
+        9,
+        7
+      ],
+      "to": [
+        5.5,
+        10,
+        9
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            6
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            6
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "name": "右提手与底座",
+      "from": [
+        10.5,
+        9,
+        7
+      ],
+      "to": [
+        11.5,
+        10,
+        9
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            4,
+            4,
+            5,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4,
+            4,
+            6,
+            5
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            4,
+            4,
+            5,
+            6
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            4,
+            4,
+            5,
+            6
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "name": "左提手与底座",
+      "from": [
+        4.75,
+        10,
+        7.5
+      ],
+      "to": [
+        5.5,
+        12,
+        8.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            4,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            4,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            5
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "右提手与底座",
+      "from": [
+        10.5,
+        10,
+        7.5
+      ],
+      "to": [
+        11.25,
+        12,
+        8.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            4,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            4,
+            6
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            3.75,
+            5
+          ],
+          "texture": "#iron"
+        }
+      }
+    },
+    {
+      "name": "握把横梁",
+      "from": [
+        5.5,
+        11.25,
+        7.5
+      ],
+      "to": [
+        10.5,
+        12.25,
+        8.5
+      ],
+      "rotation": {
+        "angle": 0,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            8,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            4,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            8,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            4,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "up": {
+          "uv": [
+            3,
+            4,
+            8,
+            5
+          ],
+          "texture": "#iron"
+        },
+        "down": {
+          "uv": [
+            3,
+            4,
+            8,
+            5
+          ],
+          "texture": "#iron"
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "外壳与固定件",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": [
+        {
+          "name": "红漆箱壳",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": []
+        },
+        {
+          "name": "底框与包角",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": []
+        },
+        {
+          "name": "固定卡扣",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": []
+        },
+        {
+          "name": "后铰链",
+          "origin": [
+            8,
+            8,
+            8
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "箱盖与提手",
+      "origin": [
+        8,
+        7,
+        12
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": [
+        {
+          "name": "盖壳与接缝",
+          "origin": [
+            8,
+            7,
+            12
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "卡扣上座",
+          "origin": [
+            8,
+            7,
+            12
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": [
+            2,
+            3
+          ]
+        },
+        {
+          "name": "提手（镂空）",
+          "origin": [
+            8,
+            7,
+            12
+          ],
+          "scope": 0,
+          "color": 0,
+          "children": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "name": "控制部件",
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "scope": 0,
+      "color": 0,
+      "children": []
+    }
+  ]
+}

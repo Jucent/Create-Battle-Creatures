@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.jucent.createbattlecreatures.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SawAssemblyMixin", "EjectorDeliveryMixin"],
+  "client": ["ScoutOutlineMixin", "ScoutOutlineColorMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "create_battle_creatures:block/recon_station"
+    }
+  }
+}

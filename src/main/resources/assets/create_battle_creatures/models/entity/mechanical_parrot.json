@@ -1,0 +1,5088 @@
+{
+  "materials": [
+    {
+      "resource": "create:block/andesite_casing",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "f684cad1e14d016f3a729c2c87f7c94171249054e3a67519287aa366ea620d6f"
+    },
+    {
+      "resource": "create:block/andesite_block",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "f153b733d97362c9da03e4e3fa131525a87a8108a278e37c93724f4c43cb9fbe"
+    },
+    {
+      "resource": "create:block/industrial_iron_block",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "f4f28a483f3fd8a2e67e2f9d656aecf3b4a7459fe40c88474f422c981101a5cd"
+    },
+    {
+      "resource": "create:block/brass_block",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "072c3f33fae51fffce2feea08fe231086339c518c9b9b2793b805fa5455bfcb1"
+    },
+    {
+      "resource": "create:block/vault/vault_side_small",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "09e2ca298de1c6747b9a37a9d6cdd41266b49f75df3c82d238ee5c69701d2f6f"
+    },
+    {
+      "resource": "create:block/scaffold/andesite_scaffold_connected",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "6190b204277c0365b3d9b18b9dc6328316ed66bfeee127efaaced1d252b49087"
+    },
+    {
+      "resource": "create_battle_creatures:entity/mechanical_parrot/vault",
+      "size": [
+        16,
+        16
+      ],
+      "sha256": "8aae6c0ebf0c2334a2871514e8814267e74d2c96d31bb8f60f9b995065e8e5cc"
+    }
+  ],
+  "roots": [
+    {
+      "name": "chassis_主骨架",
+      "origin": [
+        0,
+        11,
+        1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "body_安山机壳躯干",
+          "origin": [
+            0,
+            14,
+            0
+          ],
+          "rotation": [
+            -12,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "body_core_纵向安山框架",
+              "origin": [
+                0,
+                14,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                -3,
+                5,
+                -2
+              ],
+              "to": [
+                3,
+                15,
+                4
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    4,
+                    3,
+                    10,
+                    13
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    3,
+                    2,
+                    9,
+                    12
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    2,
+                    12,
+                    12
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    7,
+                    3,
+                    13,
+                    13
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    4,
+                    4,
+                    10,
+                    10
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    5,
+                    11,
+                    11
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "breast_panel_木质内缩胸板",
+              "origin": [
+                0,
+                14,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                -2,
+                7,
+                -2.15
+              ],
+              "to": [
+                2,
+                14,
+                -2
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/andesite_casing",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    9,
+                    11
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/andesite_casing",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.15,
+                    11
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/andesite_casing",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    9,
+                    11
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/andesite_casing",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.15,
+                    11
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/andesite_casing",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    9,
+                    4.15
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/andesite_casing",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    9,
+                    4.15
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "back_panel_独立弹药背匣",
+              "origin": [
+                0,
+                14,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "component": "weapon",
+              "from": [
+                -2.5,
+                7,
+                4
+              ],
+              "to": [
+                2.5,
+                14,
+                6
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    0,
+                    5,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    9,
+                    0,
+                    11,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    0,
+                    5,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    0,
+                    8,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    8,
+                    5,
+                    10
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    11,
+                    5,
+                    13
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "back_lid_弹匣上盖",
+              "origin": [
+                0,
+                14,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "component": "weapon",
+              "from": [
+                -2.5,
+                14,
+                4
+              ],
+              "to": [
+                2.5,
+                15,
+                6
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    14,
+                    5,
+                    15
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    14,
+                    8,
+                    15
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    14,
+                    5,
+                    15
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    14,
+                    8,
+                    15
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    8,
+                    11,
+                    10
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create_battle_creatures:entity/mechanical_parrot/vault",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    0,
+                    8,
+                    5,
+                    10
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "neck_mount_黄铜颈轴",
+              "origin": [
+                0,
+                14,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                -1.5,
+                15,
+                -1.5
+              ],
+              "to": [
+                1.5,
+                16,
+                1.5
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    3,
+                    8,
+                    4
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    3,
+                    8,
+                    4
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    3,
+                    8,
+                    4
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    3,
+                    8,
+                    4
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    3,
+                    8,
+                    6
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    3,
+                    8,
+                    6
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "wing_left_肩轴",
+              "origin": [
+                -3,
+                14,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                -8
+              ],
+              "children": [
+                {
+                  "name": "shoulder_hinge_黄铜翼根",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.5,
+                    12.5,
+                    -0.125
+                  ],
+                  "to": [
+                    -2.75,
+                    15.5,
+                    3.125
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        8.25,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        8.25,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7.25
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7.25
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "spar_翼前缘长梁",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    4,
+                    -1
+                  ],
+                  "to": [
+                    -3.25,
+                    14,
+                    0
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        3,
+                        4,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        2,
+                        2,
+                        3,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        8,
+                        3,
+                        9,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        12,
+                        2,
+                        13,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        2,
+                        4,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        12,
+                        4,
+                        13
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "rib_翼根横梁",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    13,
+                    0
+                  ],
+                  "to": [
+                    -3.25,
+                    14,
+                    5
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        9,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        9,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "wing_grille_脚手架蒙皮",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    6,
+                    0
+                  ],
+                  "to": [
+                    -3.25,
+                    13,
+                    5
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        0,
+                        3,
+                        1,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        6,
+                        1,
+                        11,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        15,
+                        3,
+                        16,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        6,
+                        1,
+                        11,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        2,
+                        0,
+                        3,
+                        5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        2,
+                        15,
+                        3,
+                        20
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "trailing_edge_后缘压条",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    6,
+                    5
+                  ],
+                  "to": [
+                    -3.25,
+                    13,
+                    6
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        4
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        4
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "flight_feather_1_长羽",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    3,
+                    0
+                  ],
+                  "to": [
+                    -3.25,
+                    6,
+                    2
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        10,
+                        7,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        10,
+                        7,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "flight_feather_2_中羽",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    4,
+                    2
+                  ],
+                  "to": [
+                    -3.25,
+                    6,
+                    4
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        10,
+                        9,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        10,
+                        9,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "flight_feather_3_短羽",
+                  "origin": [
+                    -3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -4.25,
+                    5,
+                    4
+                  ],
+                  "to": [
+                    -3.25,
+                    6,
+                    6
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        9,
+                        10,
+                        11,
+                        11
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        9,
+                        10,
+                        11,
+                        11
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "wing_right_肩轴",
+              "origin": [
+                3,
+                14,
+                1
+              ],
+              "rotation": [
+                0,
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "name": "shoulder_hinge_黄铜翼根",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    2.75,
+                    12.5,
+                    -0.125
+                  ],
+                  "to": [
+                    4.5,
+                    15.5,
+                    3.125
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        8.25,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        8.25,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7.25
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/brass_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        4,
+                        6.75,
+                        7.25
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "spar_翼前缘长梁",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    4,
+                    -1
+                  ],
+                  "to": [
+                    4.25,
+                    14,
+                    0
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        3,
+                        4,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        2,
+                        2,
+                        3,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        8,
+                        3,
+                        9,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        12,
+                        2,
+                        13,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        2,
+                        4,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        12,
+                        4,
+                        13
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "rib_翼根横梁",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    13,
+                    0
+                  ],
+                  "to": [
+                    4.25,
+                    14,
+                    5
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        9,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        9,
+                        2
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        4,
+                        1,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "wing_grille_脚手架蒙皮",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    6,
+                    0
+                  ],
+                  "to": [
+                    4.25,
+                    13,
+                    5
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        0,
+                        3,
+                        1,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        6,
+                        1,
+                        11,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        15,
+                        3,
+                        16,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        6,
+                        1,
+                        11,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        2,
+                        0,
+                        3,
+                        5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/scaffold/andesite_scaffold_connected",
+                      "size": [
+                        32,
+                        32
+                      ],
+                      "uv": [
+                        2,
+                        15,
+                        3,
+                        20
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "trailing_edge_后缘压条",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    6,
+                    5
+                  ],
+                  "to": [
+                    4.25,
+                    13,
+                    6
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        4
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        3,
+                        8,
+                        4
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "flight_feather_1_长羽",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    3,
+                    0
+                  ],
+                  "to": [
+                    4.25,
+                    6,
+                    2
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        10,
+                        7,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        10,
+                        7,
+                        13
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "flight_feather_2_中羽",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    4,
+                    2
+                  ],
+                  "to": [
+                    4.25,
+                    6,
+                    4
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        10,
+                        9,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        10,
+                        9,
+                        12
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "flight_feather_3_短羽",
+                  "origin": [
+                    3,
+                    14,
+                    1
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    3.25,
+                    5,
+                    4
+                  ],
+                  "to": [
+                    4.25,
+                    6,
+                    6
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        9,
+                        10,
+                        11,
+                        11
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        9,
+                        10,
+                        11,
+                        11
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tail_阶梯尾羽",
+              "origin": [
+                0,
+                6,
+                3
+              ],
+              "rotation": [
+                -50,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "tail_root_尾部固定件",
+                  "origin": [
+                    0,
+                    6,
+                    3
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -2,
+                    4,
+                    2.75
+                  ],
+                  "to": [
+                    2,
+                    6,
+                    4.25
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        9,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6.5,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        9,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6.5,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        9,
+                        6.5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        9,
+                        6.5
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "tail_middle_中央长尾羽",
+                  "origin": [
+                    0,
+                    6,
+                    3
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -1,
+                    -1,
+                    3
+                  ],
+                  "to": [
+                    1,
+                    4,
+                    4
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        7,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        7,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        10
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        7,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        7,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "tail_side_外侧短尾羽",
+                  "origin": [
+                    0,
+                    6,
+                    3
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -2.5,
+                    0,
+                    3
+                  ],
+                  "to": [
+                    -1,
+                    4.5,
+                    4
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "tail_side_外侧短尾羽",
+                  "origin": [
+                    0,
+                    6,
+                    3
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    1,
+                    0,
+                    3
+                  ],
+                  "to": [
+                    2.5,
+                    4.5,
+                    4
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8,
+                        9.5
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        7,
+                        5,
+                        8.5,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "leg_left_机械爪",
+              "origin": [
+                -1.5,
+                5,
+                -0.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "leg_小腿轴",
+                  "origin": [
+                    -1.5,
+                    5,
+                    -0.5
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -2,
+                    2.5,
+                    -0.5
+                  ],
+                  "to": [
+                    -1,
+                    5,
+                    0.5
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "foot_前伸爪",
+                  "origin": [
+                    -1.5,
+                    5,
+                    -0.5
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -2,
+                    2,
+                    -2.5
+                  ],
+                  "to": [
+                    -1,
+                    2.5,
+                    1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        8.5,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        8.5,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8.5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8.5
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "leg_right_机械爪",
+              "origin": [
+                1.5,
+                5,
+                -0.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "leg_小腿轴",
+                  "origin": [
+                    1.5,
+                    5,
+                    -0.5
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    1,
+                    2.5,
+                    -0.5
+                  ],
+                  "to": [
+                    2,
+                    5,
+                    0.5
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "foot_前伸爪",
+                  "origin": [
+                    1.5,
+                    5,
+                    -0.5
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    1,
+                    2,
+                    -2.5
+                  ],
+                  "to": [
+                    2,
+                    2.5,
+                    1
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        8.5,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        8.5,
+                        5.5
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8.5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        5,
+                        6,
+                        8.5
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "head_鹦鹉头",
+          "origin": [
+            0,
+            16,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "children": [
+            {
+              "name": "head_窄长头壳",
+              "origin": [
+                0,
+                16,
+                -1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                -2,
+                15,
+                -3.5
+              ],
+              "to": [
+                2,
+                20,
+                1.5
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    4,
+                    10,
+                    9
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    3,
+                    4,
+                    8,
+                    9
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    5,
+                    9,
+                    10
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    7,
+                    4,
+                    12,
+                    9
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    3,
+                    10,
+                    8
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/andesite_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    6,
+                    7,
+                    10,
+                    12
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "forehead_前额压边",
+              "origin": [
+                0,
+                16,
+                -1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                -2,
+                19,
+                -4
+              ],
+              "to": [
+                2,
+                20,
+                -3.5
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/industrial_iron_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    1,
+                    9,
+                    2
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/industrial_iron_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    1,
+                    5.5,
+                    2
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/industrial_iron_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    1,
+                    9,
+                    2
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/industrial_iron_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    1,
+                    5.5,
+                    2
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/industrial_iron_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    1,
+                    9,
+                    1.5
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/industrial_iron_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    1,
+                    9,
+                    1.5
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "cheek_left_左黄铜颊板",
+              "origin": [
+                0,
+                16,
+                -1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                -2.25,
+                15.5,
+                -3
+              ],
+              "to": [
+                -2,
+                18.5,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    8,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    8,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "cheek_right_右黄铜颊板",
+              "origin": [
+                0,
+                16,
+                -1
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "from": [
+                2,
+                15.5,
+                -3
+              ],
+              "to": [
+                2.25,
+                18.5,
+                0
+              ],
+              "faces": {
+                "north": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "east": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    8,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "south": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "west": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    8,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "up": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                },
+                "down": {
+                  "texture": "create:block/brass_block",
+                  "size": [
+                    16,
+                    16
+                  ],
+                  "uv": [
+                    5,
+                    4,
+                    5.25,
+                    7
+                  ],
+                  "rotation": 0
+                }
+              }
+            },
+            {
+              "name": "eye_left_侧置光学眼",
+              "origin": [
+                -2,
+                18,
+                -2
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "eye_socket_浅灰眼眶",
+                  "origin": [
+                    -2,
+                    18,
+                    -2
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -2.375,
+                    17.5,
+                    -2.75
+                  ],
+                  "to": [
+                    -2.25,
+                    19.5,
+                    -0.75
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "eye_lens_深色眼芯",
+                  "origin": [
+                    -2,
+                    18,
+                    -2
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -2.5,
+                    18,
+                    -2.25
+                  ],
+                  "to": [
+                    -2.375,
+                    19,
+                    -1.25
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        6,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        6,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "eye_right_侧置光学眼",
+              "origin": [
+                2,
+                18,
+                -2
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "eye_socket_浅灰眼眶",
+                  "origin": [
+                    2,
+                    18,
+                    -2
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    2.25,
+                    17.5,
+                    -2.75
+                  ],
+                  "to": [
+                    2.375,
+                    19.5,
+                    -0.75
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        3,
+                        4,
+                        3.125,
+                        6
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "eye_lens_深色眼芯",
+                  "origin": [
+                    2,
+                    18,
+                    -2
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    2.375,
+                    18,
+                    -2.25
+                  ],
+                  "to": [
+                    2.5,
+                    19,
+                    -1.25
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        6,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        6,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/industrial_iron_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        5,
+                        2,
+                        5.125,
+                        3
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "beak_口部武器总成",
+              "origin": [
+                0,
+                17,
+                -3.5
+              ],
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "jaw_upper_可开启上喙",
+                  "origin": [
+                    0,
+                    17,
+                    -3.5
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "name": "beak_upper_黄铜上喙",
+                      "origin": [
+                        0,
+                        17,
+                        -3.5
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "from": [
+                        -1.5,
+                        17,
+                        -6.5
+                      ],
+                      "to": [
+                        1.5,
+                        18.5,
+                        -3.5
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            4,
+                            8,
+                            5.5
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            4,
+                            8,
+                            5.5
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            4,
+                            8,
+                            5.5
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            4,
+                            8,
+                            5.5
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            4,
+                            8,
+                            7
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            4,
+                            8,
+                            7
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    },
+                    {
+                      "name": "beak_hook_下弯喙尖",
+                      "origin": [
+                        0,
+                        17,
+                        -3.5
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "from": [
+                        -1,
+                        16,
+                        -6.5
+                      ],
+                      "to": [
+                        1,
+                        17,
+                        -5.5
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            7,
+                            6,
+                            9,
+                            7
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            7,
+                            6,
+                            8,
+                            7
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            7,
+                            6,
+                            9,
+                            7
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            7,
+                            6,
+                            8,
+                            7
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            7,
+                            6,
+                            9,
+                            7
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            7,
+                            6,
+                            9,
+                            7
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "jaw_lower_可开启下喙",
+                  "origin": [
+                    0,
+                    16.25,
+                    -3.5
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "name": "beak_lower_黄铜下喙",
+                      "origin": [
+                        0,
+                        16.25,
+                        -3.5
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "from": [
+                        -0.875,
+                        15.5,
+                        -6
+                      ],
+                      "to": [
+                        0.875,
+                        16.25,
+                        -3.5
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.75,
+                            5.75
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            7.5,
+                            5.75
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.75,
+                            5.75
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            7.5,
+                            5.75
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.75,
+                            7.5
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/brass_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.75,
+                            7.5
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "mouth_emitter_内藏发射器",
+                  "origin": [
+                    0,
+                    16.75,
+                    -4.25
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "component": "weapon",
+                  "children": [
+                    {
+                      "name": "emitter_body_口内机匣",
+                      "origin": [
+                        0,
+                        16.75,
+                        -4.25
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "component": "weapon",
+                      "from": [
+                        -0.75,
+                        16.375,
+                        -5
+                      ],
+                      "to": [
+                        0.75,
+                        17.625,
+                        -3.5
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.5,
+                            6.25
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.5,
+                            6.25
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.5,
+                            6.25
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.5,
+                            6.25
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.5,
+                            6.5
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            5,
+                            6.5,
+                            6.5
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    },
+                    {
+                      "name": "muzzle_inset_内缩枪口",
+                      "origin": [
+                        0,
+                        16.75,
+                        -4.25
+                      ],
+                      "rotation": [
+                        0,
+                        0,
+                        0
+                      ],
+                      "component": "weapon",
+                      "from": [
+                        -0.5,
+                        16.25,
+                        -6.125
+                      ],
+                      "to": [
+                        0.5,
+                        17.25,
+                        -5
+                      ],
+                      "faces": {
+                        "north": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            2,
+                            6,
+                            3
+                          ],
+                          "rotation": 0
+                        },
+                        "east": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            2,
+                            6.125,
+                            3
+                          ],
+                          "rotation": 0
+                        },
+                        "south": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            2,
+                            6,
+                            3
+                          ],
+                          "rotation": 0
+                        },
+                        "west": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            2,
+                            6.125,
+                            3
+                          ],
+                          "rotation": 0
+                        },
+                        "up": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            2,
+                            6,
+                            3.125
+                          ],
+                          "rotation": 0
+                        },
+                        "down": {
+                          "texture": "create:block/industrial_iron_block",
+                          "size": [
+                            16,
+                            16
+                          ],
+                          "uv": [
+                            5,
+                            2,
+                            6,
+                            3.125
+                          ],
+                          "rotation": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "crest_后倾短冠",
+              "origin": [
+                0,
+                20,
+                0
+              ],
+              "rotation": [
+                -20,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "name": "crest_blade_安山冠羽",
+                  "origin": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -0.5,
+                    20,
+                    -0.5
+                  ],
+                  "to": [
+                    0.5,
+                    22,
+                    2
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        8.5,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        8.5,
+                        7
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        7.5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        7.5
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                },
+                {
+                  "name": "crest_tip_后部冠羽",
+                  "origin": [
+                    0,
+                    20,
+                    0
+                  ],
+                  "rotation": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "from": [
+                    -0.5,
+                    22,
+                    0.5
+                  ],
+                  "to": [
+                    0.5,
+                    23,
+                    2
+                  ],
+                  "faces": {
+                    "north": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "east": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7.5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "south": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "west": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7.5,
+                        6
+                      ],
+                      "rotation": 0
+                    },
+                    "up": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        6.5
+                      ],
+                      "rotation": 0
+                    },
+                    "down": {
+                      "texture": "create:block/andesite_block",
+                      "size": [
+                        16,
+                        16
+                      ],
+                      "uv": [
+                        6,
+                        5,
+                        7,
+                        6.5
+                      ],
+                      "rotation": 0
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

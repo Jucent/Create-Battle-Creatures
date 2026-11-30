@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "creaturefeature:stained_glass", "required": false },
+    { "id": "creaturefeature:pathogen", "required": false },
+    { "id": "creaturefeature:canary", "required": false },
+    { "id": "creaturefeature:fisheye", "required": false },
+    { "id": "creaturefeature:minedflayer", "required": false },
+    { "id": "creaturefeature:powder_skull", "required": false }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "create_battle_creatures:uncharged_redstone_energy_cell" },
+    { "item": "create_battle_creatures:uncharged_redstone_energy_cell" },
+    { "item": "create_battle_creatures:uncharged_redstone_energy_cell" },
+    { "item": "create_battle_creatures:uncharged_redstone_energy_cell" },
+    { "item": "minecraft:redstone_block" }
+  ],
+  "result": { "id": "create_battle_creatures:redstone_energy_cell", "count": 4 }
+}

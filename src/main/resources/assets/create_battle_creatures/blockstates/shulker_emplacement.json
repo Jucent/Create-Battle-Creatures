@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "create_battle_creatures:block/shulker_emplacement"
+    },
+    "facing=down": {
+      "model": "create_battle_creatures:block/shulker_emplacement"
+    },
+    "facing=north": {
+      "model": "create_battle_creatures:block/shulker_emplacement"
+    },
+    "facing=south": {
+      "model": "create_battle_creatures:block/shulker_emplacement"
+    },
+    "facing=east": {
+      "model": "create_battle_creatures:block/shulker_emplacement"
+    },
+    "facing=west": {
+      "model": "create_battle_creatures:block/shulker_emplacement"
+    }
+  }
+}

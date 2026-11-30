@@ -1,0 +1,333 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/eyes",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/eyes"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/back_item",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/back_item"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/back_fluid",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/back_fluid"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/wings",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/wings"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/body",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/body"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/body2",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/body2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/body3",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/body3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/body4",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/body4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/mechanical_bee/head",
+      "sprite": "create_battle_creatures:entity/mechanical_bee/head"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_10",
+      "sprite": "create_battle_creatures:entity/combat/recon_bat/material_10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_11",
+      "sprite": "create_battle_creatures:entity/combat/recon_bat/material_11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_12",
+      "sprite": "create_battle_creatures:entity/combat/recon_bat/material_12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_bat/material_13",
+      "sprite": "create_battle_creatures:entity/combat/recon_bat/material_13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_station/material_10",
+      "sprite": "create_battle_creatures:entity/combat/recon_station/material_10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_station/material_11",
+      "sprite": "create_battle_creatures:entity/combat/recon_station/material_11"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_station/material_13",
+      "sprite": "create_battle_creatures:entity/combat/recon_station/material_13"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_station/material_16",
+      "sprite": "create_battle_creatures:entity/combat/recon_station/material_16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/bee_port/material_9",
+      "sprite": "create_battle_creatures:entity/combat/bee_port/material_9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/bee_port/material_15",
+      "sprite": "create_battle_creatures:entity/combat/bee_port/material_15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/bee_port/material_18",
+      "sprite": "create_battle_creatures:entity/combat/bee_port/material_18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/bee_port/material_19",
+      "sprite": "create_battle_creatures:entity/combat/bee_port/material_19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/bee_port/material_20",
+      "sprite": "create_battle_creatures:entity/combat/bee_port/material_20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/bee_port/material_21",
+      "sprite": "create_battle_creatures:entity/combat/bee_port/material_21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_15",
+      "sprite": "create_battle_creatures:entity/combat/fluid_bee_port/material_15"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_18",
+      "sprite": "create_battle_creatures:entity/combat/fluid_bee_port/material_18"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_19",
+      "sprite": "create_battle_creatures:entity/combat/fluid_bee_port/material_19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_20",
+      "sprite": "create_battle_creatures:entity/combat/fluid_bee_port/material_20"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/fluid_bee_port/material_21",
+      "sprite": "create_battle_creatures:entity/combat/fluid_bee_port/material_21"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/combat/recon_station/material_17",
+      "sprite": "create_battle_creatures:entity/combat/recon_station/material_17"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_12"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/mechanical_allay_10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/allay_magnet_6"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/allay_magnet_7"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/allay_magnet_8"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/allay_magnet_9"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/allay_magnet_10"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/packager_horizontal_unpowered"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/packager_iris_closed"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/funnel/funnel_closed"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/funnel/funnel_open"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/depot_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/vault/vault_front_small"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/palettes/framed_glass"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/vault/vault_top_small"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/vault/vault_side_small"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/brass_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/industrial_iron_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/railway_casing_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/andesite_casing"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/packager_details"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/packager_horizontal_powered"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/port2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/copper/copper_shingles"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/copper/oxidized_copper_shingles"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_22"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_23"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_24"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_25"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/transport/transport_station_26"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/scaffold/andesite_scaffold_connected"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/andesite_block"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/girder_pole_side_connected"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/cam_linkage"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/rose_quartz_lamp_powered"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/shulker_emplacement/material_16"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create_battle_creatures:entity/shulker_emplacement/material_19"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:block/rose_quartz_lamp"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "create:particle/soul_base_7"
+    }
+  ]
+}

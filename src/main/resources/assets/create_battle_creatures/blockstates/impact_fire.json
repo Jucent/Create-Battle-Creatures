@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "create_battle_creatures:block/impact_fire" }
+  }
+}

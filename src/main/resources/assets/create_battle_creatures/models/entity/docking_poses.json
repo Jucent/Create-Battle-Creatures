@@ -1,0 +1,227 @@
+{
+  "phantom_bomber": {
+    "wing_left_inner_翼根": [
+      0,
+      0,
+      -72
+    ],
+    "wing_left_outer_外翼": [
+      0,
+      0,
+      -32
+    ],
+    "tail_root_尾根": [
+      0,
+      0,
+      0
+    ],
+    "head_幻翼头部": [
+      0,
+      0,
+      0
+    ],
+    "wing_right_inner_翼根": [
+      0,
+      0,
+      72
+    ],
+    "wing_right_outer_外翼": [
+      0,
+      0,
+      32
+    ]
+  },
+  "mechanical_bee": {
+    "wing_left": [
+      0,
+      0,
+      -65
+    ],
+    "wing_right": [
+      0,
+      0,
+      65
+    ]
+  },
+  "recon_bat": {
+    "wing_左 翼根": [
+      0,
+      0,
+      -78
+    ],
+    "wing_右 翼根": [
+      0,
+      0,
+      78
+    ],
+    "head 侦察头": [
+      0,
+      0,
+      0
+    ]
+  },
+  "mechanical_parrot": {
+    "wing_left_肩轴": [
+      0,
+      0,
+      0
+    ],
+    "wing_right_肩轴": [
+      0,
+      0,
+      0
+    ],
+    "leg_left_机械爪": [
+      0,
+      0,
+      0
+    ],
+    "leg_right_机械爪": [
+      0,
+      0,
+      0
+    ],
+    "tail_阶梯尾羽": [
+      0,
+      0,
+      0
+    ]
+  },
+  "mechanical_allay": {
+    "wing_left_悦灵薄翼": [
+      0,
+      -60,
+      0
+    ],
+    "wing_right_悦灵薄翼": [
+      0,
+      60,
+      0
+    ],
+    "arm_left_拾取机械臂": [
+      -22,
+      0,
+      10
+    ],
+    "arm_right_拾取机械臂": [
+      -22,
+      0,
+      -10
+    ]
+  },
+  "allay_magnet": {
+    "wing_left_悦灵薄翼": [
+      0,
+      -60,
+      0
+    ],
+    "wing_right_悦灵薄翼": [
+      0,
+      60,
+      0
+    ],
+    "arm_left_拾取机械臂": [
+      -22,
+      0,
+      10
+    ],
+    "arm_right_拾取机械臂": [
+      -22,
+      0,
+      -10
+    ]
+  },
+  "focus_guardian": {
+    "tail_0_第一节尾巴": [
+      0,
+      0,
+      0
+    ],
+    "tail_1_第二节尾巴": [
+      0,
+      0,
+      0
+    ],
+    "tail_2_第三节尾鳍": [
+      0,
+      0,
+      0
+    ],
+    "focus_top_折叠聚焦镜": [
+      -22,
+      0,
+      0
+    ],
+    "focus_right_折叠聚焦镜": [
+      -22,
+      0,
+      0
+    ],
+    "focus_bottom_折叠聚焦镜": [
+      -22,
+      0,
+      0
+    ],
+    "focus_left_折叠聚焦镜": [
+      -22,
+      0,
+      0
+    ]
+  },
+  "guardian_sustained": {
+    "tail_0_第一节尾巴": [
+      0,
+      0,
+      0
+    ],
+    "tail_1_第二节尾巴": [
+      0,
+      0,
+      0
+    ],
+    "tail_2_第三节尾鳍": [
+      0,
+      0,
+      0
+    ]
+  },
+  "guardian_breaching": {
+    "tail_0_第一节尾巴": [
+      0,
+      0,
+      0
+    ],
+    "tail_1_第二节尾巴": [
+      0,
+      0,
+      0
+    ],
+    "tail_2_第三节尾鳍": [
+      0,
+      0,
+      0
+    ]
+  },
+  "phantom_rocket": {
+    "wing_left_inner_翼根": [
+      0,
+      0,
+      -72
+    ],
+    "wing_right_inner_翼根": [
+      0,
+      0,
+      72
+    ],
+    "wing_left_outer_外翼": [
+      0,
+      0,
+      -32
+    ],
+    "wing_right_outer_外翼": [
+      0,
+      0,
+      32
+    ]
+  }
+}
