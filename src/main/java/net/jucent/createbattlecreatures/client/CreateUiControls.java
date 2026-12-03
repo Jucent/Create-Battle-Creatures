@@ -38,7 +38,13 @@ public final class CreateUiControls {
         return pencil;
     }
     public static IconButton button(int x,int y,ScreenElement icon,String title,Runnable action) {
-        var button=new IconButton(x,y,icon);button.setToolTip(Component.literal(title));button.withCallback(action);return button;
+        return button(x,y,icon,action,Component.literal(title));
+    }
+    public static IconButton button(int x,int y,ScreenElement icon,Runnable action,Component... lines) {
+        var button=new IconButton(x,y,icon);setTooltip(button,lines);button.withCallback(action);return button;
+    }
+    public static void setTooltip(IconButton button,Component... lines) {
+        var tooltip=button.getToolTip();tooltip.clear();tooltip.addAll(List.of(lines));
     }
     public static IconButton latched(int x,int y,ScreenElement icon,String title,Runnable action,BooleanSupplier selected) {
         var button=new IconButton(x,y,icon) {

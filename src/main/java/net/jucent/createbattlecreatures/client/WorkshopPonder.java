@@ -276,7 +276,7 @@ final class WorkshopPonder {
         for(int frame=1;frame<=ticks;frame++){
             Vec3 at=start.lerp(end,frame/(double)ticks);
             scene.world().modifyEntity(shot,entity->entity.setPos(at));
-            if(kind!=AircraftAmmunition.AERIAL_BOMB&&frame%2==0)emit(scene,at.subtract(heading.scale(.2)),ParticleTypes.SMOKE,Vec3.ZERO,2);
+            if(!kind.isBomb()&&frame%2==0)emit(scene,at.subtract(heading.scale(.2)),ParticleTypes.SMOKE,Vec3.ZERO,2);
             scene.idle(1);
         }
         scene.world().modifyEntity(shot,entity->entity.discard());

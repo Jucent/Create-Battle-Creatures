@@ -2,6 +2,9 @@ package net.jucent.createbattlecreatures.bee;
 
 import com.simibubi.create.content.fluids.potion.PotionFluidHandler;
 import net.jucent.createbattlecreatures.BionicTechMod;
+import net.jucent.createbattlecreatures.combat.BattleData;
+import net.jucent.createbattlecreatures.combat.CombatService;
+import net.jucent.createbattlecreatures.field.FieldService;
 import net.jucent.createbattlecreatures.compat.MovingStructures;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
@@ -117,7 +120,15 @@ public final class MechanicalBee extends PathfinderMob {
     public boolean needsPortRepair(){return getHealth()<getMaxHealth()||emergencyReturn;}
     public boolean emergencyReturning(){return emergencyReturn;}
     public boolean hasFlightSupplies(){return supplied();}
-    public boolean needsRackReload(){return isPhantom()&&leftRack==0&&rightRack==0&&ammoSlot()>=0;}
+    public boolean hasLoadedAircraftRack(){return leftRack!=0||rightRack!=0;}
+    public boolean needsRackReload(){return isPhantom()&&!hasLoadedAircraftRack()&&ammoSlot()>=0;}
+    int onboardAmmo(){
+        int count=(leftRack==0?0:1)+(rightRack==0?0:1);
+        for(int i=0;i<cargo.getContainerSize();i++){
+            var stack=cargo.getItem(i);if(acceptsAmmo(stack))count+=stack.getCount();
+        }
+        return count;
+    }
     public boolean hasSpentLiquid(){var rule=liquid();return !tank.isEmpty()&&(rule==null||tank.getFluidAmount()<rule.amountPerPulse());}
     private UUID commitment;
     private boolean groundPlaced,redstoneSortie,landing;
@@ -144,11 +155,12 @@ public final class MechanicalBee extends PathfinderMob {
         entityData.set(PORT_ROTATION,net.jucent.createbattlecreatures.assembly.DockingAnimation.attitude(dockRotation(p),dockingYaw,amount));
     }
     private boolean takeoff,takeoffToData;
-    private int takeoffTicks;
+    private int takeoffTicks,takeoffBlockedTicks,departureNoProgress;
+    private long departureNavigationTick=Long.MIN_VALUE;
     private Vec3 takeoffFrom,takeoffEnd;
     public void beginTakeoff(boolean dataFlight){
         net.jucent.createbattlecreatures.field.FlightNotice.clearAutomaticReturn(this);
-        takeoff=true;takeoffToData=dataFlight;takeoffTicks=0;
+        takeoff=true;takeoffToData=dataFlight;takeoffTicks=0;takeoffBlockedTicks=0;departureNoProgress=0;
         var port=port();var frame=port==null?null:port.flightFrame();
         takeoffFrom=frame==null?position():frame.local(position());takeoffEnd=takeoffFrom.add(0,2.5,0);takeoffShip=frame==null?null:frame.ship();
         dockingYaw=port==null?getYRot():port.flightYaw();dockingAlign=port==null?6:net.jucent.createbattlecreatures.assembly.DockingAnimation.alignmentTicks(dockRotation(port));
@@ -158,7 +170,19 @@ public final class MechanicalBee extends PathfinderMob {
     private void takeoffStep(BeePortEntity port){
         getNavigation().stop();getMoveControl().setWantedPosition(getX(),getY(),getZ(),0);setDeltaMovement(Vec3.ZERO);
         var frame=port.flightFrame();if(!port.flightAvailable())return;
-        if(!port.requestTraffic(this))return;
+
+        if(staleTakeoffAt(port)){
+            port.releaseTraffic(this);retireMission();approachReturn();entityData.set(PORT_POSE,false);
+            if(level() instanceof ServerLevel sl&&!servicing()&&!net.jucent.createbattlecreatures.field.FieldService.managed(this)){
+                var data=net.jucent.createbattlecreatures.combat.BattleData.get(sl);
+                data.ledger.resupplyReturns.add(getUUID());data.setDirty();
+            }
+            return;
+        }
+        if(!port.requestTraffic(this)){
+            if(++takeoffBlockedTicks>=80)abortBlockedDeparture(port);
+            return;
+        }
         port.pulseDoor();noPhysics=true;
         if(takeoffFrom==null||!Objects.equals(takeoffShip,frame.ship())){takeoffTicks=0;takeoffFrom=frame.local(net.jucent.createbattlecreatures.compat.MovingStructures.world(this));takeoffEnd=takeoffFrom.add(0,2.5,0);takeoffShip=frame.ship();}
         int duration=net.jucent.createbattlecreatures.combat.CombatRules.config.approachTicks();
@@ -171,16 +195,28 @@ public final class MechanicalBee extends PathfinderMob {
         Vec3 next=frame.transition(takeoffFrom,takeoffEnd,smooth);
         var rotation=net.jucent.createbattlecreatures.assembly.DockingAnimation.attitude(dockRotation(port),port.flightYaw(),net.jucent.createbattlecreatures.assembly.DockingAnimation.alignment(true,elapsed,duration,dockingAlign));
         float fold=net.jucent.createbattlecreatures.assembly.DockingAnimation.fold(true,elapsed,duration,dockingAlign);
-        if(!port.flightSpace(this).clearAnimation(flightPoint(position()),flightPoint(next),entityData.get(PORT_ROTATION),rotation,landingProgress(),fold))return;
+        if(!port.flightSpace(this).clearAnimation(flightPoint(position()),flightPoint(next),entityData.get(PORT_ROTATION),rotation,landingProgress(),fold)){
+            if(++takeoffBlockedTicks>=80)abortBlockedDeparture(port);
+            return;
+        }
+        takeoffBlockedTicks=0;
         takeoffTicks++;dockingYaw=port.flightYaw();portPose(port,net.jucent.createbattlecreatures.assembly.DockingAnimation.alignment(true,elapsed,duration,dockingAlign));setPos(next);setYRot(port.flightYaw());yBodyRot=getYRot();yHeadRot=getYRot();entityData.set(LANDING_PROGRESS,net.jucent.createbattlecreatures.assembly.DockingAnimation.fold(true,elapsed,duration,dockingAlign));
         if(elapsed>=net.jucent.createbattlecreatures.assembly.DockingAnimation.total(duration,dockingAlign)){entityData.set(PORT_POSE,false);takeoff=false;noPhysics=false;port.releaseTraffic(this);if(takeoffToData&&!port.completeDeparture(this))approachReturn();}
     }
 
+    private void abortBlockedDeparture(BeePortEntity port){
+        var focused=net.jucent.createbattlecreatures.field.FieldService.managed(this);
+        retireMission();approachReturn();entityData.set(PORT_POSE,false);
+        maintenance.end();entityData.set(SERVICING,false);
+        if(port.recoverBlockedDeparture(this)){if(!isRemoved())discard();return;}
+        if(focused)net.jucent.createbattlecreatures.field.FieldService.command(this,"RECALL",null,null);
+    }
     private static final EntityDataAccessor<Float> LANDING_PROGRESS=SynchedEntityData.defineId(MechanicalBee.class,EntityDataSerializers.FLOAT);
     public float landingProgress(){return entityData.get(LANDING_PROGRESS);}
     public float landingProgress(float partial){return level().isClientSide?net.minecraft.util.Mth.lerp(partial,previousFold,visualFold):landingProgress();}
     public boolean docking(){return entityData.get(PORT_POSE);}
     public boolean portTransitioning(){return takeoff||landing;}
+    boolean staleTakeoffAt(BeePortEntity port){return takeoff&&position().distanceToSqr(port.worldCenter())>64;}
     @Override public boolean isPushable(){return !docking()&&super.isPushable();}
     @Override public void push(Entity other){if(!docking()&&!(other instanceof MechanicalBee bee&&bee.docking()))super.push(other);}
     public void placeBy(Player p){owner=p.getUUID();entityData.set(OWNER,Optional.of(owner));home=null;homeNetwork=null;homeNetworkKnown=false;commitment=null;landing=false;takeoff=false;noPhysics=false;entityData.set(LANDING_PROGRESS,0f);landingTicks=0;returning=false;redstoneSortie=false;groundPlaced=true;entityData.set(DOCKED,true);setNoGravity(false);}
@@ -293,7 +329,7 @@ public final class MechanicalBee extends PathfinderMob {
     public boolean isPhantom(){return getType()==net.jucent.createbattlecreatures.BionicTechMod.PHANTOM_TYPE.get();}
     public void setAircraftLoadout(int mode){if(isPhantom()&&(mode==BOMB||mode==ROCKET))setAssembly(new AircraftAssembly(mode,AircraftAssembly.ANDESITE,AircraftAssembly.ANDESITE));}
     public ItemStack aircraftItem(){return new ItemStack(isGuardian()?net.jucent.createbattlecreatures.BionicTechMod.MECHANICAL_GUARDIAN.get():isParrot()?net.jucent.createbattlecreatures.BionicTechMod.MECHANICAL_PARROT.get():isPhantom()?net.jucent.createbattlecreatures.BionicTechMod.MECHANICAL_PHANTOM.get():net.jucent.createbattlecreatures.BionicTechMod.MECHANICAL_BEE.get());}
-    public boolean acceptsAmmo(ItemStack stack){if(isGuardian())return stack.is(net.jucent.createbattlecreatures.BionicTechMod.REDSTONE_ENERGY_CELL.get());if(isParrot())return mode()==ITEM&&stack.is(net.jucent.createbattlecreatures.BionicTechMod.BEE_DART.get())&&BeeAmmo.rule(stack)!=null;if(!isPhantom())return mode()==ITEM&&BeeAmmo.rule(stack)!=null;if(mode()!=BOMB&&mode()!=ROCKET)return false;var kind=net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.from(stack);return kind!=null&&(mode()==BOMB?kind==net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.AERIAL_BOMB:kind!=net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.AERIAL_BOMB);}
+    public boolean acceptsAmmo(ItemStack stack){if(isGuardian())return stack.is(net.jucent.createbattlecreatures.BionicTechMod.REDSTONE_ENERGY_CELL.get());if(isParrot())return mode()==ITEM&&stack.is(net.jucent.createbattlecreatures.BionicTechMod.BEE_DART.get())&&BeeAmmo.rule(stack)!=null;if(!isPhantom())return mode()==ITEM&&BeeAmmo.rule(stack)!=null;if(mode()!=BOMB&&mode()!=ROCKET)return false;var kind=net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.from(stack);return kind!=null&&((mode()==BOMB)==kind.isBomb());}
     public boolean acceptsSupply(ItemStack stack){return acceptsAmmo(stack);}
     private double weaponRange(){int slot=ammoSlot();if(isPhantom()){int rack=leftRack!=0?leftRack:rightRack;return rack!=0?net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.values()[rack-1].profile().range():slot<0?0:net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.from(cargo.getItem(slot)).profile().range();}return mode()==ITEM?bullet(cargo.getItem(slot)).range():liquid().range();}
     public double attackRange(){return supplied()?(isGuardian()?GuardianRules.config.range():weaponRange()):0;}
@@ -309,7 +345,7 @@ public final class MechanicalBee extends PathfinderMob {
     private boolean supplied(){if(!assembled())return false;if(isGuardian()&&guardianAssembly().head()!=GuardianAssembly.BURST&&guardianEnergy.active())return true;if(isPhantom()&&(leftRack!=0||rightRack!=0))return true;if(mode()==ITEM||isPhantom()){int slot=ammoSlot();return slot>=0;}var f=liquid();return mode()==FLUID&&f!=null&&tank.getFluidAmount()>=f.amountPerPulse();}
     @Override protected void customServerAiStep(){
         var projected=net.jucent.createbattlecreatures.compat.MovingStructures.world(this);if(!projected.equals(position())){setPos(projected);getNavigation().stop();}
-        super.customServerAiStep();if(!takeoff&&!landing)entityData.set(PORT_POSE,false);flightAim=null;if(isGuardian()&&level().getGameTime()>=guardianFlashUntil)entityData.set(GUARDIAN_BEAM,0);
+        super.customServerAiStep();if(!takeoff&&!landing)entityData.set(PORT_POSE,false);flightAim=null;rocketAiming=false;if(isGuardian()&&level().getGameTime()>=guardianFlashUntil)entityData.set(GUARDIAN_BEAM,0);
         if(isParrot()){
             entityData.set(PARROT_MOUTH,Math.max(0,parrotMouth()-.25f));
             if(getTarget()==null&&!net.jucent.createbattlecreatures.field.FieldService.forcedAttack(this)){parrotWindup=0;entityData.set(PARROT_HEAD_YAW,net.minecraft.util.Mth.approach(parrotHeadYaw(),0,8));entityData.set(PARROT_HEAD_PITCH,net.minecraft.util.Mth.approach(parrotHeadPitch(),0,8));}
@@ -356,7 +392,9 @@ public final class MechanicalBee extends PathfinderMob {
         if(mode()==NONE){restOnGround();return;}
         if(p!=null&&!p.accepts(this)){p.unbind(getUUID());home=null;p=null;landing=false;noPhysics=false;}
         if(home==null||p==null&&MovingStructures.loadedChunk(sl,home)!=null){
-            if((tickCount+getId())%combat.homeSearchTicks()==0&&mode()!=NONE){var candidate=net.jucent.createbattlecreatures.combat.CombatService.findPort(sl,this);if(candidate!=null&&candidate.bind(this)){attachHome(candidate.getBlockPos());p=candidate;}}
+
+            boolean firstPlacementSearch=home==null&&groundPlaced&&(tickCount==1||tickCount==5);
+            if(firstPlacementSearch||(tickCount+getId())%combat.homeSearchTicks()==0){var candidate=net.jucent.createbattlecreatures.combat.CombatService.findPort(sl,this);if(candidate!=null&&candidate.bind(this)){attachHome(candidate.getBlockPos());p=candidate;}}
             if(p==null){restOnGround();return;}
         }
         if(p==null||!p.flightAvailable()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);return;}
@@ -389,6 +427,9 @@ public final class MechanicalBee extends PathfinderMob {
             return;
         }
         var data=net.jucent.createbattlecreatures.combat.BattleData.get(sl);var promise=data.ledger.commitments.get(commitment);var task=promise==null?null:data.ledger.tasks.get(promise.task);
+        if(task!=null&&task.patrol){followReconPatrol(sl,p,data,promise,task);return;}
+        var recon=task==null?null:net.jucent.createbattlecreatures.combat.CombatService.station(sl,task.station);
+        if(recon!=null&&recon.followsPatrol(task)){returnData(p);return;}
         if(p.redstoneMode&&(task==null||task.priority!=2)){if(p.powered()){data.ledger.withdraw(commitment);data.ledger.finishReturn(commitment);commitment=null;redstoneSortie=true;data.setDirty();return;}returnData(p);return;}
         if(task!=null&&!task.open()){UUID next=net.jucent.createbattlecreatures.combat.CombatService.reassign(sl,this,p,commitment);if(next!=null){commitment=next;return;}}
         if((task==null||!task.open())&&ready()&&!p.redstoneMode){
@@ -405,10 +446,58 @@ public final class MechanicalBee extends PathfinderMob {
             if(nearby!=null){data.ledger.arrive(commitment,sl.getGameTime());data.setDirty();setTarget(nearby);engage(nearby);return;}
             var at=task.anchor;Vec3 destination=new Vec3(at.x(),at.y()+(isGuardian()?GuardianRules.config.cruiseHeight():isParrot()?ParrotRules.config.cruiseHeight():cfg.flightHeight()),at.z());
             if(!FlightVisibility.observed(sl,position(),getType())||tickCount%cfg.navigationIntervalTicks()==0&&!FlightTravel.physicalRoute(sl,position(),destination)){p.virtualDeparture(this,task,commitment);return;}
-            if(distanceToSqr(destination)<16){if(!data.ledger.arrive(commitment,sl.getGameTime())){returnData(p);return;}data.setDirty();}else{if(isPhantom()&&p.flightFrame().ship()!=null||tickCount%cfg.navigationIntervalTicks()==0)moveLoaded(destination);return;}}
+            if(distanceToSqr(destination)<16){if(!data.ledger.arrive(commitment,sl.getGameTime())){returnData(p);return;}data.setDirty();}else{if(shipDeparture(p)||tickCount%cfg.navigationIntervalTicks()==0)moveLoaded(destination);return;}}
         if((tickCount+getId())%cfg.scanIntervalTicks()==0){var chosen=net.jucent.createbattlecreatures.combat.CombatService.targetForTask(sl,task,this,false);setTarget(chosen!=null?chosen:selfDefenseTarget());}
         if(getTarget()!=null&&enemy(getTarget()))engage(getTarget());
         else if(isGuardian())guardianStandby(new Vec3(task.anchor.x(),task.anchor.y(),task.anchor.z()));
+    }
+    private void followReconPatrol(ServerLevel level,BeePortEntity port,
+            net.jucent.createbattlecreatures.combat.BattleData data,
+            net.jucent.createbattlecreatures.combat.BattleLedger.Commitment promise,
+            net.jucent.createbattlecreatures.combat.BattleLedger.Task task){
+        var station=net.jucent.createbattlecreatures.combat.CombatService.station(level,task.station);
+        var at=station==null?null:station.patrolLeader(station.slotOf(task));
+        if(!task.open()||!promise.occupies()||port.redstoneMode||!task.network.equals(port.network)||at==null
+            ||!level.isPositionEntityTicking(BlockPos.containing(at.x(),at.y(),at.z()))){
+            data.ledger.resupplyReturns.add(getUUID());data.setDirty();returnData(port);return;
+        }
+        var cfg=BeeRules.config;long now=level.getGameTime();
+        boolean enRoute=promise.state==net.jucent.createbattlecreatures.combat.BattleLedger.Flight.EN_ROUTE;
+        if(enRoute&&!data.ledger.rallyReady(commitment,now)){
+            setTarget(null);navigateHull(port,port.holdingPoint(this),Math.min(.4,FlightTravel.speed(this)),false);data.setDirty();return;
+        }
+
+        int lane=Math.floorMod(getUUID().hashCode(),24);
+        double angle=(lane%8)*Math.PI/4,radius=3+2*(lane/8);
+        Vec3 leader=new Vec3(at.x(),at.y(),at.z());
+        Vec3 destination=leader.add(Math.cos(angle)*radius,2+lane%3,Math.sin(angle)*radius);
+        if(!loadedArea(destination,0))destination=leader;
+        var current=getTarget();
+        if(current!=null&&(!enemy(current)||!net.jucent.createbattlecreatures.combat.CombatService.patrolTargetValid(level,task,current)))releaseFireControl();
+        if((tickCount+getId())%cfg.scanIntervalTicks()==0){
+            var chosen=net.jucent.createbattlecreatures.combat.CombatService.targetForTask(level,task,this,enRoute);
+            if(chosen==null&&getTarget()!=null)releaseFireControl();else setTarget(chosen);
+        }
+        boolean highEscort=getTarget()==null&&isPhantom()&&leftRack==net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.ARMOR_PIERCING_BOMB.ordinal()+1;
+        if(highEscort)destination=abovePatrolCanopy(level,destination);
+        if(enRoute&&(getTarget()!=null||distanceToSqr(destination)<16)){
+            if(!data.ledger.arrive(commitment,now)){returnData(port);return;}data.setDirty();
+        }
+        if(getTarget()!=null){engage(getTarget());return;}
+        if(highEscort){flightAim=destination;return;}
+        if(shipDeparture(port)||(tickCount+getId())%cfg.navigationIntervalTicks()==0){
+            if(distanceToSqr(destination)>2.25)moveLoaded(destination);else getNavigation().stop();
+        }
+    }
+    private Vec3 abovePatrolCanopy(ServerLevel level,Vec3 destination){
+        double y=destination.y;
+        double width=getBbWidth()/2+.025;
+        for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2){
+            var at=BlockPos.containing(destination.x+x*width,0,destination.z+z*width);
+            var chunk=level.getChunkSource().getChunkNow(at.getX()>>4,at.getZ()>>4);
+            if(chunk!=null)y=Math.max(y,chunk.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,at.getX()&15,at.getZ()&15)+5);
+        }
+        return new Vec3(destination.x,Math.min(y,level.getMaxBuildHeight()-getBbHeight()-1),destination.z);
     }
     private LivingEntity selfDefenseTarget(){double radius=isParrot()?attackRange():BeeRules.config.defenseRadius();var area=getBoundingBox().inflate(radius,isGuardian()?Math.max(radius,GuardianRules.config.cruiseHeight()+4):radius,radius);return net.jucent.createbattlecreatures.combat.CombatService.chooseTarget((ServerLevel)level(),this,level().getEntitiesOfClass(LivingEntity.class,area,e->enemy(e)&&(!isParrot()||distanceToSqr(e)<=radius*radius&&Interception.flying(e)&&loadedArea(e.getEyePosition(),0))&&hasLineOfSight(e)),getTarget());}
     private void fieldStep(){
@@ -549,7 +638,9 @@ public final class MechanicalBee extends PathfinderMob {
     public int visualPayloadKind(){return payloadKind()!=0?payloadKind():shotAnimationTicks>0?lastPayloadKind:0;}
     private int divePhase;
     private Vec3 runStart,runEnd,runEntry,releasePoint,runCenter;
+    private boolean piercingPass;
     private boolean flankAttack;
+    private Vec3 committedRocketAim;
     private int runTicks;
     private int leftRack,rightRack,reloadTicks,burstTicks;
     private Vec3 flightAim,escapeDirection;
@@ -567,15 +658,46 @@ public final class MechanicalBee extends PathfinderMob {
         }
         syncPayload();
     }
+    private boolean rocketAiming;
+    private static final int ATTACK_STALL_TICKS=100;
+    private static final double ATTACK_STALL_DISTANCE_SQR=.75*.75;
+    private boolean attackSteering;
+    private Vec3 attackProgressAnchor;
+    private int attackStallTicks;
+
+    private void checkAttackStall(ServerLevel level,Vec3 before){
+        if(!attackSteering||returning||takeoff||landing||!isAlive()){
+            attackProgressAnchor=null;attackStallTicks=0;return;
+        }
+
+        if(attackProgressAnchor==null)attackProgressAnchor=before;
+        if(position().distanceToSqr(attackProgressAnchor)>=ATTACK_STALL_DISTANCE_SQR){
+            attackProgressAnchor=position();attackStallTicks=0;return;
+        }
+        if(++attackStallTicks<ATTACK_STALL_TICKS)return;
+        attackProgressAnchor=null;attackStallTicks=0;
+        if(diveTarget!=null)CombatService.deferTarget(level,getUUID(),diveTarget);
+        boolean field=FieldService.managed(this);
+        if(!field){
+
+            var data=BattleData.get(level);data.ledger.resupplyReturns.add(getUUID());data.setDirty();
+        }
+        retireMission();approachReturn();
+        if(field)FieldService.command(this,"RECALL",null,null);
+        hullRouting=false;portNavigation.reset();getNavigation().stop();setDeltaMovement(Vec3.ZERO);
+    }
     private void steerAircraft(){
+        boolean aiming=rocketAiming;rocketAiming=false;
+        float aimYaw=getYRot(),aimPitch=getXRot();
         getNavigation().stop();xxa=0;yya=0;zza=0;setSpeed(0);
         Vec3 delta=flightAim.subtract(position());
-        if(delta.lengthSqr()<.25){setDeltaMovement(getDeltaMovement().scale(.8));return;}
+        if(delta.lengthSqr()<.25){setDeltaMovement(getDeltaMovement().scale(.8));attackSteering=false;return;}
         var homePort=port();var space=navigationSpace(homePort);
         Vec3 probe=position().add(delta.scale(Math.min(1,4/delta.length())));
         if(hullRouting||!space.clear(flightPoint(position()),flightPoint(probe))){
             hullRouting=true;
             if(navigateHull(homePort,flightAim,Math.min(.65,flightSpeed()*.25),false))hullRouting=false;
+            if(aiming)setRocketAttitude(aimYaw,aimPitch);
             return;
         }
         float desiredYaw=(float)(Math.toDegrees(Math.atan2(delta.z,delta.x))-90);
@@ -592,6 +714,7 @@ public final class MechanicalBee extends PathfinderMob {
             hullRouting=true;
         }
         setDeltaMovement(velocity);
+        if(aiming){setRocketAttitude(aimYaw,aimPitch);return;}
         if(velocity.horizontalDistanceSqr()>.00001){float yaw=(float)(Math.toDegrees(Math.atan2(velocity.z,velocity.x))-90);setYRot(yaw);yBodyRot=yaw;yHeadRot=yaw;}
         float shownPitch=(float)Math.toDegrees(Math.atan2(-velocity.y,Math.max(.001,velocity.horizontalDistance())));
         setXRot(shownPitch);entityData.set(AIR_PITCH,shownPitch);
@@ -607,27 +730,68 @@ public final class MechanicalBee extends PathfinderMob {
     private record WeaponAim(Vec3 point,UUID id,LivingEntity entity){Vec3 velocity(){return entity==null?Vec3.ZERO:entity.getDeltaMovement();}}
     private void deferAttack(LivingEntity target){
         if(target!=null)net.jucent.createbattlecreatures.combat.CombatService.deferTarget((ServerLevel)level(),getUUID(),target.getUUID());
-        setTarget(null);diveTarget=null;burstTicks=0;divePhase=4;
+        setTarget(null);diveTarget=null;committedRocketAim=null;burstTicks=0;divePhase=4;
     }
-    private boolean planRun(WeaponAim target,net.jucent.createbattlecreatures.ordnance.OrdnanceRules.Profile rule){
+    private boolean piercingPassLeg(net.jucent.createbattlecreatures.combat.ScoutCollision space,Vec3 from,Vec3 to){
+
+        int pieces=Math.max(1,(int)Math.ceil(from.distanceTo(to)/4));
+        var previous=flightPoint(from);
+        for(int i=1;i<=pieces;i++){
+            var next=flightPoint(from.lerp(to,(double)i/pieces));
+            if(!space.clear(previous,next))return false;
+            previous=next;
+        }
+        return true;
+    }
+    private boolean planPiercingPass(WeaponAim target,net.jucent.createbattlecreatures.ordnance.OrdnanceRules.Profile rule){
+        var center=target.point();
+        var space=navigationSpace(port());
+        double leg=Math.min(12,rule.retreatDistance());
+
+        for(int extra:new int[]{0,4,8,12,18,24,28,32}){
+            double altitude=Math.max(rule.attackHeight(),rule.cruiseHeight()-2)+extra;
+            if(Math.hypot(4,altitude+getEyeHeight()+1)>rule.range())break;
+            var release=center.add(escapeDirection.scale(4)).add(0,altitude,0);
+            var start=release.add(escapeDirection.scale(leg)).add(0,6,0);
+            var end=release.add(escapeDirection.scale(-leg)).add(0,6,0);
+            if(!piercingPassLeg(space,start,release)||!piercingPassLeg(space,release,end))continue;
+            if(directBombShot(rule,release.add(0,getEyeHeight(),0),center,true)==null)continue;
+            releasePoint=release;runStart=start;runEnd=end;divePhase=0;runTicks=0;
+            return true;
+        }
+        return false;
+    }
+    private boolean planRun(WeaponAim target,net.jucent.createbattlecreatures.ordnance.AircraftAmmunition kind){
+        var rule=kind.profile();
         Vec3 center=target.point();runCenter=center;
         Vec3 away=position().subtract(center).multiply(1,0,1);
         if(away.lengthSqr()<1)away=Vec3.directionFromRotation(0,getYRot());
         escapeDirection=away.normalize();
-        releasePoint=center.add(0,rule.attackHeight(),0);flankAttack=false;runEntry=null;
+        releasePoint=center.add(0,rule.attackHeight(),0);flankAttack=false;runEntry=null;committedRocketAim=null;
+        piercingPass=kind==net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.ARMOR_PIERCING_BOMB&&planPiercingPass(target,rule);
+        if(piercingPass)return true;
+        Vec3 fallbackStart=null,fallbackRelease=null,fallbackEnd=null;
         boolean elevated=false;
 
-        for(int extra:new int[]{0,4,8,12,20,28,32}){
-            var release=center.add(0,rule.attackHeight()+extra,0);
-            double height=Math.max(rule.cruiseHeight(),rule.attackHeight()+extra+4);
+        boolean bomb=mode()==BOMB;
+        for(int extra:bomb?new int[]{0,6,12,20,28,32}:new int[]{0,4,8,12,20,28,32}){
+            double dropHeight=bomb?Math.max(rule.attackHeight(),rule.cruiseHeight()-2)+extra:rule.attackHeight();
+            if(bomb&&dropHeight+getEyeHeight()>rule.range())break;
+            var release=center.add(0,dropHeight,0);
+            double height=bomb?Math.max(rule.cruiseHeight(),dropHeight+2):Math.max(rule.cruiseHeight(),rule.attackHeight()+extra+4);
             var start=center.add(escapeDirection.scale(rule.retreatDistance())).add(0,height,0);
             var end=center.add(escapeDirection.scale(-rule.retreatDistance())).add(0,height,0);
-            if(aircraftCorridor(start,release)&&aircraftCorridor(release,end)&&aircraftShotFrom(target,rule,release.add(0,getEyeHeight(),0))!=null){
+            if(!aircraftCorridor(start,release)||!aircraftCorridor(release,end))continue;
+            if(aircraftShotFrom(target,kind,release.add(0,getEyeHeight(),0))!=null){
                 releasePoint=release;runStart=start;runEnd=end;elevated=true;break;
             }
+            if(fallbackStart==null){fallbackStart=start;fallbackRelease=release;fallbackEnd=end;}
+            if(!bomb)break;
         }
+        if(!elevated&&fallbackStart!=null){releasePoint=fallbackRelease;runStart=fallbackStart;runEnd=fallbackEnd;elevated=true;}
         if(!elevated){
-            var flank=net.jucent.createbattlecreatures.ordnance.AttackGeometry.flank(center,away,rule.retreatDistance(),rule.cruiseHeight(),getEyeHeight(),mode()==BOMB,rule,this::aircraftCorridor,this::clearShot);
+            var flank=net.jucent.createbattlecreatures.ordnance.AttackGeometry.flank(center,away,rule.retreatDistance(),rule.cruiseHeight(),getEyeHeight(),bomb,this::aircraftCorridor,
+                origin->aircraftShotFrom(target,kind,origin)!=null,true);
             if(flank==null){deferAttack(target.entity());runEnd=position().add(escapeDirection.scale(rule.retreatDistance()));return false;}
             flankAttack=true;runEntry=flank.entry();releasePoint=flank.release();escapeDirection=flank.direction();
             runStart=flank.exit();runEnd=flank.exit();
@@ -635,17 +799,43 @@ public final class MechanicalBee extends PathfinderMob {
         divePhase=0;runTicks=0;return true;
     }
     private Vec3 aircraftShot(WeaponAim target,net.jucent.createbattlecreatures.ordnance.AircraftAmmunition kind){
-        return aircraftShotFrom(target,kind.profile(),getEyePosition());
+        return aircraftShotFrom(target,kind,getEyePosition());
     }
-    private Vec3 aircraftShotFrom(WeaponAim target,net.jucent.createbattlecreatures.ordnance.OrdnanceRules.Profile rule,Vec3 origin){
+    private Vec3 aircraftShotFrom(WeaponAim target,net.jucent.createbattlecreatures.ordnance.AircraftAmmunition kind,Vec3 origin){
+        var rule=kind.profile();
+        boolean piercing=kind==net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.ARMOR_PIERCING_BOMB;
         Vec3 center=target.point();
-        if(mode()!=BOMB){if(clearShot(origin,center))return center.subtract(origin);}
-        else{
-            Vec3 velocity=net.jucent.createbattlecreatures.ordnance.AttackGeometry.bombVelocity(origin,center,rule.speed(),rule.gravity(),rule.lifetimeTicks());
-            if(net.jucent.createbattlecreatures.ordnance.AttackGeometry.clearTrajectory(origin,center,velocity,rule.gravity(),rule.lifetimeTicks(),this::clearShot))return velocity;
+        if(mode()!=BOMB){
+            if(!net.jucent.createbattlecreatures.ordnance.AttackGeometry.rocketReleaseWindow(origin,center,rule))return null;
+            if(clearShot(origin,center))return center.subtract(origin);
         }
-        return net.jucent.createbattlecreatures.ordnance.AttackGeometry.splashVelocity(origin,center,mode()==BOMB,rule,this::aircraftImpact,
+        else{
+            if(origin.y<center.y+.5||origin.distanceToSqr(center)>rule.range()*rule.range())return null;
+            Vec3 velocity=directBombShot(rule,origin,center,piercing);
+            if(velocity!=null)return velocity;
+        }
+        return net.jucent.createbattlecreatures.ordnance.AttackGeometry.splashVelocity(origin,center,mode()==BOMB,rule,()->piercing?new net.jucent.createbattlecreatures.ordnance.BombPenetration.Preview((ServerLevel)level(),this)::hit:this::aircraftImpact,
             (impact,point)->clearShot(impact,target.entity()==null?point:target.entity().getEyePosition()));
+    }
+    private Vec3 directBombShot(net.jucent.createbattlecreatures.ordnance.OrdnanceRules.Profile rule,Vec3 origin,Vec3 center,boolean piercing){
+        if(origin.y<center.y+.5||origin.distanceToSqr(center)>rule.range()*rule.range())return null;
+        Vec3 velocity=net.jucent.createbattlecreatures.ordnance.AttackGeometry.bombVelocity(origin,center,rule.speed(),rule.gravity(),rule.lifetimeTicks());
+        if(velocity==null)return null;
+        var trace=piercing?new net.jucent.createbattlecreatures.ordnance.BombPenetration.Preview((ServerLevel)level(),this):null;
+        return net.jucent.createbattlecreatures.ordnance.AttackGeometry.clearTrajectory(origin,center,velocity,rule.gravity(),rule.lifetimeTicks(),trace==null?this::clearShot:(from,to)->trace.hit(from,to)==null)?velocity:null;
+    }
+    private Vec3 committedAircraftShot(WeaponAim target,net.jucent.createbattlecreatures.ordnance.AircraftAmmunition kind){
+        var rule=kind.profile();var origin=getEyePosition();
+        for(Vec3 aim:new Vec3[]{target.point(),runCenter}){
+            var offset=aim.subtract(origin);
+            if(kind.isBomb()?offset.y>-.5||offset.lengthSqr()>rule.range()*rule.range():
+                !net.jucent.createbattlecreatures.ordnance.AttackGeometry.rocketReleaseWindow(origin,aim,rule))continue;
+            if(!CombatService.loadedRay((ServerLevel)level(),origin,aim))continue;
+            if(!kind.isBomb())return offset;
+            var velocity=net.jucent.createbattlecreatures.ordnance.AttackGeometry.bombVelocity(origin,aim,rule.speed(),rule.gravity(),rule.lifetimeTicks());
+            return velocity==null?new Vec3(0,-1,0):velocity;
+        }
+        return null;
     }
     private Vec3 aircraftImpact(Vec3 from,Vec3 to){
         if(!loadedArea(from,0)||!loadedArea(to,0))return from;
@@ -653,6 +843,7 @@ public final class MechanicalBee extends PathfinderMob {
         return hit.getType()==HitResult.Type.MISS?null:hit.getLocation();
     }
     private void engageAircraft(WeaponAim target){
+        attackSteering=true;
         int kindId=leftRack!=0?leftRack:rightRack;
         int slot=ammoSlot();
         if(kindId==0&&slot<0)return;
@@ -665,26 +856,15 @@ public final class MechanicalBee extends PathfinderMob {
         entityData.set(DOCKED,false);
         if(burstTicks>0){
             flightAim=releasePoint;
-            if(--burstTicks==0&&kindId!=0){Vec3 shot=aircraftShot(target,kind);if(shot!=null)fireAircraft(kind,shot);}
+            burstTicks--;
+            if(kindId!=0&&cooldown==0){
+                Vec3 shot=aircraftShot(target,kind);
+                if(shot!=null&&fireAircraft(kind,shot))burstTicks=0;
+            }
             if(burstTicks==0)divePhase=flankAttack?4:2;
             return;
         }
-
-        if(kindId!=0&&cooldown==0&&divePhase!=2&&divePhase!=4&&(newTarget||Math.floorMod(tickCount+getId(),10)==0)
-            &&getEyePosition().distanceToSqr(center)<=rule.range()*rule.range()){
-            Vec3 aim=center.subtract(getEyePosition());
-            double facing=Math.abs(net.minecraft.util.Mth.wrapDegrees((float)(Math.toDegrees(Math.atan2(aim.z,aim.x))-90)-getYRot()));
-            if(mode()==BOMB?aim.y<-.5:facing<35){
-                Vec3 shot=aircraftShot(target,kind);
-                if(shot!=null&&fireAircraft(kind,shot)){
-                    Vec3 away=position().subtract(center).multiply(1,0,1);if(away.lengthSqr()<1)away=Vec3.directionFromRotation(0,getYRot());
-                    runCenter=center;runStart=position();releasePoint=position();runEntry=null;flankAttack=false;
-                    runEnd=position().add(away.normalize().scale(rule.retreatDistance())).add(0,3,0);
-                    cooldown=rule.intervalTicks();divePhase=2;runTicks=0;if(mode()==ROCKET&&rightRack!=0)burstTicks=rule.intervalTicks();flightAim=runEnd;return;
-                }
-            }
-        }
-        if(runStart==null&&!planRun(target,rule))return;
+        if(runStart==null&&!planRun(target,kind))return;
         if(++runTicks>net.jucent.createbattlecreatures.combat.CombatRules.config.attackRunTimeoutTicks()){
             deferAttack(target.entity());flightAim=flankAttack&&runEntry!=null?runEntry:runEnd;return;
         }
@@ -701,15 +881,34 @@ public final class MechanicalBee extends PathfinderMob {
             double horizontal=position().subtract(center).horizontalDistanceSqr();
             Vec3 aim=center.subtract(getEyePosition());
             double facing=Math.abs(net.minecraft.util.Mth.wrapDegrees((float)(Math.toDegrees(Math.atan2(aim.z,aim.x))-90)-getYRot()));
-            boolean ready=flankAttack?distanceToSqr(releasePoint)<1:mode()==BOMB?horizontal<9:getY()<=releasePoint.y+2&&distanceToSqr(target.point())<rule.range()*rule.range()&&facing<15;
-            if(ready&&cooldown==0&&kindId!=0){
-                Vec3 shot=aircraftShot(target,kind);
-                if(shot!=null&&fireAircraft(kind,shot)){
-                    cooldown=rule.intervalTicks();if(mode()==ROCKET&&rightRack!=0){burstTicks=rule.intervalTicks();}else divePhase=flankAttack?4:2;
-                    runTicks=0;
-                }else{runStart=null;runEnd=null;}
+            boolean atRelease=distanceToSqr(releasePoint)<1;
+            boolean ready=atRelease||!flankAttack&&!piercingPass&&(mode()==BOMB?horizontal<9:
+                net.jucent.createbattlecreatures.ordnance.AttackGeometry.rocketReleaseWindow(getEyePosition(),center,rule)&&facing<35);
+            if(piercingPass&&atRelease){
+                if(cooldown==0&&kindId!=0){
+                    Vec3 origin=getEyePosition();
+                    Vec3 shot=directBombShot(rule,origin,center,true);
+                    if(shot==null&&center.distanceToSqr(runCenter)<rule.radius()*rule.radius())
+                        shot=directBombShot(rule,origin,runCenter,true);
+                    if(shot==null)shot=committedAircraftShot(target,kind);
+                    if(shot!=null&&fireAircraft(kind,shot))cooldown=rule.intervalTicks();
+                }
+
+                flightAim=runEnd;divePhase=2;runTicks=0;
+                return;
             }
-            if(!flankAttack&&(getY()<center.y+2||horizontal<1))divePhase=2;
+            if((committedRocketAim!=null||ready)&&cooldown==0&&kindId!=0){
+                Vec3 shot=committedRocketAim;
+                if(shot==null&&(mode()==ROCKET||atRelease||runTicks%4==0)){
+                    shot=aircraftShot(target,kind);
+                    if(shot==null&&atRelease)shot=committedAircraftShot(target,kind);
+                    if(shot!=null&&atRelease&&mode()==ROCKET)committedRocketAim=shot;
+                }
+                if(shot!=null&&fireAircraft(kind,shot)){
+                    cooldown=rule.intervalTicks();if(mode()==ROCKET&&rightRack!=0){burstTicks=rule.intervalTicks()+8;}else divePhase=flankAttack?4:2;
+                    committedRocketAim=null;runTicks=0;
+                }
+            }
         }else if(divePhase==4&&runEntry!=null){
             flightAim=runEntry;if(distanceToSqr(runEntry)<1)divePhase=2;
         }else{
@@ -717,9 +916,21 @@ public final class MechanicalBee extends PathfinderMob {
             if(runEnd!=null&&distanceToSqr(runEnd)<9){runStart=null;runEnd=null;divePhase=0;runTicks=0;}
         }
     }
+    private void setRocketAttitude(float yaw,float pitch){
+        setYRot(yaw);yBodyRot=yaw;yHeadRot=yaw;setXRot(pitch);entityData.set(AIR_PITCH,pitch);
+    }
+    private boolean aimRocket(Vec3 direction){
+        float pitch=(float)Math.toDegrees(Math.atan2(-direction.y,direction.horizontalDistance()));
+        float yaw=direction.horizontalDistanceSqr()<1e-6?getYRot():(float)(Math.toDegrees(Math.atan2(direction.z,direction.x))-90);
+        float nextPitch=net.minecraft.util.Mth.approach(getXRot(),pitch,4);
+        float nextYaw=net.minecraft.util.Mth.approachDegrees(getYRot(),yaw,8);
+        rocketAiming=true;setRocketAttitude(nextYaw,nextPitch);
+        return Math.abs(nextPitch-pitch)<.01f&&Math.abs(net.minecraft.util.Mth.wrapDegrees(nextYaw-yaw))<.01f;
+    }
     private boolean fireAircraft(net.jucent.createbattlecreatures.ordnance.AircraftAmmunition kind,Vec3 direction){
         boolean left=leftRack==kind.ordinal()+1;
         if(!left&&rightRack!=kind.ordinal()+1)return false;
+        if(!kind.isBomb()&&!aimRocket(direction))return false;
         if(!net.jucent.createbattlecreatures.ordnance.AircraftProjectile.launch((ServerLevel)level(),this,kind,getEyePosition(),direction))return false;
         if(left)leftRack=0;else rightRack=0;entityData.set(FIRED_KIND,kind.ordinal()+1);
         entityData.set(BODY_KICK,(float)kind.profile().recoilPitchDegrees());entityData.set(TAIL_KICK,(float)kind.profile().recoilOffset());
@@ -1039,7 +1250,7 @@ public final class MechanicalBee extends PathfinderMob {
             public boolean clear(net.jucent.createbattlecreatures.combat.ScoutFlight.Point from,net.jucent.createbattlecreatures.combat.ScoutFlight.Point to){var a=flightPoint(frame.world(new Vec3(from.x(),from.y(),from.z())));var b=flightPoint(frame.world(new Vec3(to.x(),to.y(),to.z())));return inbound?terrain.clearApproach(a,b):terrain.clear(a,b);}
         };
         portFlight.position=flightPoint(frame.local(position()));portFlight.stage=inbound?net.jucent.createbattlecreatures.combat.ScoutFlight.Stage.RETURNING:net.jucent.createbattlecreatures.combat.ScoutFlight.Stage.OUTBOUND;
-        Vec3 before=position();boolean reached=portNavigation.approach(portFlight,flightPoint(frame.local(destination)),speed,level().getGameTime(),space);
+        Vec3 before=position(),localBefore=frame.local(before);boolean reached=portNavigation.approach(portFlight,flightPoint(frame.local(destination)),speed,level().getGameTime(),space);
         Vec3 next=frame.world(new Vec3(portFlight.position.x(),portFlight.position.y(),portFlight.position.z()));
 
         if(inbound?terrain.clearApproach(flightPoint(before),flightPoint(next)):terrain.clear(flightPoint(before),flightPoint(next))){
@@ -1047,7 +1258,15 @@ public final class MechanicalBee extends PathfinderMob {
             if(movement.lengthSqr()>.0001)setXRot(net.minecraft.util.Mth.approach(getXRot(),(float)net.minecraft.util.Mth.clamp(-Math.toDegrees(Math.atan2(movement.y,movement.horizontalDistance())),-35,35),4));
         }
         getMoveControl().setWantedPosition(getX(),getY(),getZ(),0);
-        entityData.set(AIR_PITCH,getXRot());return reached;
+        entityData.set(AIR_PITCH,getXRot());
+        if(!inbound&&p!=null&&frame.ship()!=null&&takeoffTicks>0&&!returning&&before.distanceToSqr(p.worldCenter())<=64){
+            long now=level().getGameTime();
+
+            if(now-departureNavigationTick>2||departureNavigationTick==Long.MIN_VALUE||frame.local(position()).distanceToSqr(localBefore)>.0004||reached)departureNoProgress=0;
+            else if(departureNavigationTick!=now&&++departureNoProgress>=100){abortBlockedDeparture(p);return false;}
+            departureNavigationTick=now;
+        }else departureNoProgress=0;
+        return reached;
     }
 
     private void steerField(Vec3 destination,double speed,boolean slowing){
@@ -1093,7 +1312,8 @@ public final class MechanicalBee extends PathfinderMob {
     }
 
     private boolean loadedArea(Vec3 to,int margin){if(!(level() instanceof ServerLevel sl))return false;int minX=(int)Math.floor(Math.min(getX(),to.x)-margin)>>4,maxX=(int)Math.floor(Math.max(getX(),to.x)+margin)>>4,minZ=(int)Math.floor(Math.min(getZ(),to.z)-margin)>>4,maxZ=(int)Math.floor(Math.max(getZ(),to.z)+margin)>>4;for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)if(sl.getChunkSource().getChunkNow(x,z)==null)return false;return true;}
-    private void moveLoaded(Vec3 to){if(isPhantom()&&port()!=null&&port().flightFrame().ship()!=null){flightAim=to;return;}if(loadedArea(to,0))getNavigation().moveTo(to.x,to.y,to.z,flightSpeed());else getNavigation().stop();}
+    private boolean shipDeparture(BeePortEntity port){return port!=null&&port.flightFrame().ship()!=null&&(isPhantom()||takeoffTicks>0&&distanceToSqr(port.worldCenter())<=100);}
+    private void moveLoaded(Vec3 to){var homePort=port();if(shipDeparture(homePort)){if(isPhantom())flightAim=to;else navigateHull(homePort,to,FlightTravel.speed(this),false);return;}if(loadedArea(to,0))getNavigation().moveTo(to.x,to.y,to.z,flightSpeed());else getNavigation().stop();}
     private boolean fire(WeaponAim target,double range){
         if(!supplied())return false;
         double pitch=Math.toRadians(getXRot());Vec3 forward=Vec3.directionFromRotation(0,getYRot());
@@ -1160,7 +1380,15 @@ public final class MechanicalBee extends PathfinderMob {
         if(!level().isClientSide&&(appliedAssemblyRules!=BeeRules.config||isParrot()&&appliedParrotRules!=ParrotRules.config))setAssembly(assembly());
         if(!level().isClientSide&&emergencyReturn&&!docked())setHealth(1);
         if(!level().isClientSide&&!emergencyReturn&&assembled()&&getHealth()<=getMaxHealth()*BeeRules.config.retreatHealthFraction())startEmergencyReturn();
+        boolean watchAttack=isPhantom()&&level() instanceof ServerLevel;
+        Vec3 before=watchAttack?position():null;
+        if(watchAttack)attackSteering=false;
         super.tick();
+        if(watchAttack){
+
+            if(flightAim==null)attackSteering=false;
+            checkAttackStall((ServerLevel)level(),before);
+        }
         if(level().isClientSide&&isGuardian()&&(guardianBeam()==1||guardianBeam()==2)&&!isSilent())guardianChargeSound.accept(this);
         if(isPhantom()){
             if(!level().isClientSide){if(!servicing())reloadAircraft(1);if(flightAim==null||returning||landing||takeoff)entityData.set(AIR_PITCH,getXRot());}
@@ -1274,5 +1502,5 @@ public final class MechanicalBee extends PathfinderMob {
     }
     @Override protected void dropCustomDeathLoot(ServerLevel sl,net.minecraft.world.damagesource.DamageSource source,boolean recent){}
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);if(isGuardian()){guardianAssembly().save(tag);guardianEnergy.save(tag);}maintenance.save(tag);tag.putInt("LeftRack",leftRack);tag.putInt("RightRack",rightRack);tag.putInt("RackReload",reloadTicks);tag.putBoolean("MechanicalPhantom",isPhantom());tag.putBoolean("MechanicalParrot",isParrot());if(isGuardian())tag.putBoolean("MechanicalGuardian",true);tag.putLong("IdleUntil",idleUntil);if(commitment!=null)tag.putUUID("Commitment",commitment);tag.putBoolean("Takeoff",takeoff);tag.putBoolean("TakeoffToData",takeoffToData);tag.putInt("TakeoffTicks",takeoffTicks);tag.putInt("DockingAlign",dockingAlign);tag.putFloat("DockingYaw",dockingYaw);if(takeoffShip!=null)tag.putUUID("TakeoffShip",takeoffShip);if(takeoffFrom!=null){tag.putDouble("TakeoffX",takeoffFrom.x);tag.putDouble("TakeoffY",takeoffFrom.y);tag.putDouble("TakeoffZ",takeoffFrom.z);}tag.putBoolean("GroundPlaced",groundPlaced);tag.putBoolean("RedstoneSortie",redstoneSortie);if(owner!=null)tag.putUUID("BeeOwner",owner);rememberHomeNetwork();tag.putBoolean("HomeNetworkKnown",homeNetworkKnown);if(homeNetwork!=null)tag.putUUID("HomeNetwork",homeNetwork);if(home!=null)tag.putLong("BeeHome",home.asLong());assembly().save(tag);tag.put("Cargo",cargo.createTag(registryAccess()));tag.put("Tank",tank.writeToNBT(registryAccess(),new CompoundTag()));tag.putBoolean("Returning",returning);tag.putBoolean("EmergencyReturn",emergencyReturn);}
-    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);if(isGuardian()){setGuardianAssembly(GuardianAssembly.load(tag));guardianEnergy.load(tag);}maintenance.load(tag);maintenance.limit(level().getGameTime(),BeeRules.config.maintenanceTicks());leftRack=Math.max(0,Math.min(3,tag.getInt("LeftRack")));rightRack=Math.max(0,Math.min(3,tag.getInt("RightRack")));reloadTicks=Math.max(0,tag.getInt("RackReload"));idleUntil=tag.getLong("IdleUntil");commitment=tag.hasUUID("Commitment")?tag.getUUID("Commitment"):null;takeoff=tag.getBoolean("Takeoff");takeoffToData=tag.getBoolean("TakeoffToData");takeoffTicks=Math.max(0,tag.getInt("TakeoffTicks"));dockingAlign=Math.max(6,Math.min(26,tag.getInt("DockingAlign")));dockingYaw=tag.contains("DockingYaw")?tag.getFloat("DockingYaw"):getYRot();takeoffShip=tag.hasUUID("TakeoffShip")?tag.getUUID("TakeoffShip"):null;takeoffFrom=tag.contains("TakeoffX")?new Vec3(tag.getDouble("TakeoffX"),tag.getDouble("TakeoffY"),tag.getDouble("TakeoffZ")):null;takeoffEnd=takeoffFrom==null?null:takeoffFrom.add(0,2.5,0);groundPlaced=tag.getBoolean("GroundPlaced");redstoneSortie=tag.getBoolean("RedstoneSortie");owner=tag.hasUUID("BeeOwner")?tag.getUUID("BeeOwner"):null;entityData.set(OWNER,Optional.ofNullable(owner));home=tag.contains("BeeHome")?BlockPos.of(tag.getLong("BeeHome")):null;homeNetworkKnown=tag.getBoolean("HomeNetworkKnown");homeNetwork=tag.hasUUID("HomeNetwork")?tag.getUUID("HomeNetwork"):null;var loadedAssembly=AircraftAssembly.load(tag,isPhantom());setAssembly(isGuardian()?new AircraftAssembly(ITEM,0,0):isParrot()?new AircraftAssembly(loadedAssembly.weapon()==ITEM?ITEM:NONE,0,0):loadedAssembly);if(tag.contains("Health"))setHealth(Math.min(getMaxHealth(),tag.getFloat("Health")));cargo.fromTag(tag.getList("Cargo",Tag.TAG_COMPOUND),registryAccess());tank.readFromNBT(registryAccess(),tag.getCompound("Tank"));tank.setCapacity(BeeRules.config.tankCapacity());if(tank.getFluidAmount()>tank.getCapacity())tank.getFluid().setAmount(tank.getCapacity());returning=tag.getBoolean("Returning");emergencyReturn=tag.getBoolean("EmergencyReturn");entityData.set(SERVICING,servicing());boolean resting=AircraftPose.rests(assembled(),servicing(),groundPlaced,takeoff,landing);entityData.set(DOCKED,resting);setNoGravity(!resting);}
+    @Override public void readAdditionalSaveData(CompoundTag tag){super.readAdditionalSaveData(tag);if(isGuardian()){setGuardianAssembly(GuardianAssembly.load(tag));guardianEnergy.load(tag);}maintenance.load(tag);maintenance.limit(level().getGameTime(),BeeRules.config.maintenanceTicks());leftRack=net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.validRackId(tag.getInt("LeftRack"));rightRack=net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.validRackId(tag.getInt("RightRack"));syncPayload();reloadTicks=Math.max(0,tag.getInt("RackReload"));idleUntil=tag.getLong("IdleUntil");commitment=tag.hasUUID("Commitment")?tag.getUUID("Commitment"):null;takeoff=tag.getBoolean("Takeoff");takeoffToData=tag.getBoolean("TakeoffToData");takeoffTicks=Math.max(0,tag.getInt("TakeoffTicks"));dockingAlign=Math.max(6,Math.min(26,tag.getInt("DockingAlign")));dockingYaw=tag.contains("DockingYaw")?tag.getFloat("DockingYaw"):getYRot();takeoffShip=tag.hasUUID("TakeoffShip")?tag.getUUID("TakeoffShip"):null;takeoffFrom=tag.contains("TakeoffX")?new Vec3(tag.getDouble("TakeoffX"),tag.getDouble("TakeoffY"),tag.getDouble("TakeoffZ")):null;takeoffEnd=takeoffFrom==null?null:takeoffFrom.add(0,2.5,0);groundPlaced=tag.getBoolean("GroundPlaced");redstoneSortie=tag.getBoolean("RedstoneSortie");owner=tag.hasUUID("BeeOwner")?tag.getUUID("BeeOwner"):null;entityData.set(OWNER,Optional.ofNullable(owner));home=tag.contains("BeeHome")?BlockPos.of(tag.getLong("BeeHome")):null;homeNetworkKnown=tag.getBoolean("HomeNetworkKnown");homeNetwork=tag.hasUUID("HomeNetwork")?tag.getUUID("HomeNetwork"):null;var loadedAssembly=AircraftAssembly.load(tag,isPhantom());setAssembly(isGuardian()?new AircraftAssembly(ITEM,0,0):isParrot()?new AircraftAssembly(loadedAssembly.weapon()==ITEM?ITEM:NONE,0,0):loadedAssembly);if(tag.contains("Health"))setHealth(Math.min(getMaxHealth(),tag.getFloat("Health")));cargo.fromTag(tag.getList("Cargo",Tag.TAG_COMPOUND),registryAccess());tank.readFromNBT(registryAccess(),tag.getCompound("Tank"));tank.setCapacity(BeeRules.config.tankCapacity());if(tank.getFluidAmount()>tank.getCapacity())tank.getFluid().setAmount(tank.getCapacity());returning=tag.getBoolean("Returning");emergencyReturn=tag.getBoolean("EmergencyReturn");entityData.set(SERVICING,servicing());boolean resting=AircraftPose.rests(assembled(),servicing(),groundPlaced,takeoff,landing);entityData.set(DOCKED,resting);setNoGravity(!resting);}
 }

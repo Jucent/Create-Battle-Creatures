@@ -3,10 +3,9 @@ package net.jucent.createbattlecreatures.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.UUID;
 import net.jucent.createbattlecreatures.BionicTechMod;
-import net.jucent.createbattlecreatures.combat.ReconStationEntity;
+import net.jucent.createbattlecreatures.field.CommanderItem;
 import net.jucent.createbattlecreatures.field.EquipmentMenu;
 import net.jucent.createbattlecreatures.field.FieldPackets.CommanderInput;
-import net.jucent.createbattlecreatures.field.FieldToolbox;
 import net.jucent.createbattlecreatures.field.ToolboxData;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -89,9 +88,9 @@ public final class CommanderControls {
         if(!mc.isWindowActive()||mc.getOverlay()!=null)clear();
         if(press!=null&&!press.handled){
             press.handled=true;
-            if(!press.shift&&mc.hitResult instanceof BlockHitResult hit){
+            if(mc.hitResult instanceof BlockHitResult hit){
                 var block=p.level().getBlockEntity(hit.getBlockPos());
-                if(block instanceof FieldToolbox.BoxEntity||block instanceof ReconStationEntity)return;
+                if(CommanderItem.usesBlockDirectly(press.shift,block))return;
             }
             int slot=event.getHand()==InteractionHand.OFF_HAND?40:p.getInventory().selected;
             if(press.shift)send(slot,CommanderInput.FORMATION,0);

@@ -47,6 +47,18 @@ public final class MovingStructures {
         var chunk=loadedChunk(level,pos);return chunk==null?null:chunk.getBlockEntity(pos);
     }
     public static double distanceSquared(Entity entity,Vec3 world){return world(entity).distanceToSqr(world);}
+    public interface RaySpace { Vec3 hit(Vec3 from,Vec3 to); }
+    public static RaySpace turretRays(net.minecraft.server.level.ServerLevel level,BlockPos self,Vec3 center,double range){
+        return filteredRays(level,center,range,(from,to)->new net.jucent.createbattlecreatures.turret.TurretRayContext(self,from,to));
+    }
+    public static RaySpace filteredRays(net.minecraft.server.level.ServerLevel level,Vec3 center,double range,
+        java.util.function.BiFunction<Vec3,Vec3,net.minecraft.world.level.ClipContext> context){
+        if(available())return SableAdapter.filteredRays(level,center,range,context);
+        return (from,to)->{
+            var hit=level.clip(context.apply(from,to));
+            return hit.getType()==net.minecraft.world.phys.HitResult.Type.MISS?null:hit.getLocation();
+        };
+    }
 
     public static boolean escaping(Vec3 from,Vec3 to,net.minecraft.world.phys.AABB box){
         if(!box.contains(from))return false;

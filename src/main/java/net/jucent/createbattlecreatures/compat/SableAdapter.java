@@ -44,6 +44,48 @@ final class SableAdapter {
         public int getHeight(){return level.getHeight();}
         public int getMinBuildHeight(){return level.getMinBuildHeight();}
     }
+    private record GroundWorld(ServerLevel level) implements BlockGetter {
+        private net.minecraft.world.level.chunk.LevelChunk chunk(BlockPos p){return level.getChunkSource().getChunkNow(p.getX()>>4,p.getZ()>>4);}
+        public BlockState getBlockState(BlockPos p){var c=chunk(p);return c==null?Blocks.AIR.defaultBlockState():c.getBlockState(p);}
+        public BlockEntity getBlockEntity(BlockPos p){var c=chunk(p);return c==null?null:c.getBlockEntity(p);}
+        public FluidState getFluidState(BlockPos p){return getBlockState(p).getFluidState();}
+        public int getHeight(){return level.getHeight();}
+        public int getMinBuildHeight(){return level.getMinBuildHeight();}
+    }
+    private record RayShip(Pose3dc pose,AABB bounds,LoadedWorld world) {}
+    private static AABB worldBounds(SubLevel ship,Pose3dc pose){
+        var b=ship.getPlot().getBoundingBox();if(b==null)return null;
+        double x0=Double.POSITIVE_INFINITY,y0=x0,z0=x0,x1=Double.NEGATIVE_INFINITY,y1=x1,z1=x1;
+        for(int corner=0;corner<8;corner++){
+            var point=pose.transformPosition(new Vec3((corner&1)==0?b.minX():b.maxX()+1,(corner&2)==0?b.minY():b.maxY()+1,(corner&4)==0?b.minZ():b.maxZ()+1));
+            x0=Math.min(x0,point.x);y0=Math.min(y0,point.y);z0=Math.min(z0,point.z);x1=Math.max(x1,point.x);y1=Math.max(y1,point.y);z1=Math.max(z1,point.z);
+        }
+        return new AABB(x0,y0,z0,x1,y1,z1);
+    }
+    static MovingStructures.RaySpace filteredRays(ServerLevel level,Vec3 center,double range,
+        java.util.function.BiFunction<Vec3,Vec3,net.minecraft.world.level.ClipContext> context){
+        var ships=new ArrayList<RayShip>();var area=new AABB(center,center).inflate(range+2);
+        for(SubLevel ship:SubLevelContainer.getContainer(level).getAllSubLevels()){
+            if(ship.isRemoved())continue;
+            var pose=new dev.ryanhcode.sable.companion.math.Pose3d(ship.logicalPose());
+            var bounds=worldBounds(ship,pose);
+            if(bounds!=null&&bounds.intersects(area))ships.add(new RayShip(pose,bounds,new LoadedWorld(level,ship.getPlot())));
+        }
+        var ground=new GroundWorld(level);
+        return (from,to)->{
+            var hit=ground.clip(context.apply(from,to));
+            Vec3 closest=hit.getType()==net.minecraft.world.phys.HitResult.Type.MISS?null:hit.getLocation();
+            for(var ship:ships){
+                if(!ship.bounds.contains(from)&&!ship.bounds.contains(to)&&ship.bounds.clip(from,to).isEmpty())continue;
+
+                var local=ship.world.clip(context.apply(ship.pose.transformPositionInverse(from),ship.pose.transformPositionInverse(to)));
+                if(local.getType()==net.minecraft.world.phys.HitResult.Type.MISS)continue;
+                var point=ship.pose.transformPosition(local.getLocation());
+                if(closest==null||from.distanceToSqr(point)<from.distanceToSqr(closest))closest=point;
+            }
+            return closest;
+        };
+    }
     private record Candidate(Pose3dc pose,AABB bounds,Vec3 wide,Vec3 folded,Vec3 dockWide,LoadedWorld world,Map<BlockPos,List<AABB>> shapes) {}
     static Vec3 localRadii(Pose3dc pose,MovingStructures.Body body){
         Vec3 zero=pose.transformPositionInverse(Vec3.ZERO),x=pose.transformPositionInverse(body.x()).subtract(zero),y=pose.transformPositionInverse(body.y()).subtract(zero),z=pose.transformPositionInverse(body.z()).subtract(zero);

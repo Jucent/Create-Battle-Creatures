@@ -15,8 +15,24 @@ public final class ReconStationBlock extends Block implements EntityBlock,com.si
     @Override protected RenderShape getRenderShape(BlockState state){return RenderShape.ENTITYBLOCK_ANIMATED;}
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return new ReconStationEntity(p,s);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l,BlockState s,BlockEntityType<T> type){return type==BionicTechMod.RECON_STATION_TYPE.get()?(world,pos,state,be)->((ReconStationEntity)be).tick():null;}
-    @Override public void setPlacedBy(Level l,BlockPos p,BlockState s,LivingEntity entity,ItemStack stack){if(entity instanceof Player player&&l.getBlockEntity(p) instanceof ReconStationEntity be){be.claim(player);if(stack.has(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA))be.restoreAtNewPosition();if(!l.isClientSide)l.sendBlockUpdated(p,s,s,3);}}
-    @Override protected void onRemove(BlockState state,Level level,BlockPos pos,BlockState next,boolean moving){if(!state.is(next.getBlock())&&level.getBlockEntity(pos) instanceof ReconStationEntity station&&!station.recovering){station.prepareRecovery();station.dropScouts();}super.onRemove(state,level,pos,next,moving);}
+    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
+        if (!(placer instanceof Player player) || !(level.getBlockEntity(pos) instanceof ReconStationEntity station)) return;
+        station.claim(player);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            if (stack.has(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA)) station.restoreAtNewPosition();
+            else ReconStationItem.restoreNetwork(server, station, player, stack);
+            CombatService.register(server, station);
+            level.sendBlockUpdated(pos, state, state, 3);
+        }
+    }
+    @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!state.is(next.getBlock()) && !moving && level instanceof net.minecraft.server.level.ServerLevel server
+                && level.getBlockEntity(pos) instanceof ReconStationEntity station) {
+            BattleData.get(server).reconRemoved(station.id, station.networkGeneration());
+            if (!station.recovering) { station.prepareRecovery(); station.dropScouts(); }
+        }
+        super.onRemove(state, level, pos, next, moving);
+    }
     @Override public InteractionResult onSneakWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){return MachineRecovery.block(state,context);}
     @Override public InteractionResult onWrenched(BlockState state,net.minecraft.world.item.context.UseOnContext context){
         var player=context.getPlayer();if(player==null)return InteractionResult.PASS;

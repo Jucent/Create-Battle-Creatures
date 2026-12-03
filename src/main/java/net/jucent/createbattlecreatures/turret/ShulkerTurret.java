@@ -3,6 +3,7 @@ package net.jucent.createbattlecreatures.turret;
 import net.jucent.createbattlecreatures.BionicTechMod;
 import net.jucent.createbattlecreatures.bee.*;
 import net.jucent.createbattlecreatures.combat.*;
+import net.jucent.createbattlecreatures.compat.MovingStructures;
 import net.minecraft.core.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,7 +17,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -32,6 +32,8 @@ public final class ShulkerTurret extends BlockEntity {
     private LivingEntity target;
     private Vec3 aimPoint;
     private Vec3 aimRelative;
+    private MovingStructures.Frame firingFrame;
+    private MovingStructures.RaySpace firingRays;
     public boolean powered;
     private long holdUntil,nextShot;
     private int supplyCursor;
@@ -50,6 +52,8 @@ public final class ShulkerTurret extends BlockEntity {
     public ShulkerTurret(BlockPos pos,BlockState state){super(BionicTechMod.SHULKER_TURRET_TYPE.get(),pos,state);}
     public Direction mount(){return getBlockState().getValue(ShulkerTurretBlock.FACING);}
     public Direction supplyFace(){return mount().getOpposite();}
+    public Vec3 worldCenter(){return MovingStructures.frame(level,worldPosition).center();}
+    private MovingStructures.Frame frame(){return firingFrame==null?MovingStructures.frame(level,worldPosition):firingFrame;}
     public boolean mayOperate(Player player){return owner==null||net.jucent.createbattlecreatures.bee.BeeRules.mayOperate(owner,player.getUUID());}
     public void resetIdentity(){unit=UUID.randomUUID();nextShot=0;resetAim();}
     public void resetAim(){
@@ -69,7 +73,8 @@ public final class ShulkerTurret extends BlockEntity {
     private ReconStationEntity station(){
         if(!(level instanceof ServerLevel server)||network==null)return null;
         var station=CombatService.station(server,network);
-        return station!=null&&station.enabled&&station.inRange(worldPosition.getX()+.5,worldPosition.getZ()+.5)?station:null;
+        Vec3 center=frame().center();
+        return frame().valid()&&station!=null&&station.enabled&&station.inRange(center.x,center.z)?station:null;
     }
     private boolean enemy(LivingEntity entity){
         var station=station();
@@ -81,15 +86,20 @@ public final class ShulkerTurret extends BlockEntity {
         return solution(entity,bullet,(a,b)->true)!=null;
     }
     private TurretTargeting.Solution solution(LivingEntity entity,BeeRules.Bullet bullet,java.util.function.BiPredicate<Vec3,Vec3> visibility){
-        return TurretTargeting.solve(worldPosition,mount(),entity.getBoundingBox(),rightBarrel,range(bullet),TurretRules.config.minimumElevation(),TurretRules.config.maximumElevation(),visibility);
+        return TurretTargeting.solve(worldPosition,mount(),entity.getBoundingBox(),rightBarrel,range(bullet),TurretRules.config.minimumElevation(),TurretRules.config.maximumElevation(),visibility,frame());
     }
     private boolean clear(ServerLevel server,Vec3 from,Vec3 to){
-        return TurretTargeting.loadedEnd(from,to,server::hasChunk).distanceToSqr(to)<1e-12&&server.clip(new TurretRayContext(worldPosition,from,to)).getType()==HitResult.Type.MISS;
+        return TurretTargeting.loadedEnd(from,to,server::hasChunk).distanceToSqr(to)<1e-12&&rays(server).hit(from,to)==null;
+    }
+    private MovingStructures.RaySpace rays(ServerLevel server){
+        if(firingRays==null)firingRays=MovingStructures.turretRays(server,worldPosition,frame().center(),TurretRules.config.maximumRange());
+        return firingRays;
     }
     private void selectTarget(ServerLevel server,BeeRules.Bullet bullet){
         var cfg=TurretRules.config;var candidates=new ArrayList<LivingEntity>();
         double radius=Math.min(cfg.detectionRange(),range(bullet));
-        server.getEntities(EntityTypeTest.forClass(LivingEntity.class),new AABB(worldPosition).inflate(radius),e->e.getBoundingBox().getCenter().distanceToSqr(worldPosition.getCenter())<=radius*radius&&reachable(e,bullet),candidates,cfg.candidateLimit());
+        Vec3 center=frame().center();
+        server.getEntities(EntityTypeTest.forClass(LivingEntity.class),new AABB(center,center).inflate(radius),e->e.getBoundingBox().getCenter().distanceToSqr(center)<=radius*radius&&reachable(e,bullet),candidates,cfg.candidateLimit());
         var station=station();
         if(station!=null)outer:for(var task:BattleData.get(server).ledger.tasks.values()){
             if(!task.network.equals(network)||!task.open()||task.awaitingScout||task.phase!=BattleLedger.Phase.ACTIVE)continue;
@@ -101,7 +111,6 @@ public final class ShulkerTurret extends BlockEntity {
         }
         var board=new ArrayList<TargetAllocation.Candidate>();
         var solutions=new HashMap<UUID,TurretTargeting.Solution>();
-        Vec3 center=worldPosition.getCenter();
         for(var entity:candidates){
             var solution=solution(entity,bullet,(a,b)->clear(server,a,b));
             if(solution!=null){solutions.put(entity.getUUID(),solution);board.add(new TargetAllocation.Candidate(entity.getUUID(),entity.getHealth()+entity.getAbsorptionAmount(),center.distanceToSqr(solution.point()),true));}
@@ -116,7 +125,7 @@ public final class ShulkerTurret extends BlockEntity {
         var current=ammunition.getStackInSlot(0);
         if(!current.isEmpty()&&current.getCount()>=Math.min(ammunition.getSlotLimit(0),current.getMaxStackSize()))return;
         BlockPos source=worldPosition.relative(supplyFace());
-        if(server.getChunkSource().getChunkNow(source.getX()>>4,source.getZ()>>4)==null)return;
+        if(MovingStructures.loadedChunk(server,source)==null)return;
         var handler=server.getCapability(Capabilities.ItemHandler.BLOCK,source,mount());
         if(handler==null||handler.getSlots()==0)return;
         int slots=handler.getSlots(),budget=Math.min(slots,TurretRules.config.supplySlotsPerPoll());
@@ -142,10 +151,11 @@ public final class ShulkerTurret extends BlockEntity {
             if(interpolationTicks>0){yaw=TurretFrame.approach(yaw,goalYaw,Math.abs(TurretFrame.approach(yaw,goalYaw,360)-yaw)/interpolationTicks);pitch+=(goalPitch-pitch)/interpolationTicks;open+=(goalOpen-open)/interpolationTicks;interpolationTicks--;}
             return;
         }
+        firingFrame=MovingStructures.frame(level,worldPosition);firingRays=null;
         var cfg=TurretRules.config;long now=server.getGameTime(),offset=Math.floorMod(worldPosition.asLong()^(worldPosition.asLong()>>>32),1200);
         if((now+offset)%cfg.supplyTicks()==0)supply(server);
         BeeRules.Bullet bullet=BeeAmmo.rule(ammunition.getStackInSlot(0));
-        boolean active=server.hasNeighborSignal(worldPosition)||station()!=null;
+        boolean active=frame().valid()&&(server.hasNeighborSignal(worldPosition)||station()!=null);
         if(powered!=active){powered=active;sync();}
         boolean enabled=powered&&bullet!=null;
         if(!enabled){if(target!=null)CombatService.releaseTarget(server,unit);target=null;aimPoint=null;holdUntil=0;}
@@ -158,12 +168,12 @@ public final class ShulkerTurret extends BlockEntity {
             moveCover(server,Math.min(1,open+1f/cfg.deployTicks()));
             if(target!=null){
                 if(aimRelative!=null)aimPoint=TurretTargeting.track(target.getBoundingBox(),aimRelative);
-                if(aimPoint==null||!TurretFrame.inArc(TurretFrame.aim(mount(),aimPoint.subtract(worldPosition.getCenter())),cfg.minimumElevation(),cfg.maximumElevation())){
+                if(aimPoint==null||!TurretFrame.inArc(TurretTargeting.aim(worldPosition,mount(),aimPoint,frame()),cfg.minimumElevation(),cfg.maximumElevation())){
                     var solution=solution(target,bullet,(a,b)->true);aimPoint=solution==null?null:solution.point();
                     aimRelative=aimPoint==null?null:TurretTargeting.relative(target.getBoundingBox(),aimPoint);
                 }
                 if(aimPoint==null)return;
-                var aim=TurretFrame.aim(mount(),aimPoint.subtract(worldPosition.getCenter()));
+                var aim=TurretTargeting.aim(worldPosition,mount(),aimPoint,frame());
                 yaw=TurretFrame.approach(yaw,aim.yaw(),(float)cfg.yawDegreesPerTick());
                 pitch=TurretFrame.approach(pitch,open>=1?aim.pitch():0,(float)cfg.pitchDegreesPerTick());
                 if(open>=1&&now>=nextShot&&Math.abs(TurretFrame.approach(yaw,aim.yaw(),360)-yaw)<=cfg.aimToleranceDegrees()&&Math.abs(pitch-aim.pitch())<=cfg.aimToleranceDegrees())fire(server,bullet);
@@ -184,17 +194,18 @@ public final class ShulkerTurret extends BlockEntity {
         if(parts==0)return;
         sync();
         boolean opening=direction>0;
-        if((parts&1)!=0)server.playSound(null,worldPosition,opening?SoundEvents.SHULKER_OPEN:SoundEvents.SHULKER_CLOSE,SoundSource.BLOCKS,.58f,opening?.86f:.8f);
-        if((parts&2)!=0)server.playSound(null,worldPosition,opening?SoundEvents.PISTON_EXTEND:SoundEvents.PISTON_CONTRACT,SoundSource.BLOCKS,.28f,opening?1.18f:1.1f);
+        Vec3 center=frame().center();
+        if((parts&1)!=0)server.playSound(null,center.x,center.y,center.z,opening?SoundEvents.SHULKER_OPEN:SoundEvents.SHULKER_CLOSE,SoundSource.BLOCKS,.58f,opening?.86f:.8f);
+        if((parts&2)!=0)server.playSound(null,center.x,center.y,center.z,opening?SoundEvents.PISTON_EXTEND:SoundEvents.PISTON_CONTRACT,SoundSource.BLOCKS,.28f,opening?1.18f:1.1f);
     }
     private void fire(ServerLevel server,BeeRules.Bullet bullet){
         if(target==null||aimPoint==null)return;
-        Vec3 center=worldPosition.getCenter(),from=center.add(TurretFrame.muzzle(mount(),yaw,pitch,rightBarrel));
-        if(!clear(server,center.add(TurretFrame.hinge(mount(),yaw)),from))return;
+        Vec3 from=frame().world(worldPosition.getCenter().add(TurretFrame.muzzle(mount(),yaw,pitch,rightBarrel)));
+        if(from.distanceToSqr(aimPoint)>range(bullet)*range(bullet)||!clear(server,frame().world(worldPosition.getCenter().add(TurretFrame.hinge(mount(),yaw))),from))return;
         Vec3 direction=aimPoint.subtract(from).normalize();
         Vec3 end=TurretTargeting.loadedEnd(from,from.add(direction.scale(range(bullet))),server::hasChunk);
-        var wall=server.clip(new TurretRayContext(worldPosition,from,end));
-        if(wall.getType()!=HitResult.Type.MISS)end=wall.getLocation();
+        var wall=rays(server).hit(from,end);
+        if(wall!=null)end=wall;
         var hits=new ArrayList<Map.Entry<LivingEntity,Vec3>>();
         var along=new ArrayList<LivingEntity>();
         server.getEntities(EntityTypeTest.forClass(LivingEntity.class),new AABB(from,end).inflate(.3),e->e.isAlive()&&!e.isSpectator(),along,TurretRules.config.candidateLimit());
@@ -219,7 +230,7 @@ public final class ShulkerTurret extends BlockEntity {
             for(var entry:hits){end=entry.getValue();if(!enemy(entry.getKey()))break;hit(entry.getKey(),damage,bullet.damage(),bullet.knockback(),direction);if(++count>=bullet.maxPierced())break;}
         }
         for(int i=0,n=Math.min(12,Math.max(2,(int)from.distanceTo(end)));i<n;i++){Vec3 at=from.lerp(end,(double)i/n);server.sendParticles(ParticleTypes.CRIT,at.x,at.y,at.z,1,.01,.01,.01,0);}
-        server.playSound(null,worldPosition,SoundEvents.CROSSBOW_SHOOT,SoundSource.BLOCKS,.7f,1.15f);
+        server.playSound(null,from.x,from.y,from.z,SoundEvents.CROSSBOW_SHOOT,SoundSource.BLOCKS,.7f,1.15f);
         rightBarrel=!rightBarrel;sync();
     }
     private void hit(LivingEntity victim,DamageSource damage,double amount,double knockback,Vec3 direction){

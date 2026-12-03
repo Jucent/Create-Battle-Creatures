@@ -12,7 +12,7 @@ public final class ParrotRules {
                          double turnDegrees,double shotConeDegrees,double range,double damage,int intervalTicks,
                          double standoffDistance,double leadTicks,double cruiseHeight,double pursuitRadius,
                          int blockedTicks,int windupTicks,int burstSize,int burstPauseTicks,List<String> flyingEntities,List<String> flyingTags){}
-    public static Config defaults(){return new Config(24,3.4,.85,.16,12,50,40,5,6,12,12,8,64,60,4,4,20,
+    public static Config defaults(){return new Config(24,3.4,.85,.16,12,50,40,3,6,12,12,8,64,60,4,4,20,
         List.of("minecraft:phantom","minecraft:ghast","minecraft:blaze","minecraft:breeze","minecraft:vex","minecraft:ender_dragon","minecraft:wither"),
         List.of("create_battle_creatures:air_targets"));}
     public static Config config=defaults();

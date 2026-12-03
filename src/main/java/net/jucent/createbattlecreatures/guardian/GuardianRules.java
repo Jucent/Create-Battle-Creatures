@@ -11,7 +11,7 @@ public final class GuardianRules {
                          double burstDamage,double sustainedDamage,int sustainedPulseTicks,int sustainedCellTicks,
                          int breachingPulseTicks,int breachingCellTicks,double breachingDamage,double maxBlockHardness,int maxBlocksPerCell,boolean blockBreaking,
                          double emeraldDamageMultiplier,double emeraldChargeMultiplier,double sustainedMaxMultiplier){}
-    public static Config defaults(){return new Config(16,160,.625,24,18,40,48,4,10,600,20,600,8,5,4,true,2,1.5,8);}
+    public static Config defaults(){return new Config(16,160,.625,24,18,40,48,4,10,600,20,600,15,5,4,true,2,1.5,8);}
     public static Config config=defaults();
     public static Config parse(String json){
         var tree=JsonParser.parseString(json).getAsJsonObject();var base=GSON.toJsonTree(defaults()).getAsJsonObject();

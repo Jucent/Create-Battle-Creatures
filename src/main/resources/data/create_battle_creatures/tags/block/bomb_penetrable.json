@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:leaves",
+    "#minecraft:planks",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_stairs",
+    "#minecraft:wool",
+    "#minecraft:wool_carpets",
+    "#minecraft:bamboo_blocks",
+    "minecraft:bamboo",
+    "minecraft:honeycomb_block",
+    "minecraft:hay_block",
+    "minecraft:bookshelf",
+    "#c:glass_blocks",
+    "#c:glass_panes"
+  ]
+}

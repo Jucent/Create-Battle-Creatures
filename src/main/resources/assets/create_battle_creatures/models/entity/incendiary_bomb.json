@@ -1,0 +1,944 @@
+{
+  "roots": [
+    {
+      "name": "bomb_可投放独立航弹",
+      "origin": [
+        0,
+        3,
+        -1
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "children": [
+        {
+          "name": "方头引信",
+          "from": [
+            -1,
+            -0.5,
+            -7
+          ],
+          "to": [
+            1,
+            1.5,
+            -5
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                5,
+                5,
+                7,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                5,
+                5,
+                7,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                5,
+                5,
+                7,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                5,
+                5,
+                7,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                5,
+                5,
+                7,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                5,
+                5,
+                7,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "航弹前壳",
+          "from": [
+            -2,
+            -1,
+            -5
+          ],
+          "to": [
+            2,
+            3,
+            0
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                9,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                9,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                9
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                9
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "识别黄铜束带",
+          "from": [
+            -2,
+            -1,
+            0
+          ],
+          "to": [
+            2,
+            3,
+            1
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create_battle_creatures:entity/ordnance/ember_band",
+              "uv": [
+                4,
+                4,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create_battle_creatures:entity/ordnance/ember_band",
+              "uv": [
+                4,
+                4,
+                5,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create_battle_creatures:entity/ordnance/ember_band",
+              "uv": [
+                4,
+                4,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create_battle_creatures:entity/ordnance/ember_band",
+              "uv": [
+                4,
+                4,
+                5,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create_battle_creatures:entity/ordnance/ember_band",
+              "uv": [
+                4,
+                4,
+                8,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create_battle_creatures:entity/ordnance/ember_band",
+              "uv": [
+                4,
+                4,
+                8,
+                5
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "航弹后壳",
+          "from": [
+            -2,
+            -1,
+            1
+          ],
+          "to": [
+            2,
+            3,
+            4
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                7,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                7,
+                8
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/andesite_block",
+              "uv": [
+                4,
+                4,
+                8,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "尾部方杆",
+          "from": [
+            -1,
+            0,
+            4
+          ],
+          "to": [
+            1,
+            2,
+            7
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "左尾翼",
+          "from": [
+            -3,
+            1,
+            5
+          ],
+          "to": [
+            -1,
+            1,
+            8
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "右尾翼",
+          "from": [
+            1,
+            1,
+            5
+          ],
+          "to": [
+            3,
+            1,
+            8
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "west": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                4
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                6,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "上尾翼",
+          "from": [
+            0,
+            2,
+            5
+          ],
+          "to": [
+            0,
+            4,
+            8
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        },
+        {
+          "name": "下尾翼",
+          "from": [
+            0,
+            -2,
+            5
+          ],
+          "to": [
+            0,
+            0,
+            8
+          ],
+          "origin": [
+            0,
+            3,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "faces": {
+            "north": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "east": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                7,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "south": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                6
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "up": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            },
+            "down": {
+              "texture": "create:block/industrial_iron_block",
+              "uv": [
+                4,
+                4,
+                4,
+                7
+              ],
+              "size": [
+                16,
+                16
+              ],
+              "rotation": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

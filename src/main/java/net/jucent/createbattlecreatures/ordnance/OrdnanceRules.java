@@ -16,14 +16,17 @@ public final class OrdnanceRules {
                           int lifetimeTicks, int fireSeconds, double knockback,
                           boolean terrainDamage, int intervalTicks, double range, int reloadTicks, double retreatDistance, double cruiseHeight, double attackHeight, double recoilVelocity,
                           double recoilPitchDegrees,double recoilOffset) {}
-    public record Config(Profile aerialBomb, Profile incendiaryRocket, Profile highExplosiveRocket) {}
+    public record Config(Profile aerialBomb, Profile incendiaryRocket, Profile highExplosiveRocket,
+                         Profile incendiaryBomb, Profile armorPiercingBomb) {}
     public static Config config = defaults();
 
     public static Config defaults() {
         return new Config(
-            new Profile(48, 5, .35, .06, 240, 0, .8, false, 60, 48, 60, 24, 18, 6, .03, .6, .05),
-            new Profile(24, 4, 1.4, 0, 160, 8, .25, false, 2, 48, 60, 24, 14, 8, .035, 1.2, .1),
-            new Profile(64, 9, 1.2, 0, 160, 0, 1, false, 2, 48, 60, 24, 14, 8, .045, 1.4, .12));
+            new Profile(15, 12, .35, .06, 240, 0, .8, false, 60, 48, 60, 24, 18, 6, .03, .6, .05),
+            new Profile(6, 4, 1.4, 0, 160, 8, .25, false, 2, 48, 60, 24, 14, 8, .035, 1.2, .1),
+            new Profile(6, 6, 1.2, 0, 160, 0, 1, false, 2, 48, 60, 24, 14, 8, .045, 1.4, .12),
+            new Profile(6, 6, .35, .06, 240, 10, .4, false, 60, 48, 60, 24, 18, 6, .03, .6, .05),
+            new Profile(15, 6, .35, .06, 240, 0, .5, false, 60, 48, 60, 24, 18, 6, .03, .6, .05));
     }
 
     public static String defaultJson() {
@@ -45,6 +48,10 @@ public final class OrdnanceRules {
                     &&profile.get("recoilVelocity").getAsJsonPrimitive().isNumber()){
                 double old=entry.getKey().equals("aerialBomb")?.06:entry.getKey().equals("incendiaryRocket")?.12:.18;
                 if(profile.get("recoilVelocity").getAsDouble()==old)profile.add("recoilVelocity",baseline.get("recoilVelocity"));
+            }
+            if (entry.getKey().equals("aerialBomb") && (legacyBombBalance(profile) || previousBombBalance(profile))) {
+                profile.add("damage", baseline.get("damage"));
+                profile.add("radius", baseline.get("radius"));
             }
             if(!profile.has("reloadTicks")){
                 boolean yellow=entry.getKey().equals("incendiaryRocket");
@@ -81,6 +88,8 @@ public final class OrdnanceRules {
         validate(next.aerialBomb());
         validate(next.incendiaryRocket());
         validate(next.highExplosiveRocket());
+        validate(next.incendiaryBomb());
+        validate(next.armorPiercingBomb());
         return next;
     }
 
@@ -102,6 +111,17 @@ public final class OrdnanceRules {
         if (!Double.isFinite(value) || value < min || value > max) throw new IllegalArgumentException(name);
     }
 
+    private static boolean legacyBombBalance(JsonObject profile){
+        return hasNumber(profile,"damage",48)&&hasNumber(profile,"radius",5);
+    }
+    private static boolean previousBombBalance(JsonObject profile) {
+        return hasNumber(profile, "damage", 80) && hasNumber(profile, "radius", 10);
+    }
+
+    private static boolean hasNumber(JsonObject profile,String key,double expected){
+        return profile.get(key) instanceof com.google.gson.JsonPrimitive p&&p.isNumber()&&p.getAsDouble()==expected;
+    }
+
     public static void load() throws IOException {
         Path file = FMLPaths.CONFIGDIR.get().resolve("create-bionic-ordnance.json");
         if (!Files.exists(file)) {
@@ -114,8 +134,12 @@ public final class OrdnanceRules {
         boolean upgrade=false;
         for(String key:new String[]{"aerialBomb","incendiaryRocket","highExplosiveRocket"})
             if(tree.has(key)&&(!tree.getAsJsonObject(key).has("reloadTicks")||!tree.getAsJsonObject(key).has("recoilPitchDegrees")))upgrade=true;
-        if(upgrade){
-            Path backup=file.resolveSibling("create-bionic-ordnance.pre-alpha23.json");
+        boolean bombUpgrade=tree.get("aerialBomb") instanceof JsonObject bomb&&legacyBombBalance(bomb);
+        boolean bombDamageUpgrade = tree.get("aerialBomb") instanceof JsonObject bomb && previousBombBalance(bomb);
+        boolean newBombs=!tree.has("incendiaryBomb")||!tree.has("armorPiercingBomb");
+        if(upgrade||bombUpgrade||bombDamageUpgrade||newBombs){
+            Path backup=file.resolveSibling(bombUpgrade?"create-bionic-ordnance.pre-bomber-balance.json":upgrade?"create-bionic-ordnance.pre-alpha23.json":
+                    bombDamageUpgrade?"create-bionic-ordnance.pre-aerial-bomb-damage.json":"create-bionic-ordnance.pre-bomb-variants.json");
             if(!Files.exists(backup))Files.writeString(backup,original,StandardOpenOption.CREATE_NEW);
             Path temporary=Files.createTempFile(file.getParent(),"ordnance-",".json");
             try{

@@ -49,7 +49,8 @@ public final class StationEdits {
             settings.route.clear();settings.route.addAll(points);settings.cursor=0;return true;
         }
         if(!kind.equals("FORMATION")||!data.contains("Name",Tag.TAG_STRING)||
-            !data.contains("Incomplete",Tag.TAG_BYTE)||!data.contains("Units",Tag.TAG_LIST))return false;
+            !data.contains("Incomplete",Tag.TAG_BYTE)||!data.contains("Units",Tag.TAG_LIST)||
+            data.contains("FollowPatrol")&&!data.contains("FollowPatrol",Tag.TAG_BYTE))return false;
         String name=data.getString("Name").strip();
         if(name.isEmpty()||name.length()>32||name.codePoints().anyMatch(Character::isISOControl))return false;
         var entries=(ListTag)data.get("Units");

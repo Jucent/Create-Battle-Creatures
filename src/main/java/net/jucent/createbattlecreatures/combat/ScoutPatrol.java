@@ -2,11 +2,54 @@ package net.jucent.createbattlecreatures.combat;
 import java.util.List;
 public final class ScoutPatrol {
     public static final int STEPS=6;
-    public static ScoutFlight.Point point(double x,double y,double z,int slot,int cursor,double vision,double radius){
+    public static ScoutFlight.Point point(double x,double y,double z,int slot,int cursor,double radius){
         int step=Math.floorMod(cursor,STEPS);
         double angle=slot*Math.PI/2+(step==0?0:step==5?Math.PI/2:(step-1)*Math.PI/6);
-        double r=step==0||step==5?Math.min(vision*.5,radius*.15):Math.max(radius*.5,radius-vision*.5);
+
+        double r=step==0||step==5?Math.min(24,radius*.15):Math.max(radius*.5,radius-24);
         return new ScoutFlight.Point(x+Math.cos(angle)*r,y,z+Math.sin(angle)*r);
+    }
+    public static final double PURSUIT_MARGIN=32;
+    public record Pursuit(Area area,double centerX,double centerZ,double radius) {
+
+        ScoutFlight.Point witness(ScoutFlight.Point at){
+            double dx=at.x()-centerX,dz=at.z()-centerZ,d=Math.hypot(dx,dz);
+            var inCircle=d<=radius?at:new ScoutFlight.Point(centerX+dx*radius/d,at.y(),centerZ+dz*radius/d);
+            if(area.contains(inCircle.x(),inCircle.z()))return inCircle;
+            var inCorridor=area.clamp(at);
+            if(Math.hypot(inCorridor.x()-centerX,inCorridor.z()-centerZ)<=radius)return inCorridor;
+            var path=area.nearest(at);
+            double vx=inCorridor.x()-path.x(),vz=inCorridor.z()-path.z();
+            double x=path.x()-centerX,z=path.z()-centerZ;
+            double a=vx*vx+vz*vz,b=x*vx+z*vz,c=x*x+z*z-radius*radius;
+            return a<1e-12?path:path.lerp(inCorridor,Math.max(0,Math.min(1,(-b+Math.sqrt(Math.max(0,b*b-a*c)))/a)));
+        }
+        double distance(ScoutFlight.Point at){return witness(at).distance(at);}
+        public boolean contains(ScoutFlight.Point at){
+            if(Math.hypot(at.x()-centerX,at.z()-centerZ)>radius+PURSUIT_MARGIN+1e-6)return false;
+            return distance(at)<=PURSUIT_MARGIN+1e-6;
+        }
+        ScoutFlight.Point clamp(ScoutFlight.Point at){
+            var inside=witness(at);double d=inside.distance(at);
+            return d<=PURSUIT_MARGIN?at:inside.lerp(at,(PURSUIT_MARGIN-.25)/d);
+        }
+        boolean permits(ScoutFlight.Point from,ScoutFlight.Point to){
+            double horizontal=Math.hypot(from.x()-to.x(),from.z()-to.z());
+            if(horizontal<1e-8)return true;
+            double limit=Math.max(PURSUIT_MARGIN,distance(from));
+            int steps=Math.max(1,(int)Math.ceil(horizontal/.5));
+            var a=from;
+            for(int i=1;i<=steps;i++){
+                var b=from.lerp(to,(double)i/steps);
+
+                var support=witness(a.lerp(b,.5));
+                if(Math.max(support.distance(a),support.distance(b))>limit+1e-6){
+                    if(limit<=PURSUIT_MARGIN||distance(b)>limit+1e-6)return false;
+                }
+                a=b;
+            }
+            return true;
+        }
     }
 
     public record Area(List<ScoutFlight.Point> route,double reach) {

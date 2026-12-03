@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.jucent.createbattlecreatures.compat.MovingStructures;
 import java.util.List;
 import java.util.function.BiPredicate;
 
@@ -26,13 +27,21 @@ public final class TurretTargeting {
             new Vec3(x,box.minY+h*.65,box.maxZ-box.getZsize()*.15));
     }
     public static Solution solve(BlockPos base,Direction mount,AABB box,boolean right,double range,double minPitch,double maxPitch,BiPredicate<Vec3,Vec3> clear){
+        var frame=new MovingStructures.Frame(base.getCenter(),0,null,true,true,v->v,v->v);
+        return solve(base,mount,box,right,range,minPitch,maxPitch,clear,frame);
+    }
+    public static TurretFrame.Aim aim(BlockPos base,Direction mount,Vec3 point,MovingStructures.Frame frame){
+        return TurretFrame.aim(mount,frame.local(point).subtract(base.getCenter()));
+    }
+    public static Solution solve(BlockPos base,Direction mount,AABB box,boolean right,double range,double minPitch,double maxPitch,BiPredicate<Vec3,Vec3> clear,MovingStructures.Frame frame){
+        if(!frame.valid())return null;
         Vec3 center=base.getCenter();
         for(var point:points(box)){
-            var aim=TurretFrame.aim(mount,point.subtract(center));
+            var aim=aim(base,mount,point,frame);
             if(!TurretFrame.inArc(aim,minPitch,maxPitch))continue;
-            Vec3 muzzle=center.add(TurretFrame.muzzle(mount,aim.yaw(),aim.pitch(),right));
+            Vec3 muzzle=frame.world(center.add(TurretFrame.muzzle(mount,aim.yaw(),aim.pitch(),right)));
             if(muzzle.distanceToSqr(point)>range*range)continue;
-            Vec3 hinge=center.add(TurretFrame.hinge(mount,aim.yaw()));
+            Vec3 hinge=frame.world(center.add(TurretFrame.hinge(mount,aim.yaw())));
             if(clear.test(hinge,muzzle)&&clear.test(muzzle,point))return new Solution(point,aim,muzzle);
         }
         return null;

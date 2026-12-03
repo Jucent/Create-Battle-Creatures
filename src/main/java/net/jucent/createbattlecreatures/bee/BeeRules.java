@@ -11,8 +11,8 @@ public final class BeeRules {
     public record Liquid(double damage,int fireSeconds,int amountPerPulse,int intervalTicks,double range,int energyPerPulse){}
     public record Config(int scanIntervalTicks,int navigationIntervalTicks,int maxBeesPerPort,double defenseRadius,int batteryCapacity,int idleEnergyPerTick,int rechargePerTick,int tankCapacity,int portTankCapacity,int portEnergyCapacity,int portPullPerTick,int transferItemsPerSecond,double bodyRecoilDegrees,double tailCounterDegrees,double potionDurationScale,double potionInstantStrength,int maxPotionDurationTicks,Map<String,Bullet> ammunition,Map<String,Liquid> fluids,double flightHeight,double flightSpeed,double retreatHealthFraction,double repairHealthPerSecond,int transferFluidPerSecond,int fluidServiceSeconds,int fluidReadyPercent,int airborneIdleTicks,double brassArmorHealthMultiplier,double brassWingSpeedMultiplier,double unarmoredPhantomHealth,int maintenanceTicks,int maintenanceVersion){}
     public static Config defaults(){return new Config(20,10,1,8,200000,1,500,2000,8000,2000000,2000,64,4,11,.25,.1,1200,
-        Map.of("create_battle_creatures:bee_dart",new Bullet(3,5,24,0,.15,0,1,1),"create_battle_creatures:explosive_round",new Bullet(7,20,24,0,.4,3,1,1),"create_battle_creatures:penetrating_round",new Bullet(20,40,48,0,.6,0,4,1)),
-        Map.of("minecraft:lava",new Liquid(2,3,10,4,8,8),"minecraft:water",new Liquid(1,0,10,4,8,5),"create:potion",new Liquid(0,0,25,10,8,8)),5,1.6,.25,2,1000,3,75,100,1.5,1.2,4,200,2);}
+        Map.of("create_battle_creatures:bee_dart",new Bullet(5,5,24,0,.15,0,1,1),"create_battle_creatures:explosive_round",new Bullet(7,20,24,0,.4,3,1,1),"create_battle_creatures:penetrating_round",new Bullet(15,40,48,0,.6,0,4,1)),
+        Map.of("minecraft:lava",new Liquid(3,3,10,4,8,8),"minecraft:water",new Liquid(1,0,10,4,8,5),"create:potion",new Liquid(0,0,25,10,8,8)),5,1.6,.25,2,1000,3,75,100,1.5,1.2,4,200,2);}
     public static Config config=defaults();
     public static String defaultJson(){
         var tree=GSON.toJsonTree(defaults()).getAsJsonObject();

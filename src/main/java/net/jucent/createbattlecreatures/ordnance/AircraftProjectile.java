@@ -34,6 +34,7 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
     private static final EntityDataAccessor<Float> GRAVITY = SynchedEntityData.defineId(
         AircraftProjectile.class, EntityDataSerializers.FLOAT);
     private int age;
+    private int penetratedBlocks;
     private boolean impacted;
     private java.util.UUID controller;
     private boolean forcedAttack;
@@ -90,17 +91,32 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
                 discard();
                 return;
             }
-            var hit = ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
+            var hit = kind() == AircraftAmmunition.ARMOR_PIERCING_BOMB && movement.y < 0 && penetratedBlocks < BombPenetration.MAX_BLOCKS
+                ? piercingHit(server, next) : ProjectileUtil.getHitResultOnMoveVector(this, this::canHitEntity);
             if (hit.getType() != HitResult.Type.MISS) {
                 impact(server, hit.getLocation());
                 return;
             }
-        } else if (kind() != AircraftAmmunition.AERIAL_BOMB) {
+        } else if (!kind().isBomb()) {
             level().addParticle(ParticleTypes.SMOKE, getX(), getY(), getZ(), 0, 0, 0);
         }
         setPos(next);
         setDeltaMovement(movement.add(0, -entityData.get(GRAVITY), 0));
         ProjectileUtil.rotateTowardsMovement(this, .3f);
+    }
+
+    private HitResult piercingHit(ServerLevel level, Vec3 next) {
+        Vec3 from = position();
+        while (true) {
+            var block = BombPenetration.clip(level, this, from, next, java.util.Set.of());
+            var end = block.getType() == HitResult.Type.BLOCK ? block.getLocation() : next;
+            var entity = ProjectileUtil.getEntityHitResult(level, this, from, end,
+                getBoundingBox().expandTowards(getDeltaMovement()).inflate(1), this::canHitEntity);
+            if (entity != null) return entity;
+            if (block.getType() == HitResult.Type.MISS || penetratedBlocks >= BombPenetration.MAX_BLOCKS
+                    || !BombPenetration.breakThrough(level, getOwner() == null ? this : getOwner(), block)) return block;
+            penetratedBlocks++;
+        }
     }
 
     @Override protected boolean canHitEntity(Entity entity) {
@@ -123,7 +139,8 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
     private void impact(ServerLevel server, Vec3 location) {
         if (impacted) return;
         impacted = true;
-        var profile = kind().profile();
+        var ammunition = kind();
+        var profile = ammunition.profile();
         Vec3 center = location.subtract(getDeltaMovement().normalize().scale(.05));
         var source = server.damageSources().explosion(this, getOwner());
         for (var target : server.getEntitiesOfClass(LivingEntity.class,
@@ -132,7 +149,7 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
             if (distance >= profile.radius() || !CombatService.loadedRay(server, center, target.getEyePosition())) continue;
             if (server.clip(new ClipContext(center, target.getEyePosition(), ClipContext.Block.COLLIDER,
                     ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS) continue;
-            float damage = (float) (profile.damage() * (1 - distance / profile.radius()));
+            float damage = ammunition.blastDamage(profile, distance);
             if (target.hurt(source, damage)) {
                 target.knockback(profile.knockback(), center.x - target.getX(), center.z - target.getZ());
                 if (profile.fireSeconds() > 0) target.igniteForSeconds(profile.fireSeconds());
@@ -155,9 +172,13 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
                 }
             };
             server.explode(this, source, calculator, center, (float) (profile.radius() / 2),
-                kind()!=AircraftAmmunition.INCENDIARY_ROCKET&&profile.fireSeconds()>0, Level.ExplosionInteraction.MOB);
+                !kind().hasFirePatch()&&profile.fireSeconds()>0, Level.ExplosionInteraction.MOB);
         }
-        if(kind()==AircraftAmmunition.INCENDIARY_ROCKET)ImpactFire.placePatch(server,center,profile.radius(),profile.fireSeconds());
+        if (kind() == AircraftAmmunition.INCENDIARY_BOMB) {
+            if (profile.fireSeconds() > 0 && net.neoforged.neoforge.event.EventHooks.canEntityGrief(server, getOwner() == null ? this : getOwner()))
+                ImpactFire.igniteNearby(server, center, profile.radius());
+            ImpactFire.placePatch(server, center, profile.radius(), profile.fireSeconds(), 8);
+        } else if (kind().hasFirePatch()) ImpactFire.placePatch(server,center,profile.radius(),profile.fireSeconds());
         discard();
     }
 
@@ -165,6 +186,7 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
         super.addAdditionalSaveData(tag);
         tag.putString("Ammunition", kind().name());
         tag.putInt("FlightAge", age);
+        if (penetratedBlocks > 0) tag.putInt("PenetratedBlocks", penetratedBlocks);
         tag.putFloat("FlightGravity", entityData.get(GRAVITY));
         tag.putBoolean("ForcedAttack",forcedAttack);
         if (controller != null) tag.putUUID("Controller", controller);
@@ -178,6 +200,7 @@ public final class AircraftProjectile extends Projectile implements ItemSupplier
             entityData.set(KIND, 0);
         }
         age = Math.max(0, tag.getInt("FlightAge"));
+        penetratedBlocks = Math.clamp(tag.getInt("PenetratedBlocks"), 0, BombPenetration.MAX_BLOCKS);
         float gravity = tag.contains("FlightGravity") ? tag.getFloat("FlightGravity") : (float) kind().profile().gravity();
         entityData.set(GRAVITY, Float.isFinite(gravity) ? Math.max(0, Math.min(.2f, gravity)) : .06f);
         controller = tag.hasUUID("Controller") ? tag.getUUID("Controller") : null;

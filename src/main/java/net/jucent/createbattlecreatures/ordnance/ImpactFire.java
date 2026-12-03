@@ -20,11 +20,15 @@ public final class ImpactFire extends BaseFireBlock {
     @Override protected void tick(BlockState state,ServerLevel level,BlockPos pos,RandomSource random){level.removeBlock(pos,false);}
 
     static void placePatch(ServerLevel level,Vec3 impact,double radius,int seconds){
+        placePatch(level, impact, radius, seconds, 6);
+    }
+
+    static void placePatch(ServerLevel level, Vec3 impact, double radius, int seconds, int maxRadius){
         if(seconds<=0)return;
         var fire=BionicTechMod.IMPACT_FIRE.get();var center=BlockPos.containing(impact);
-        int reach=(int)Math.ceil(Math.min(6,radius));
+        int reach=(int)Math.ceil(Math.min(maxRadius,radius));
         for(int x=-reach;x<=reach;x++)for(int z=-reach;z<=reach;z++){
-            if(x*x+z*z>Math.min(36,radius*radius))continue;
+            if(x*x+z*z>Math.min(maxRadius*maxRadius,radius*radius))continue;
             var top=center.offset(x,0,z);
             if(!level.hasChunkAt(top)||!level.getWorldBorder().isWithinBounds(top))continue;
             for(int y=0;y>=-4;y--){
@@ -36,6 +40,24 @@ public final class ImpactFire extends BaseFireBlock {
                 if(floor.isAir())continue;
                 if(floor.isFaceSturdy(level,below,Direction.UP)&&level.setBlockAndUpdate(pos,fire.defaultBlockState()))
                     level.scheduleTick(pos,fire,seconds*20);
+                break;
+            }
+        }
+    }
+    static void igniteNearby(ServerLevel level, Vec3 impact, double radius) {
+        if (!level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOFIRETICK)) return;
+        var center = BlockPos.containing(impact);
+        int reach = (int)Math.ceil(Math.min(4, radius));
+        int ignited = 0;
+        for (var cursor : BlockPos.withinManhattan(center, reach, reach, reach)) {
+            if (cursor.distSqr(center) > Math.min(16, radius * radius) || !level.hasChunkAt(cursor)
+                    || level.isOutsideBuildHeight(cursor) || !level.getWorldBorder().isWithinBounds(cursor)
+                    || !level.getBlockState(cursor).isAir()) continue;
+            for (var direction : Direction.values()) {
+                var fuel = cursor.relative(direction);
+                if (!level.hasChunkAt(fuel) || !level.getBlockState(fuel).isFlammable(level, fuel, direction.getOpposite())) continue;
+                var fire = BaseFireBlock.getState(level, cursor);
+                if (fire != null && fire.canSurvive(level, cursor) && level.setBlockAndUpdate(cursor, fire) && ++ignited >= 16) return;
                 break;
             }
         }

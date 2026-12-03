@@ -43,6 +43,7 @@ public final class BattleLedger {
         public boolean allowIncomplete=true;
         public String support="create_battle_creatures:mechanical_bee";
         public boolean awaitingScout;
+        public boolean patrol;
         public transient int dispatchReady;
         public transient boolean dispatchCapped;
         public UUID suspendedBy;
@@ -69,8 +70,8 @@ public final class BattleLedger {
             removeTarget(entity);
         }
         Task best=null;double distance=rules.joinRadius*rules.joinRadius;
-        for(Task t:tasks.values())if(t.open()&&t.network.equals(network)&&t.dimension.equals(dimension)&&t.targets.size()<rules.targetLimit){double d=t.anchor.distanceSquared(position);if(d<=distance){distance=d;best=t;}}
-        if(best==null){if(tasks.size()>=rules.taskLimit)return null;UUID id=UUID.randomUUID();int[] used=new int[8];
+        for(Task t:tasks.values())if(t.open()&&!t.patrol&&t.network.equals(network)&&t.dimension.equals(dimension)&&t.targets.size()<rules.targetLimit){double d=t.anchor.distanceSquared(position);if(d<=distance){distance=d;best=t;}}
+        if(best==null){if(tasks.values().stream().filter(t->!t.patrol).count()>=rules.taskLimit)return null;UUID id=UUID.randomUUID();int[] used=new int[8];
             for(var task:tasks.values())if(task.open()&&task.network.equals(network)&&task.dimension.equals(dimension))used[Math.floorMod(task.color,used.length)]++;
             int color=Math.floorMod(id.hashCode(),used.length);for(int i=0;i<used.length;i++)if(used[i]<used[color])color=i;
             best=new Task(id,network,station,dimension,position,address,color);tasks.put(id,best);}
@@ -78,8 +79,8 @@ public final class BattleLedger {
     }
     public void removeTarget(UUID entity){UUID id=membership.remove(entity);Task t=tasks.get(id);if(t!=null)t.targets.remove(entity);}
     public Task observeByScout(UUID network,UUID station,String dimension,String address,UUID scout,UUID hint,UUID entity,Position position,long now){
-        Task current=tasks.get(hint);if(current!=null&&(!current.open()||!scout.equals(current.scout)))current=null;
-        if(current==null)for(Task candidate:tasks.values())if(candidate.open()&&candidate.network.equals(network)&&candidate.station.equals(station)&&scout.equals(candidate.scout)){current=candidate;break;}
+        Task current=tasks.get(hint);if(current!=null&&(!current.open()||current.patrol||!scout.equals(current.scout)))current=null;
+        if(current==null)for(Task candidate:tasks.values())if(candidate.open()&&!candidate.patrol&&candidate.network.equals(network)&&candidate.station.equals(station)&&scout.equals(candidate.scout)){current=candidate;break;}
         Task member=tasks.get(membership.get(entity));
         if(member!=null&&member.open()){
             if(!member.network.equals(network)||!member.dimension.equals(dimension))return null;
@@ -88,12 +89,12 @@ public final class BattleLedger {
             Target target=member.targets.get(entity);target.position=position;target.seenAt=now;member.phase=Phase.ACTIVE;member.clearSince=-1;return member;
         }
         if(current!=null){if(current.targets.size()>=rules.targetLimit)return current;current.targets.put(entity,new Target(entity,position,now));membership.put(entity,current.id);current.phase=Phase.ACTIVE;current.clearSince=-1;return current;}
-        for(Task nearby:tasks.values())if(nearby.open()&&nearby.network.equals(network)&&nearby.dimension.equals(dimension)&&nearby.scout!=null&&!nearby.scout.equals(scout)&&nearby.anchor.distanceSquared(position)<=rules.joinRadius*rules.joinRadius)return nearby;
+        for(Task nearby:tasks.values())if(nearby.open()&&!nearby.patrol&&nearby.network.equals(network)&&nearby.dimension.equals(dimension)&&nearby.scout!=null&&!nearby.scout.equals(scout)&&nearby.anchor.distanceSquared(position)<=rules.joinRadius*rules.joinRadius)return nearby;
         Task found=observe(network,station,dimension,address,entity,position,now);
         if(found!=null&&found.scout==null)found.scout=scout;
         return found;
     }
-    public void releaseScout(UUID scout){for(Task task:tasks.values())if(scout.equals(task.scout))task.scout=null;}
+    public void releaseScout(UUID scout){for(Task task:tasks.values())if(scout.equals(task.scout)){if(task.patrol)cancel(task.id);else task.scout=null;}}
     public int activeCount(UUID task){return (int)commitments.values().stream().filter(c->c.task.equals(task)&&c.occupies()).count();}
     public int totalActive(){return unitReservation.size();}
     public boolean reserved(UUID unit){return unitReservation.containsKey(unit);}
@@ -119,7 +120,7 @@ public final class BattleLedger {
         return true;
     }
     public int demand(Task t,Policy policy,long now){
-        policy.validate();if(!t.open()||t.suspendedBy!=null||t.phase!=Phase.ACTIVE||t.targets.isEmpty())return 0;
+        policy.validate();if(!t.open()||t.suspendedBy!=null||t.phase!=Phase.ACTIVE||!t.patrol&&t.targets.isEmpty())return 0;
         int desired=Math.min(policy.batchSize,policy.maxConcurrent);
         t.batchMissing=Math.max(0,desired-activeCount(t.id));
         return Math.max(0,Math.min(t.batchMissing,rules.totalLimit-totalActive()));
@@ -133,7 +134,7 @@ public final class BattleLedger {
     public void withdraw(UUID id){Commitment c=commitments.get(id);if(c!=null&&c.occupies())release(c,Flight.RETURNING);}
     public void finishReturn(UUID id){Commitment c=commitments.get(id);if(c!=null)c.state=Flight.FINISHED;}
     public Commitment current(UUID unit){return commitments.get(unitReservation.get(unit));}
-    public Commitment preempt(UUID oldId,Task urgent,long now){Commitment old=commitments.get(oldId);Task source=old==null?null:tasks.get(old.task);if(old==null||resupplyReturns.contains(old.unit)||!old.occupies()||source==null||!source.network.equals(urgent.network)||source.priority>=urgent.priority||urgent.priority!=2||!urgent.open())return null;if(source.suspendedBy!=null&&!source.suspendedBy.equals(urgent.id))return null;if(source.suspendedBy==null){source.suspendedBy=urgent.id;source.suspendedAt=now;}old.suspendedState=old.state;old.remaining=old.deadline==Long.MAX_VALUE?rules.arrivalTimeout:Math.max(1,old.deadline-now);old.state=Flight.SUSPENDED;unitReservation.remove(old.unit,old.id);Commitment next=new Commitment(UUID.randomUUID(),urgent.id,old.unit,old.port,now+rules.arrivalTimeout);next.state=Flight.EN_ROUTE;next.previous=old.id;commitments.put(next.id,next);unitReservation.put(next.unit,next.id);return next;}
+    public Commitment preempt(UUID oldId,Task urgent,long now){Commitment old=commitments.get(oldId);Task source=old==null?null:tasks.get(old.task);if(old==null||resupplyReturns.contains(old.unit)||!old.occupies()||source==null||source.patrol||urgent.patrol||!source.network.equals(urgent.network)||source.priority>=urgent.priority||urgent.priority!=2||!urgent.open())return null;if(source.suspendedBy!=null&&!source.suspendedBy.equals(urgent.id))return null;if(source.suspendedBy==null){source.suspendedBy=urgent.id;source.suspendedAt=now;}old.suspendedState=old.state;old.remaining=old.deadline==Long.MAX_VALUE?rules.arrivalTimeout:Math.max(1,old.deadline-now);old.state=Flight.SUSPENDED;unitReservation.remove(old.unit,old.id);Commitment next=new Commitment(UUID.randomUUID(),urgent.id,old.unit,old.port,now+rules.arrivalTimeout);next.state=Flight.EN_ROUTE;next.previous=old.id;commitments.put(next.id,next);unitReservation.put(next.unit,next.id);return next;}
     public void resumeCompletedPriorities(long now){for(Task source:tasks.values())if(source.suspendedBy!=null){Task urgent=tasks.get(source.suspendedBy);if(urgent!=null&&urgent.open()&&urgent.priority==2)continue;long pause=Math.max(0,now-source.suspendedAt);if(source.nextBatchAt!=Long.MAX_VALUE)source.nextBatchAt+=pause;for(Commitment c:commitments.values())if(c.task.equals(source.id)&&c.occupies()&&c.deadline!=Long.MAX_VALUE)c.deadline+=pause;for(Commitment old:List.copyOf(commitments.values()))if(old.task.equals(source.id)&&old.state==Flight.SUSPENDED){Commitment holder=current(old.unit);if(holder==null)for(Commitment c:commitments.values())if(old.id.equals(c.previous)&&c.state==Flight.RETURNING){holder=c;break;}if(source.open()&&!resupplyReturns.contains(old.unit)&&holder!=null&&old.id.equals(holder.previous)){release(holder,Flight.FINISHED);old.state=Flight.EN_ROUTE;old.deadline=now+Math.max(1,old.remaining);unitReservation.put(old.unit,old.id);}else old.state=Flight.FINISHED;}source.suspendedBy=null;}}
     public Commitment enlist(Task urgent,UUID unit,UUID port,Policy policy,long now){if(urgent.priority<=0)return null;Commitment c=reserve(urgent,unit,port,policy,now);if(c!=null)depart(c.id,policy,now);return c;}
     public void consumePreempted(Task task,Policy policy,long now){if(!task.firstBatchSent||task.batchMissing==policy.batchSize)task.nextBatchAt=now+policy.reinforcementInterval;task.firstBatchSent=true;task.batchMissing=Math.max(0,task.batchMissing-1);}
@@ -145,7 +146,13 @@ public final class BattleLedger {
             peer.state=Flight.RETURNING;unitReservation.remove(peer.unit,peer.id);
         }
     }
-    public void cancel(UUID id){Task t=tasks.get(id);if(t==null)return;t.phase=Phase.CANCELLED;t.batchMissing=0;for(UUID target:List.copyOf(t.targets.keySet()))removeTarget(target);for(Commitment c:commitments.values())if(c.task.equals(id)&&c.occupies())release(c,Flight.RETURNING);}
+    public void cancel(UUID id){
+        Task t=tasks.get(id);if(t==null)return;
+        if(t.patrol)for(Commitment c:commitments.values())if(c.task.equals(id)&&c.occupies())resupplyReturns.add(c.unit);
+        t.phase=Phase.CANCELLED;t.batchMissing=0;
+        for(UUID target:List.copyOf(t.targets.keySet()))removeTarget(target);
+        for(Commitment c:commitments.values())if(c.task.equals(id)&&c.occupies())release(c,Flight.RETURNING);
+    }
 
     public Set<UUID> cancelUnloadedTasks(java.util.function.Predicate<Position> loaded,java.util.function.Function<Target,Position> currentPosition){
         Set<UUID> affected=new HashSet<>();
@@ -159,9 +166,12 @@ public final class BattleLedger {
         return affected;
     }
     public List<UUID> cancelScout(UUID station,UUID scout){
+        return cancelScout(station,scout,true);
+    }
+    public List<UUID> cancelScout(UUID station,UUID scout,boolean includePatrol){
         if(scout==null)return List.of();
         var cancelled=new ArrayList<UUID>();
-        for(Task task:tasks.values())if(task.open()&&station.equals(task.station)&&scout.equals(task.scout)){cancelled.add(task.id);cancel(task.id);}
+        for(Task task:tasks.values())if(task.open()&&(includePatrol||!task.patrol)&&station.equals(task.station)&&scout.equals(task.scout)){cancelled.add(task.id);cancel(task.id);}
         return List.copyOf(cancelled);
     }
     public void maintain(long now,Set<UUID> coveredStations){
@@ -171,7 +181,7 @@ public final class BattleLedger {
     private void maintain(long now,java.util.function.Predicate<Task> covered){
         for(Commitment c:commitments.values())if((c.state==Flight.PROMISED||c.state==Flight.EN_ROUTE)&&now>=c.deadline&&(tasks.get(c.task)==null||tasks.get(c.task).suspendedBy==null)){Task t=tasks.get(c.task);if(c.state==Flight.EN_ROUTE&&t!=null&&t.open())t.batchMissing=Math.min(rules.totalLimit,t.batchMissing+1);release(c,Flight.EXPIRED);}
         for(Task t:tasks.values())if(t.open()){
-            if(t.suspendedBy!=null)continue;
+            if(t.patrol||t.suspendedBy!=null)continue;
             if(!covered.test(t)){t.phase=t.awaitingScout?Phase.ACTIVE:Phase.PAUSED;t.clearSince=-1;continue;}
             for(Target target:List.copyOf(t.targets.values()))if(now-target.seenAt>=rules.targetTtl)removeTarget(target.id);
             if(!t.targets.isEmpty()){t.phase=Phase.ACTIVE;t.clearSince=-1;continue;}

@@ -7,7 +7,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.*;
@@ -21,17 +23,18 @@ public final class BeePortEntity extends BlockEntity {
 
     private final LinkedHashMap<UUID,Long> trafficWaiting=new LinkedHashMap<>();
     private MechanicalBee trafficOwner;
-    private long trafficSince;
+    private long trafficSince,departureRetryAt;
     private final Map<UUID,MechanicalBee> queuedField=new LinkedHashMap<>();
+    private boolean queuedFieldNeedsRestore;
     public boolean requestTraffic(MechanicalBee bee){
         long now=level.getGameTime();
         trafficWaiting.entrySet().removeIf(e->now-e.getValue()>40);
         if(trafficOwner!=null&&(!trafficOwner.isAlive()||trafficOwner.isRemoved()||!worldPosition.equals(trafficOwner.home())
-            ||!trafficOwner.portTransitioning()&&now-trafficSince>120))trafficOwner=null;
+            ||trafficOwner.staleTakeoffAt(this)||!trafficOwner.portTransitioning()&&now-trafficSince>120))trafficOwner=null;
 
         if(trafficOwner==null&&level instanceof ServerLevel server)for(var id:bees){
             var entity=server.getEntity(id);
-            if(entity instanceof MechanicalBee active&&active.isAlive()&&active.portTransitioning()&&worldPosition.equals(active.home())){trafficOwner=active;trafficSince=now;break;}
+            if(entity instanceof MechanicalBee active&&active.isAlive()&&active.portTransitioning()&&worldPosition.equals(active.home())&&!active.staleTakeoffAt(this)){trafficOwner=active;trafficSince=now;break;}
         }
         if(trafficOwner==bee)return true;
         trafficWaiting.put(bee.getUUID(),now);
@@ -60,7 +63,7 @@ public final class BeePortEntity extends BlockEntity {
             return new net.jucent.createbattlecreatures.combat.ScoutCollision((ServerLevel)level,worldPosition,nearby,bee.getBbWidth()/2+.025,bee.getBbHeight(),Math.min(.35,bee.getBbWidth()/2));
         });
     }
-    public boolean exitClear(MechanicalBee bee){return flightSpace(bee).clearDock(MechanicalBee.flightPoint(flightPoint(0,.5,0)),MechanicalBee.flightPoint(flightPoint(0,3,0)));}
+    public boolean exitClear(MechanicalBee bee){return level.getGameTime()>=departureRetryAt&&flightSpace(bee).clearDock(MechanicalBee.flightPoint(flightPoint(0,.5,0)),MechanicalBee.flightPoint(flightPoint(0,3,0)));}
     private net.jucent.createbattlecreatures.compat.MovingStructures.Frame frame;
     public net.jucent.createbattlecreatures.compat.MovingStructures.Frame flightFrame(){
         long now=level.getGameTime();
@@ -77,6 +80,17 @@ public final class BeePortEntity extends BlockEntity {
     public boolean flightAvailable(){return flightFrame().valid()&&level instanceof ServerLevel server&&server.isPositionEntityTicking(BlockPos.containing(worldCenter()));}
     private void recordFlightStart(CompoundTag saved,net.minecraft.world.phys.Vec3 position){var list=new ListTag();for(double v:new double[]{position.x,position.y,position.z})list.add(DoubleTag.valueOf(v));saved.put("Pos",list);}
 
+    @Override public void setLevel(Level level){
+        super.setLevel(level);
+        restoreQueuedField();
+    }
+    private void restoreQueuedField(){
+        if(!queuedFieldNeedsRestore||!(level instanceof ServerLevel))return;
+        queuedFieldNeedsRestore=false;
+        for(var entry:stored.entrySet())if(entry.getValue().getBoolean("PortQueuedField")){
+            var bee=restore(entry.getValue());if(bee!=null)queuedField.put(entry.getKey(),bee);
+        }
+    }
     @Override public void onLoad(){super.onLoad();net.jucent.createbattlecreatures.combat.NetworkMembers.loaded(this);if(level instanceof ServerLevel sl)net.jucent.createbattlecreatures.combat.CombatService.registerPort(sl,this);}
     public boolean redstoneMode;
     public boolean recovering;
@@ -109,6 +123,12 @@ public final class BeePortEntity extends BlockEntity {
     public boolean completeDeparture(MechanicalBee bee){if(!outbound.containsKey(bee.getUUID())||stored.containsKey(bee.getUUID()))return false;var tag=new CompoundTag();bee.saveWithoutId(tag);stored.put(bee.getUUID(),tag);setChanged();bee.discard();return true;}
     public void deployRedstone(){if(!(level instanceof ServerLevel sl)||!flightAvailable()||!redstoneMode||!powered())return;UUID unit=firstReady();if(unit==null)return;var bee=restore(stored.get(unit));if(bee==null)return;var at=flightPoint(0,.5,0);bee.moveTo(at.x,at.y,at.z,0,0);bee.redstoneMission();if(!departureReady(bee))return;bee.beginTakeoff(false);if(!sl.addFreshEntity(bee)){releaseTraffic(bee);return;}stored.remove(unit);syncDisplay();pulseDoor();setChanged();}
     public UUID network;
+    public void linkNetwork(UUID station) {
+        if (Objects.equals(network, station)) return;
+        network = station;
+        setChanged();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
     private final LinkedHashMap<UUID,CompoundTag> stored=new LinkedHashMap<>();
     private static final class DockedState {
         CompoundTag tag;final MechanicalBee bee;long supply=-1;Object rules;boolean pending=true;
@@ -129,7 +149,7 @@ public final class BeePortEntity extends BlockEntity {
     }
     private final Map<UUID,Outbound> outbound=new HashMap<>();
     public boolean schedule(UUID unit,UUID commitment,net.jucent.createbattlecreatures.combat.BattleLedger.Task task){
-        if(!flightAvailable()||redstoneMode&&task.priority!=2||!stored.containsKey(unit)||arrival.containsKey(unit)||outbound.containsKey(unit)||queuedField.containsKey(unit))return false;
+        if(!flightAvailable()||redstoneMode&&(task.patrol||task.priority!=2)||!stored.containsKey(unit)||arrival.containsKey(unit)||outbound.containsKey(unit)||queuedField.containsKey(unit))return false;
         var ready=docked(unit,stored.get(unit));
         if(ready==null||!ready.bee.ready()||!accepts(ready.bee)||fluidPort()&&!readyToLeave(ready)||!exitClear(ready.bee))return false;
         var p=net.jucent.createbattlecreatures.compat.MovingStructures.world(level,new net.minecraft.world.phys.Vec3(task.anchor.x(),task.anchor.y(),task.anchor.z()));
@@ -150,7 +170,7 @@ public final class BeePortEntity extends BlockEntity {
     public boolean hasTransit(UUID unit){return outbound.containsKey(unit);}
     private double travelSpeed(UUID unit){var saved=stored.get(unit);var parts=saved==null?null:net.jucent.createbattlecreatures.assembly.AircraftAssembly.load(saved,saved.getBoolean("MechanicalPhantom"));return (saved!=null&&saved.getBoolean("MechanicalParrot")?net.jucent.createbattlecreatures.parrot.ParrotRules.config.flightSpeed():BeeRules.config.flightSpeed())*(parts!=null&&parts.wings()==2?BeeRules.config.brassWingSpeedMultiplier():1);}
     public void retarget(UUID unit,UUID commitment,net.jucent.createbattlecreatures.combat.BattleLedger.Task task){var old=outbound.get(unit);if(old==null)return;var at=net.jucent.createbattlecreatures.compat.MovingStructures.world(level,new net.minecraft.world.phys.Vec3(task.anchor.x(),task.anchor.y(),task.anchor.z()));long duration=Math.max(1,(long)Math.ceil(worldCenter().distanceTo(new net.minecraft.world.phys.Vec3(at.x(),at.y(),at.z()))/(net.jucent.createbattlecreatures.combat.CombatRules.config.travelBlocksPerTick()*travelSpeed(unit))));outbound.put(unit,new Outbound(commitment,level.getGameTime()+duration,at.x(),at.y(),at.z(),old.waiting));setChanged();}
-    private void travelTick(ServerLevel sl){var data=net.jucent.createbattlecreatures.combat.BattleData.get(sl);for(var entry:List.copyOf(outbound.entrySet())){var trip=entry.getValue();var canonical=data.ledger.current(entry.getKey());if(canonical!=null&&!canonical.id.equals(trip.commitment)){var assigned=data.ledger.tasks.get(canonical.task);if(assigned!=null){retarget(entry.getKey(),canonical.id,assigned);continue;}}var c=data.ledger.commitments.get(trip.commitment);var task=c==null?null:data.ledger.tasks.get(c.task);if(redstoneMode&&(task==null||task.priority!=2)||c==null||!c.occupies()||task==null||!task.open()){if(c!=null){data.ledger.withdraw(c.id);data.ledger.finishReturn(c.id);data.setDirty();}outbound.remove(entry.getKey());if(trip.waiting)finishSortie(sl,stored.get(entry.getKey()));else arrival.put(entry.getKey(),sl.getGameTime()+net.jucent.createbattlecreatures.combat.CombatRules.config.returnTicks());setChanged();continue;}if(trip.waiting){
+    private void travelTick(ServerLevel sl){var data=net.jucent.createbattlecreatures.combat.BattleData.get(sl);for(var entry:List.copyOf(outbound.entrySet())){var trip=entry.getValue();var canonical=data.ledger.current(entry.getKey());if(canonical!=null&&!canonical.id.equals(trip.commitment)){var assigned=data.ledger.tasks.get(canonical.task);if(assigned!=null){retarget(entry.getKey(),canonical.id,assigned);continue;}}var c=data.ledger.commitments.get(trip.commitment);var task=c==null?null:data.ledger.tasks.get(c.task);if(redstoneMode&&(task==null||task.patrol||task.priority!=2)||c==null||!c.occupies()||task==null||!task.open()){if(c!=null){data.ledger.withdraw(c.id);data.ledger.finishReturn(c.id);data.setDirty();}outbound.remove(entry.getKey());if(trip.waiting)finishSortie(sl,stored.get(entry.getKey()));else arrival.put(entry.getKey(),sl.getGameTime()+net.jucent.createbattlecreatures.combat.CombatRules.config.returnTicks());setChanged();continue;}if(trip.waiting){
             if(observed())launchScheduled(sl,entry.getKey(),trip);
             else {
                 recordFlightStart(stored.get(entry.getKey()),flightPoint(0,.5,0));
@@ -165,7 +185,14 @@ public final class BeePortEntity extends BlockEntity {
             long duration=FlightTravel.duration(worldCenter(),new net.minecraft.world.phys.Vec3(trip.x,trip.y,trip.z),net.jucent.createbattlecreatures.combat.CombatRules.config.travelBlocksPerTick()*travelSpeed(entry.getKey()));
             trip=new Outbound(trip.commitment,sl.getGameTime()+duration,trip.x,trip.y,trip.z);outbound.put(entry.getKey(),trip);setChanged();if(!ready)continue;
         }
-        if(materializeObserved(sl,entry.getKey(),trip)){continue;}if(sl.getGameTime()<trip.due)continue;var destination=new net.minecraft.world.phys.Vec3(trip.x,trip.y+BeeRules.config.flightHeight(),trip.z);var direction=worldCenter().subtract(destination).normalize();var at=destination.add(direction.scale((net.jucent.createbattlecreatures.combat.CombatRules.config.travelBlocksPerTick()*travelSpeed(entry.getKey()))*net.jucent.createbattlecreatures.combat.CombatRules.config.approachTicks()));if(!sl.hasChunkAt(BlockPos.containing(at)))continue;if(!stored.containsKey(entry.getKey()))continue;var bee=restore(stored.get(entry.getKey()));if(bee==null)continue;bee.moveTo(at.x,at.y,at.z,0,0);bee.assignment(trip.commitment);if(!net.jucent.createbattlecreatures.combat.CombatService.loadedRay(sl,at,destination)||!sl.noCollision(bee)||!sl.addFreshEntity(bee))continue;stored.remove(entry.getKey());outbound.remove(entry.getKey());setChanged();}}
+        if(task.patrol&&sl.getGameTime()>=trip.due){
+            var at=task.anchor;
+            if(!sl.isPositionEntityTicking(BlockPos.containing(at.x(),at.y(),at.z())))continue;
+            trip=new Outbound(trip.commitment,trip.due,at.x(),at.y(),at.z());
+        }
+        if(materializeObserved(sl,entry.getKey(),trip)){continue;}if(sl.getGameTime()<trip.due)continue;var destination=new net.minecraft.world.phys.Vec3(trip.x,trip.y+BeeRules.config.flightHeight(),trip.z);var from=worldCenter().subtract(destination);var direction=from.normalize();
+        double approach=net.jucent.createbattlecreatures.combat.CombatRules.config.travelBlocksPerTick()*travelSpeed(entry.getKey())*net.jucent.createbattlecreatures.combat.CombatRules.config.approachTicks();
+        var at=destination.add(direction.scale(task.patrol?Math.min(from.length()*.75,approach):approach));if(!sl.hasChunkAt(BlockPos.containing(at)))continue;if(!stored.containsKey(entry.getKey()))continue;var bee=restore(stored.get(entry.getKey()));if(bee==null)continue;bee.moveTo(at.x,at.y,at.z,0,0);bee.assignment(trip.commitment);if(!net.jucent.createbattlecreatures.combat.CombatService.loadedRay(sl,at,destination)||!sl.noCollision(bee)||!sl.addFreshEntity(bee))continue;stored.remove(entry.getKey());outbound.remove(entry.getKey());setChanged();}}
     private boolean materializeObserved(ServerLevel level,UUID unit,Outbound trip){
         CompoundTag saved=stored.get(unit);if(saved==null)return false;
         var coordinates=saved.getList("Pos",Tag.TAG_DOUBLE);
@@ -220,15 +247,53 @@ public final class BeePortEntity extends BlockEntity {
             return level.getGameTime()-state.tag.getLong(FLUID_SERVICE_SINCE)>=20L*rules.fluidServiceSeconds()
                 &&bee.hasFlightSupplies()&&bee.tank.getFluidAmount()>=minimum;
         }
-        return !canLoadSupply(bee);
+        return bee.isPhantom()&&bee.hasLoadedAircraftRack()||!canLoadSupply(bee);
     }
     private boolean canLoadSupply(MechanicalBee bee){
         if(fluidPort())return canRefillLiquid(bee);
         for(int i=0;i<cargo.getContainerSize();i++){
             var item=cargo.getItem(i);
-            if(bee.acceptsSupply(item)&&bee.ammoRoom(item)>0&&bee.cargo.canAddItem(item))return true;
+            if(bee.acceptsSupply(item)&&supplyRoom(bee,item)>0)return true;
         }
         return false;
+    }
+    private static int supplyRoom(MechanicalBee bee,ItemStack item){
+        if(!bee.cargo.canAddItem(item))return 0;
+        int max=bee.cargo.getMaxStackSize(item),room=0;
+        for(int i=0;i<bee.cargo.getContainerSize();i++){
+            var held=bee.cargo.getItem(i);
+            if(held.isEmpty())room+=max;
+            else if(ItemStack.isSameItemSameComponents(item,held))room+=Math.max(0,max-held.getCount());
+        }
+        return Math.min(room,bee.ammoRoom(item));
+    }
+    private void distributeSupply(List<DockedState> recipients){
+        int size=recipients.size();
+        if(size==0||cargo.isEmpty())return;
+        int[] total=new int[size],budget=new int[size],room=new int[size],shares=new int[size];
+        int rate=BeeRules.config.transferItemsPerSecond();
+        for(int i=0;i<size;i++){total[i]=recipients.get(i).bee.onboardAmmo();budget[i]=rate;}
+        for(int slot=0;slot<cargo.getContainerSize();slot++){
+            var stack=cargo.getItem(slot);
+            if(stack.isEmpty())continue;
+            for(int i=0;i<size;i++){
+                var bee=recipients.get(i).bee;
+                room[i]=budget[i]>0&&bee.acceptsSupply(stack)?Math.min(budget[i],supplyRoom(bee,stack)):0;
+                shares[i]=0;
+            }
+            for(int left=stack.getCount();left>0;left--){
+                int least=-1;
+                for(int i=0;i<size;i++)if(room[i]>0&&(least<0||total[i]<total[least]))least=i;
+                if(least<0)break;
+                room[least]--;shares[least]++;total[least]++;
+            }
+            int moved=0;
+            for(int i=0;i<size;i++)if(shares[i]>0){
+                int actual=shares[i]-recipients.get(i).bee.cargo.addItem(stack.copyWithCount(shares[i])).getCount();
+                budget[i]-=actual;total[i]-=shares[i]-actual;moved+=actual;
+            }
+            if(moved>0)cargo.removeItem(slot,moved);
+        }
     }
     private boolean canRefillLiquid(MechanicalBee bee){
         if(tank.isEmpty())return false;
@@ -307,6 +372,13 @@ public final class BeePortEntity extends BlockEntity {
     }
     public MechanicalBee deploy(UUID unit,UUID commitment){if(!(level instanceof ServerLevel sl)||!flightAvailable()||!stored.containsKey(unit)||arrival.containsKey(unit)||outbound.containsKey(unit))return null;var state=docked(unit,stored.get(unit));if(state==null||!accepts(state.bee)||!state.bee.ready()||fluidPort()&&!readyToLeave(state))return null;var bee=restore(stored.get(unit));if(bee==null)return null;var at=flightPoint(0,1.2,0);bee.moveTo(at.x,at.y,at.z,0,0);bee.assignment(commitment);if(!departureReady(bee))return null;bee.beginTakeoff(false);if(!sl.addFreshEntity(bee)){releaseTraffic(bee);return null;}stored.remove(unit);setChanged();return bee;}
     public boolean store(MechanicalBee bee,boolean transit){if(!accepts(bee)||!bees.contains(bee.getUUID())||stored.containsKey(bee.getUUID()))return false;CompoundTag tag=new CompoundTag();bee.saveWithoutId(tag);tag.getCompound("NeoForgeData").remove("FieldNetwork");stored.put(bee.getUUID(),tag);if(transit)arrival.put(bee.getUUID(),level.getGameTime()+net.jucent.createbattlecreatures.combat.CombatRules.config.returnTicks());else if(level instanceof ServerLevel sl){if(fluidPort())tag.putLong(FLUID_SERVICE_SINCE,sl.getGameTime());finishSortie(sl,tag);}releaseTraffic(bee);setChanged();bee.discard();syncDisplay();return true;}
+    boolean recoverBlockedDeparture(MechanicalBee bee){
+        departureRetryAt=level.getGameTime()+80;
+        releaseTraffic(bee);
+
+        if(!worldPosition.equals(bee.home())||!bound(bee.getUUID()))return false;
+        return stored.containsKey(bee.getUUID())||store(bee,false);
+    }
     public boolean storeFieldReturn(MechanicalBee bee){
         if(!worldPosition.equals(bee.home()))return false;
         if(stored.containsKey(bee.getUUID()))return true;
@@ -343,14 +415,15 @@ public final class BeePortEntity extends BlockEntity {
     public void tick(){
         if(!(level instanceof ServerLevel sl))return;
 
-        if(Math.floorMod(sl.getGameTime()+worldPosition.asLong(),20)==0)net.jucent.createbattlecreatures.combat.CombatService.registerPort(sl,this);
+        net.jucent.createbattlecreatures.combat.CombatService.ensurePortRegistered(sl,this);
         if(!flightAvailable())return;
         var battle=net.jucent.createbattlecreatures.combat.BattleData.get(sl);for(UUID unit:List.copyOf(bees))if(Objects.equals(battle.pendingUnbind.get(unit),worldPosition.asLong())){unbind(unit);battle.pendingUnbind.remove(unit);battle.setDirty();}travelTick(sl);queuedFieldTick();if(displayDoor&&sl.getGameTime()>doorUntil){displayDoor=false;sl.playSound(null,worldPosition,net.minecraft.sounds.SoundEvents.BARREL_CLOSE,net.minecraft.sounds.SoundSource.BLOCKS);sl.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3);}
         for(UUID id:List.copyOf(arrival.keySet()))if(sl.getGameTime()>=arrival.get(id)){if(observed()&&stored.containsKey(id)){var bee=restore(stored.get(id));if(bee==null)continue;var previous=bee.position().subtract(worldCenter());var direction=previous.horizontalDistanceSqr()>.01?new net.minecraft.world.phys.Vec3(previous.x,0,previous.z).normalize():new net.minecraft.world.phys.Vec3(0,0,1);var at=flightPoint(0,2,0).add(direction.scale(3));if(!sl.hasChunkAt(BlockPos.containing(at)))continue;bee.moveTo(at.x,at.y,at.z,0,0);bee.approachReturn();if(!sl.noCollision(bee)||!sl.addFreshEntity(bee))continue;stored.remove(id);}else finishSortie(sl,stored.get(id));arrival.remove(id);syncDisplay();setChanged();}
 
         if(Math.floorMod(sl.getGameTime()+worldPosition.asLong(),20)!=0)return;
         dockedStates.keySet().removeIf(id->!stored.containsKey(id)||arrival.containsKey(id)||outbound.containsKey(id));
-        deployRedstone();
+        var serviced=new ArrayList<Map.Entry<UUID,CompoundTag>>(stored.size());
+        var recipients=new ArrayList<DockedState>(stored.size());
         for(var entry:stored.entrySet()){if(arrival.containsKey(entry.getKey())||outbound.containsKey(entry.getKey())||queuedField.containsKey(entry.getKey()))continue;var state=docked(entry.getKey(),entry.getValue());if(state==null)continue;var bee=state.bee;
             boolean rulesChanged=bee.refreshAssemblyRules();
             boolean active=rulesChanged||bee.needsPortRepair()||bee.needsRackReload()||bee.hasGuardianEmpties();
@@ -358,9 +431,15 @@ public final class BeePortEntity extends BlockEntity {
             if(!active&&!canLoadSupply(bee)){state.supply=supplyRevision;state.rules=BeeRules.config;state.pending=false;continue;}
             bee.repairAtPort();bee.reloadAircraft(20);
             if(fluidPort())refillLiquid(bee);
-            else{bee.returnGuardianEmpties(cargo);int remaining=BeeRules.config.transferItemsPerSecond();for(int i=0;i<cargo.getContainerSize()&&remaining>0;i++){var stack=cargo.getItem(i);if(!bee.acceptsSupply(stack))continue;int amount=Math.min(Math.min(remaining,stack.getCount()),bee.ammoRoom(stack));if(amount<=0)continue;var rest=bee.cargo.addItem(stack.copyWithCount(amount));int moved=amount-rest.getCount();if(moved>0){cargo.removeItem(i,moved);remaining-=moved;}}}
+            else bee.returnGuardianEmpties(cargo);
+            serviced.add(entry);recipients.add(state);
+        }
+        if(!fluidPort())distributeSupply(recipients);
+        for(int i=0;i<serviced.size();i++){
+            var entry=serviced.get(i);var state=recipients.get(i);var bee=state.bee;
             CompoundTag tag=new CompoundTag();bee.saveWithoutId(tag);if(fluidPort())tag.putLong(FLUID_SERVICE_SINCE,state.tag.getLong(FLUID_SERVICE_SINCE));if(!tag.equals(entry.getValue())){entry.setValue(tag);state.tag=tag;setChanged();}state.supply=supplyRevision;state.rules=BeeRules.config;
             state.pending=bee.needsPortRepair()||bee.needsRackReload()||canLoadSupply(bee);}
+        deployRedstone();
         syncDisplay();
     }
     private void clearLoadedState(){dockedStates.clear();if(level instanceof ServerLevel sl)net.jucent.createbattlecreatures.combat.CombatService.unregisterPort(sl,this);}
@@ -371,5 +450,5 @@ public final class BeePortEntity extends BlockEntity {
     @Override public void onDataPacket(net.minecraft.network.Connection c,net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet,HolderLookup.Provider r){handleUpdateTag(packet.getTag(),r);}
     @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket(){return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);}
     @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider r){super.saveAdditional(tag,r);saveQueuedField();tag.putBoolean("RedstoneMode",redstoneMode);if(network!=null)tag.putUUID("Network",network);ListTag docked=new ListTag();for(var e:stored.entrySet()){CompoundTag d=new CompoundTag();d.putUUID("Id",e.getKey());d.put("Entity",e.getValue().copy());if(arrival.containsKey(e.getKey()))d.putLong("Arrival",arrival.get(e.getKey()));docked.add(d);}tag.put("Stored",docked);ListTag trips=new ListTag();for(var e:outbound.entrySet()){var d=new CompoundTag();d.putUUID("Unit",e.getKey());d.putUUID("Commitment",e.getValue().commitment);d.putLong("Due",e.getValue().due);d.putBoolean("Waiting",e.getValue().waiting);d.putDouble("X",e.getValue().x);d.putDouble("Y",e.getValue().y);d.putDouble("Z",e.getValue().z);trips.add(d);}tag.put("Outbound",trips);if(owner!=null)tag.putUUID("Owner",owner);ListTag ids=new ListTag();for(UUID id:bees){CompoundTag entry=new CompoundTag();entry.putUUID("Id",id);ids.add(entry);}tag.put("Bees",ids);tag.put("Cargo",cargo.createTag(r));tag.put("Tank",tank.writeToNBT(r,new CompoundTag()));}
-    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider r){super.loadAdditional(tag,r);trafficOwner=null;trafficWaiting.clear();queuedField.clear();dockedStates.clear();redstoneMode=tag.getBoolean("RedstoneMode");network=tag.hasUUID("Network")?tag.getUUID("Network"):null;stored.clear();arrival.clear();outbound.clear();for(Tag raw:tag.getList("Stored",Tag.TAG_COMPOUND)){CompoundTag d=(CompoundTag)raw;if(d.hasUUID("Id")&&stored.size()<16){UUID id=d.getUUID("Id");stored.put(id,d.getCompound("Entity").copy());if(d.contains("Arrival"))arrival.put(id,d.getLong("Arrival"));}}for(Tag raw:tag.getList("Outbound",Tag.TAG_COMPOUND)){var d=(CompoundTag)raw;if(d.hasUUID("Unit")&&d.hasUUID("Commitment")&&stored.containsKey(d.getUUID("Unit")))outbound.put(d.getUUID("Unit"),new Outbound(d.getUUID("Commitment"),d.getLong("Due"),d.getDouble("X"),d.getDouble("Y"),d.getDouble("Z"),d.getBoolean("Waiting")));}owner=tag.hasUUID("Owner")?tag.getUUID("Owner"):null;bees.clear();for(Tag entry:tag.getList("Bees",Tag.TAG_COMPOUND)){if(bees.size()>=16)break;CompoundTag e=(CompoundTag)entry;if(e.hasUUID("Id"))bees.add(e.getUUID("Id"));}for(var entry:stored.entrySet())if(entry.getValue().getBoolean("PortQueuedField")){var bee=restore(entry.getValue());if(bee!=null)queuedField.put(entry.getKey(),bee);}cargo.fromTag(tag.getList("Cargo",Tag.TAG_COMPOUND),r);tank.readFromNBT(r,tag.getCompound("Tank"));if(tank.getFluidAmount()>tank.getCapacity())tank.getFluid().setAmount(tank.getCapacity());}
+    @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider r){super.loadAdditional(tag,r);trafficOwner=null;trafficWaiting.clear();queuedField.clear();dockedStates.clear();redstoneMode=tag.getBoolean("RedstoneMode");network=tag.hasUUID("Network")?tag.getUUID("Network"):null;stored.clear();arrival.clear();outbound.clear();for(Tag raw:tag.getList("Stored",Tag.TAG_COMPOUND)){CompoundTag d=(CompoundTag)raw;if(d.hasUUID("Id")&&stored.size()<16){UUID id=d.getUUID("Id");stored.put(id,d.getCompound("Entity").copy());if(d.contains("Arrival"))arrival.put(id,d.getLong("Arrival"));}}for(Tag raw:tag.getList("Outbound",Tag.TAG_COMPOUND)){var d=(CompoundTag)raw;if(d.hasUUID("Unit")&&d.hasUUID("Commitment")&&stored.containsKey(d.getUUID("Unit")))outbound.put(d.getUUID("Unit"),new Outbound(d.getUUID("Commitment"),d.getLong("Due"),d.getDouble("X"),d.getDouble("Y"),d.getDouble("Z"),d.getBoolean("Waiting")));}owner=tag.hasUUID("Owner")?tag.getUUID("Owner"):null;bees.clear();for(Tag entry:tag.getList("Bees",Tag.TAG_COMPOUND)){if(bees.size()>=16)break;CompoundTag e=(CompoundTag)entry;if(e.hasUUID("Id"))bees.add(e.getUUID("Id"));}queuedFieldNeedsRestore=true;restoreQueuedField();cargo.fromTag(tag.getList("Cargo",Tag.TAG_COMPOUND),r);tank.readFromNBT(r,tag.getCompound("Tank"));if(tank.getFluidAmount()>tank.getCapacity())tank.getFluid().setAmount(tank.getCapacity());}
 }

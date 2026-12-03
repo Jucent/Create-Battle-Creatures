@@ -8,13 +8,27 @@ public final class AttackGeometry {
     private AttackGeometry() {}
     public record Flank(Vec3 entry,Vec3 release,Vec3 exit,Vec3 direction) {}
 
+    public static boolean rocketReleaseWindow(Vec3 from,Vec3 target,OrdnanceRules.Profile profile){
+        Vec3 delta=from.subtract(target);
+        double horizontal=Math.min(profile.range(),profile.attackHeight()*1.5);
+        return delta.y>=.25&&delta.y<=profile.attackHeight()+2
+            &&delta.horizontalDistanceSqr()<=horizontal*horizontal
+            &&delta.lengthSqr()<=profile.range()*profile.range();
+    }
+
     public static Vec3 splashVelocity(Vec3 from,Vec3 target,boolean bomb,OrdnanceRules.Profile profile,
                                       BiFunction<Vec3,Vec3,Vec3> hit,BiPredicate<Vec3,Vec3> blastClear){
+        return splashVelocity(from,target,bomb,profile,()->hit,blastClear);
+    }
+
+    public static Vec3 splashVelocity(Vec3 from,Vec3 target,boolean bomb,OrdnanceRules.Profile profile,
+                                      java.util.function.Supplier<BiFunction<Vec3,Vec3,Vec3>> trace, BiPredicate<Vec3,Vec3> blastClear){
         double offset=Math.min(6,profile.radius()*.6),reach=profile.radius()*.8;
         for(int candidate=0;candidate<5;candidate++){
             Vec3 aim=candidate==0?target:target.add(candidate==1?offset:candidate==2?-offset:0,-1.5,candidate==3?offset:candidate==4?-offset:0);
             Vec3 velocity=bomb?bombVelocity(from,aim,profile.speed(),profile.gravity(),profile.lifetimeTicks()):aim.subtract(from).normalize().scale(profile.speed());
             if(velocity==null)continue;
+            var hit=trace.get();
             if(!bomb){
                 Vec3 contact=hit.apply(from,from.add(velocity.normalize().scale(profile.range())));
                 if(contact!=null){Vec3 impact=contact.subtract(velocity.normalize().scale(.05));if(impact.distanceTo(target)<reach&&blastClear.test(impact,target))return velocity;}
@@ -58,9 +72,11 @@ public final class AttackGeometry {
         double best=Double.POSITIVE_INFINITY;
         for(int i=0;i<lifetime;i++) {
             Vec3 next=at.add(v);
+            double fraction=Math.max(0,Math.min(1,target.subtract(at).dot(v)/Math.max(v.lengthSqr(),1e-9)));
+            Vec3 nearest=at.add(v.scale(fraction));
+            if(nearest.distanceToSqr(target)<.16)return clear.test(at,nearest);
             if(!clear.test(at,next))return false;
-            double distance=next.distanceToSqr(target);
-            if(distance<.16)return true;
+            double distance=nearest.distanceToSqr(target);
             if(distance>best&&v.y<0)return best<.36;
             best=distance;at=next;v=v.add(0,-gravity,0);
         }
@@ -69,7 +85,14 @@ public final class AttackGeometry {
     public static Flank flank(Vec3 center,Vec3 away,double retreat,double cruise,double eyeHeight,
                               boolean bomb,OrdnanceRules.Profile profile,
                               BiPredicate<Vec3,Vec3> bodyClear,BiPredicate<Vec3,Vec3> rayClear) {
+        return flank(center,away,retreat,cruise,eyeHeight,bomb,bodyClear,from->bomb?clearTrajectory(from,center,
+            bombVelocity(from,center,profile.speed(),profile.gravity(),profile.lifetimeTicks()),
+            profile.gravity(),profile.lifetimeTicks(),rayClear):rayClear.test(from,center),false);
+    }
+    public static Flank flank(Vec3 center,Vec3 away,double retreat,double cruise,double eyeHeight,boolean bomb,
+                              BiPredicate<Vec3,Vec3> bodyClear,java.util.function.Predicate<Vec3> usefulRelease,boolean allowBlind){
         double angle=Math.atan2(away.z,away.x);
+        Flank fallback=null;
         int[] turns={0,1,-1,2,-2,3,-3,4};
         for(int turn:turns)for(double height:new double[]{1.25,.25}) {
             double a=angle+turn*Math.PI/4;Vec3 direction=new Vec3(Math.cos(a),0,Math.sin(a));
@@ -77,12 +100,11 @@ public final class AttackGeometry {
             Vec3 entry=center.add(direction.scale(retreat)).add(0,height,0);
             Vec3 high=entry.add(0,cruise-height,0);
             Vec3 origin=release.add(0,eyeHeight,0);
-            boolean shot=bomb?clearTrajectory(origin,center,
-                bombVelocity(origin,center,profile.speed(),profile.gravity(),profile.lifetimeTicks()),
-                profile.gravity(),profile.lifetimeTicks(),rayClear):rayClear.test(origin,center);
-            if(shot&&bodyClear.test(high,entry)&&bodyClear.test(entry,release))
-                return new Flank(entry,release,high,direction);
+            if(!bodyClear.test(high,entry)||!bodyClear.test(entry,release))continue;
+            var flank=new Flank(entry,release,high,direction);
+            if(usefulRelease.test(origin))return flank;
+            if(allowBlind&&fallback==null)fallback=flank;
         }
-        return null;
+        return fallback;
     }
 }

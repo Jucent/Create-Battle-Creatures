@@ -18,6 +18,21 @@ import java.util.*;
 
 public final class BeeRenderer extends EntityRenderer<MechanicalBee> {
     private record Face(RenderType normal,RenderType item,RenderType brass,RenderType[] guardianStages,float[][] vertices,float[][] uv,float nx,float ny,float nz){}
+    private record BombMesh(Node node, double[] center) {
+        static BombMesh load(String name) {
+            Node node = PayloadRenderer.findPayload(loadAircraft(name), "bomb_");
+            return new BombMesh(node, PayloadRenderer.center(node));
+        }
+    }
+    private static final class BombVariants {
+        private static final BombMesh INCENDIARY = BombMesh.load("incendiary_bomb");
+        private static final BombMesh ARMOR_PIERCING = BombMesh.load("armor_piercing_bomb");
+        static BombMesh at(int rackId) {
+            if (rackId == net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.INCENDIARY_BOMB.ordinal()+1) return INCENDIARY;
+            if (rackId == net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.ARMOR_PIERCING_BOMB.ordinal()+1) return ARMOR_PIERCING;
+            return null;
+        }
+    }
     private record Node(String name,String component,double[] from,double[] to,double[] origin,double[] rotation,List<Face> faces,List<Node> children){}
     private final List<Node> roots;
     private final List<Node> bomberRoots,rocketRoots;
@@ -44,7 +59,7 @@ public final class BeeRenderer extends EntityRenderer<MechanicalBee> {
         super.render(bee,yaw,partial,pose,buffers,light);pose.pushPose();
         var guardianAim=bee.isGuardian()?bee.guardianPose(partial):null;
         var portRotation=bee.portRotation(partial);if(portRotation!=null)pose.mulPose(portRotation);else pose.mulPose(Axis.YP.rotationDegrees(180-(guardianAim!=null?guardianAim.yaw():yaw)));pose.scale(1/16f,1/16f,1/16f);
-        if(portRotation==null&&!bee.restingPose()&&!(bee.isGuardian()&&bee.guardianBeam()!=0)){pose.translate(0,6,0);pose.mulPose(Axis.ZP.rotationDegrees(bee.flightBank(partial)));pose.translate(0,-6,0);}
+        if(portRotation==null&&!bee.isPhantom()&&!bee.restingPose()&&!(bee.isGuardian()&&bee.guardianBeam()!=0)){pose.translate(0,6,0);pose.mulPose(Axis.ZP.rotationDegrees(bee.flightBank(partial)));pose.translate(0,-6,0);}
         double time=bee.level().getGameTime()+partial;
         double kick=Mth.lerp(partial,bee.previousRecoil,bee.recoil),phase=AircraftPose.phase(bee.isGuardian()?time:WorkshopPonder.wingTime(bee.level(),time));
         if(bee.isGuardian()){
@@ -72,6 +87,7 @@ public final class BeeRenderer extends EntityRenderer<MechanicalBee> {
             if(n.name.startsWith("rocket_right_"))payload=bee.rightPayloadKind();
             if(n.name.startsWith("rocket_left_")||bomb)payload=bee.payloadKind();
             if((bomb||rocket)&&payload==0)return;
+            if(bomb){var variant=BombVariants.at(payload);if(variant!=null&&variant.node()!=null)n=variant.node();}
         }
         if(n.name.equals("docking_gear"))return;
         if(n.name.equals("gun_recoil")&&bee.mode()==MechanicalBee.NONE)return;
@@ -94,7 +110,9 @@ public final class BeeRenderer extends EntityRenderer<MechanicalBee> {
         if(n.name.equals("wing_right"))rz-=AircraftPose.wingAngle(false,bee.restingPose(),phase,0);
         var folded=fold<=0?null:net.jucent.createbattlecreatures.assembly.DockingAnimation.folded(bee.isGuardian()?bee.guardianAssembly().model():bee.isPhantom()?(bee.mode()==MechanicalBee.ROCKET?"phantom_rocket":"phantom_bomber"):"mechanical_bee",n.name);
         if(folded!=null&&fold>0){rx=rx*(1-fold)+(n.rotation[0]+folded.x)*fold;ry=ry*(1-fold)+(n.rotation[1]+folded.y)*fold;rz=rz*(1-fold)+(n.rotation[2]+folded.z)*fold;}
-        if(rz!=0)pose.mulPose(Axis.ZP.rotationDegrees((float)rz));if(ry!=0)pose.mulPose(Axis.YP.rotationDegrees((float)ry));if(rx!=0)pose.mulPose(Axis.XP.rotationDegrees((float)rx));pose.translate(-o[0],-o[1],-o[2]);
+        if(rz!=0)pose.mulPose(Axis.ZP.rotationDegrees((float)rz));if(ry!=0)pose.mulPose(Axis.YP.rotationDegrees((float)ry));if(rx!=0)pose.mulPose(Axis.XP.rotationDegrees((float)rx));
+        if(bee.isPhantom()&&n.name.startsWith("root_")&&!bee.docking()&&!bee.restingPose())pose.mulPose(Axis.ZP.rotationDegrees(bee.flightBank(partial)));
+        pose.translate(-o[0],-o[1],-o[2]);
         if(n.from!=null)for(Face f:n.faces)quad(n,f,bee,assembly,pose,buffers,light,payload);
         for(Node child:n.children)draw(child,bee,assembly,pose,buffers,light,kick,phase,payload,fold,partial);pose.popPose();
     }
@@ -107,6 +125,7 @@ public final class BeeRenderer extends EntityRenderer<MechanicalBee> {
         switch(side){case "north"->{vertices=new float[][]{{x1,y1,z0},{x0,y1,z0},{x0,y0,z0},{x1,y0,z0}};nz=-1;}case "south"->{vertices=new float[][]{{x0,y1,z1},{x1,y1,z1},{x1,y0,z1},{x0,y0,z1}};nz=1;}case "east"->{vertices=new float[][]{{x1,y1,z1},{x1,y1,z0},{x1,y0,z0},{x1,y0,z1}};nx=1;}case "west"->{vertices=new float[][]{{x0,y1,z0},{x0,y1,z1},{x0,y0,z1},{x0,y0,z0}};nx=-1;}case "up"->{vertices=new float[][]{{x0,y1,z0},{x1,y1,z0},{x1,y1,z1},{x0,y1,z1}};ny=1;}case "down"->{vertices=new float[][]{{x0,y0,z1},{x1,y0,z1},{x1,y0,z0},{x0,y0,z0}};ny=-1;}default->throw new IllegalArgumentException("Unknown bee face "+side);}
         double[] raw=array(f,"uv",null);float width=f.getAsJsonArray("size").get(0).getAsFloat(),height=f.getAsJsonArray("size").get(1).getAsFloat();float[][] uv={{(float)raw[0]/width,(float)raw[1]/height},{(float)raw[2]/width,(float)raw[1]/height},{(float)raw[2]/width,(float)raw[3]/height},{(float)raw[0]/width,(float)raw[3]/height}};
         int turns=Math.floorMod(f.get("rotation").getAsInt()/90,4);float[][] rotated=new float[4][];for(int i=0;i<4;i++)rotated[i]=uv[(i+turns)%4];
+        MeshWinding.faceOutward(vertices,rotated);
         ResourceLocation brass=texture;
         String component=node.has("component")?node.get("component").getAsString():"";
         if(component.equals("armor")&&texture.equals(ResourceLocation.parse("create:textures/block/andesite_block.png")))brass=ResourceLocation.parse("create:textures/block/brass_block.png");
@@ -182,9 +201,11 @@ public final class BeeRenderer extends EntityRenderer<MechanicalBee> {
         }
         @Override public void render(net.jucent.createbattlecreatures.ordnance.AircraftProjectile projectile,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
             super.render(projectile,yaw,partial,pose,buffers,light);
-            Node node=projectile.kind()==net.jucent.createbattlecreatures.ordnance.AircraftAmmunition.AERIAL_BOMB?bomb:rocket;
+            var kind=projectile.kind();
+            var variant=kind.isBomb()?BombVariants.at(kind.ordinal()+1):null;
+            Node node=variant!=null?variant.node():kind.isBomb()?bomb:rocket;
             if(node==null)return;
-            double[] center=node==bomb?bombCenter:rocketCenter;
+            double[] center=variant!=null?variant.center():node==bomb?bombCenter:rocketCenter;
             pose.pushPose();
             var velocity=projectile.getDeltaMovement();
             if(velocity.lengthSqr()>.000001){

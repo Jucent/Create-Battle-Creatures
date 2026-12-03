@@ -16,17 +16,20 @@ public final class ScoutNavigation {
         default void remember(ScoutFlight.Point goal,List<ScoutFlight.Point> route,long now){}
         default void forget(){}
     }
-    public record Boundary(Space terrain,double centerX,double centerZ,double radius,ScoutPatrol.Area area) implements Space {
+    public record Boundary(Space terrain,double centerX,double centerZ,double radius,ScoutPatrol.Area area,ScoutPatrol.Pursuit pursuit) implements Space {
+        public Boundary(Space terrain,double centerX,double centerZ,double radius,ScoutPatrol.Area area){this(terrain,centerX,centerZ,radius,area,null);}
         public boolean claimSearch(ScoutNavigation requester,long now){return terrain.claimSearch(requester,now);}
         public double altitude(ScoutFlight.Point point){return terrain.altitude(point);}
         public ScoutFlight.Point atAltitude(ScoutFlight.Point point,double y){return terrain.atAltitude(point,y);}
         public boolean clear(ScoutFlight.Point from,ScoutFlight.Point to){
+            if(pursuit!=null)return pursuit.permits(from,to)&&terrain.clear(from,to);
 
             double limit=Math.max(radius,Math.hypot(from.x()-centerX,from.z()-centerZ));
             return Math.hypot(to.x()-centerX,to.z()-centerZ)<=limit+1e-6
                 &&(area==null||area.permits(from,to))&&terrain.clear(from,to);
         }
         public ScoutFlight.Point clamp(ScoutFlight.Point at){
+            if(pursuit!=null)return pursuit.clamp(at);
             double d=Math.hypot(at.x()-centerX,at.z()-centerZ);
             var p=d<=radius?at:new ScoutFlight.Point(centerX+(at.x()-centerX)*radius/d,at.y(),centerZ+(at.z()-centerZ)*radius/d);
             return area==null?p:area.clamp(p);

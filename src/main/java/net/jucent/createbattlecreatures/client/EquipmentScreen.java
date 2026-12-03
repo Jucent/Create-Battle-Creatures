@@ -117,7 +117,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<EquipmentMenu
             if(stack.isEmpty())continue;
             boolean valid;
             if(guardian)valid=stack.is(BionicTechMod.REDSTONE_ENERGY_CELL.get());
-            else if(racks>0){var ammo=AircraftAmmunition.from(stack);valid=ammo!=null&&(weapon==AircraftAssembly.BOMB)==(ammo==AircraftAmmunition.AERIAL_BOMB);}
+            else if(racks>0){var ammo=AircraftAmmunition.from(stack);valid=ammo!=null&&(weapon==AircraftAssembly.BOMB)==ammo.isBomb();}
             else valid=(!darts||stack.is(BionicTechMod.BEE_DART.get()))&&BeeAmmo.rule(stack)!=null;
             if(valid)amount+=stack.getCount();
         }

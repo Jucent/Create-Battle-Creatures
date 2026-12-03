@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "XBX",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "create:copper_sheet"
+    },
+    "X": {
+      "item": "minecraft:blaze_powder"
+    },
+    "B": {
+      "item": "create_battle_creatures:aerial_bomb"
+    }
+  },
+  "result": {
+    "id": "create_battle_creatures:incendiary_bomb",
+    "count": 1
+  }
+}

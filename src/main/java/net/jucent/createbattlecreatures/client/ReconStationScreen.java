@@ -62,6 +62,7 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
     private final List<com.simibubi.create.foundation.gui.widget.IconButton> controls=new ArrayList<>();
     private final List<com.simibubi.create.foundation.gui.widget.IconButton> scoutControls=new ArrayList<>();
     private final com.simibubi.create.foundation.gui.widget.IconButton[] policyButtons=new com.simibubi.create.foundation.gui.widget.IconButton[2];
+    private final com.simibubi.create.foundation.gui.widget.IconButton[] formationModes=new com.simibubi.create.foundation.gui.widget.IconButton[2];
     private String hover;
     private final List<SupportCatalog.Type> types = SupportCatalog.values();
 
@@ -151,6 +152,8 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
             control(47,97,com.simibubi.create.foundation.gui.AllIcons.I_REFRESH,tr("formation.auto"),()->{formation().putBoolean("AutomaticName",true);formation().putString("Name",state.getString("Address")+"_"+(selected+1));});
             var icons=new com.simibubi.create.foundation.gui.AllIcons[]{com.simibubi.create.foundation.gui.AllIcons.I_WHITELIST_OR,com.simibubi.create.foundation.gui.AllIcons.I_WHITELIST_AND};
             for(int i=0;i<2;i++){final int policy=i;policyButtons[i]=control(11+i*18,97,icons[i],tr(i==0?"policy.reinforce":"policy.complete"),()->send("FORM_POLICY",policy,"",0,0));}
+            formationModes[0]=control(70,97,com.simibubi.create.foundation.gui.AllIcons.I_CENTERED,()->send("FORM_PATROL",0,"",0,0),uiText("squad.port_requests"),uiText("squad.port_requests_hint"));
+            formationModes[1]=control(88,97,com.simibubi.create.foundation.gui.AllIcons.I_ATTACHED,()->send("FORM_PATROL",1,"",0,0),uiText("squad.follow_patrol"),uiText("squad.follow_patrol_hint"));
             atlasControl(145,66,145,66,true,tr("squad.add"),()->changeFormationCount(1));
             atlasControl(163,66,163,66,true,tr("squad.remove"),()->changeFormationCount(-1));
             control(185,97,com.simibubi.create.foundation.gui.AllIcons.I_CONFIRM,tr("squad.save_station"),()->finishFormation(true));
@@ -174,7 +177,7 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
         atlasButton(201,145,18,18,201,145,tr("save_close"),this::onClose);
         if(editing&&state.getBoolean("Sable")){
             var mode=new ReconStationButton(leftPos+98,topPos+145,patrolData(selected).getBoolean("Fixed")?com.simibubi.create.foundation.gui.AllIcons.I_CENTERED:com.simibubi.create.foundation.gui.AllIcons.I_ATTACHED);
-            mode.setToolTip(Component.literal(tr(patrolData(selected).getBoolean("Fixed")?"patrol.fixed":"patrol.escort")+"\n"+tr("patrol.switch_hint")));
+            CreateUiControls.setTooltip(mode,uiText(patrolData(selected).getBoolean("Fixed")?"patrol.fixed":"patrol.escort"),uiText("patrol.switch_hint"));
             mode.active=occupied(selected)&&patrolData(selected).hasUUID("EditToken");mode.withCallback(this::switchPatrolMode);controls.add(addRenderableWidget(mode));
         }
         if(editing){
@@ -187,7 +190,8 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
         syncControls();
     }
 
-    private static String tr(String key,Object...args){return Component.translatable("create_battle_creatures.ui."+key,args).getString();}
+    private static Component uiText(String key,Object...args){return Component.translatable("create_battle_creatures.ui."+key,args);}
+    private static String tr(String key,Object...args){return uiText(key,args).getString();}
     private void setAlarmEditor(boolean open){
         if(open&&!occupied(selected))return;
         if(!open&&!menu.getCarried().isEmpty()){
@@ -218,6 +222,9 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
     private com.simibubi.create.foundation.gui.widget.IconButton control(int x,int y,net.createmod.catnip.gui.element.ScreenElement icon,String title,Runnable action){
         var button=CreateUiControls.button(leftPos+x,topPos+y,icon,title,action);controls.add(addRenderableWidget(button));return button;
     }
+    private com.simibubi.create.foundation.gui.widget.IconButton control(int x,int y,net.createmod.catnip.gui.element.ScreenElement icon,Runnable action,Component... lines){
+        var button=CreateUiControls.button(leftPos+x,topPos+y,icon,action,lines);controls.add(addRenderableWidget(button));return button;
+    }
     private void atlasControl(int x,int y,int u,int v,boolean formation,String title,Runnable action){
         control(x,y,(g,gx,gy)->{if(formation)formationSprite(g,gx,gy,u+1,v+1,16,16);else sprite(g,gx,gy,u+1,v+1,16,16);},title,action);
     }
@@ -236,6 +243,7 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
             if(!formationView)return;
             var f=formation();
             if(action.equals("FORM_COUNT")){var entries=f.getList("Units",Tag.TAG_COMPOUND);CompoundTag existing=null;for(var raw:entries)if(((CompoundTag)raw).getString("Type").equals(text))existing=(CompoundTag)raw;int current=existing==null?0:existing.getInt("Count");int limit=Math.min(64,state.getCompound("Available").getInt(text));if(value>current&&value>limit)return;if(value<=0){if(existing!=null)entries.remove(existing);}else if(existing!=null)existing.putInt("Count",value);else if(entries.size()<18){var entry=new CompoundTag();entry.putString("Type",text);entry.putInt("Count",value);entries.add(entry);}f.put("Units",entries);}
+            if(action.equals("FORM_PATROL"))f.putBoolean("FollowPatrol",value!=0);
             if(action.equals("FORM_POLICY"))f.putBoolean("Incomplete",value==0);
             if(action.equals("FORM_NAME")){String name=text.strip();if(!name.isEmpty()&&name.length()<=32&&name.codePoints().noneMatch(Character::isISOControl)){f.putString("Name",name);f.putBoolean("AutomaticName",false);}}
             return;
@@ -269,9 +277,9 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
     private void switchPatrolMode(){
         var p=patrolData(selected);if(!p.hasUUID("EditToken"))return;
         if(!p.getBoolean("Fixed")&&!p.getBoolean("Anchored")){
-            var route=currentRoute();var converted=new ListTag();int count=route.isEmpty()?ScoutPatrol.STEPS:route.size();
-            for(int i=0;i<count;i++){
-                double x,z;if(route.isEmpty()){var v=ScoutPatrol.point(0,0,0,selected,i,state.getDouble("Vision"),state.getDouble("Radius"));x=v.x();z=v.z();}else{x=route.getCompound(i).getInt("X");z=route.getCompound(i).getInt("Z");}
+            var route=currentRoute();var converted=new ListTag();
+            for(int i=0;i<route.size();i++){
+                double x=route.getCompound(i).getInt("X"),z=route.getCompound(i).getInt("Z");
                 var w=routeWorld(selected,x,z);int ix=(int)Math.round(w[0]-p.getDouble("FixedX")),iz=(int)Math.round(w[1]-p.getDouble("FixedZ"));double limit=state.getDouble("Radius");
                 if(Math.hypot(ix,iz)>limit){double length=Math.hypot(ix,iz);ix=(int)(ix*limit/length);iz=(int)(iz*limit/length);}
                 var point=new CompoundTag();point.putInt("X",ix);point.putInt("Z",iz);converted.add(point);
@@ -521,9 +529,9 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
             var data=state.getList("Scouts",Tag.TAG_COMPOUND).getCompound(slot);if(data.getString("Stage").equals("EMPTY"))continue;
             var p=patrolData(slot);var route=p.getList(p.getBoolean("Fixed")?"FixedRoute":"EscortRoute",Tag.TAG_COMPOUND);
             int color=ROUTE_COLORS[slot];if(slot!=selected)color=0xff000000|((color&0xfefefe)>>>1);
-            int count=route.isEmpty()?ScoutPatrol.STEPS:route.size(),firstX=0,firstZ=0,lastX=0,lastZ=0;
+            int count=route.size(),firstX=0,firstZ=0,lastX=0,lastZ=0;
             for(int i=0;i<count;i++){
-                double wx,wz;if(route.isEmpty()){var point=ScoutPatrol.point(0,0,0,slot,i,state.getDouble("Vision"),radius);wx=point.x();wz=point.z();}else{wx=route.getCompound(i).getInt("X");wz=route.getCompound(i).getInt("Z");}
+                double wx=route.getCompound(i).getInt("X"),wz=route.getCompound(i).getInt("Z");
                 var w=routeWorld(slot,wx,wz);int px=mapPixelX(w[0]),pz=mapPixelZ(w[1]);if(i==0){firstX=px;firstZ=pz;}else line(g,lastX,lastZ,px,pz,color);
                 g.fill(px-1,pz-1,px+2,pz+2,color);if(editing&&slot==selected)text(g,Integer.toString(i+1),px+3,pz-5,color);lastX=px;lastZ=pz;
             }
@@ -582,6 +590,9 @@ public final class ReconStationScreen extends AbstractContainerScreen<ReconStati
         var entries=formationEntries();for(int i=0;i<entries.size();i++){var entry=entries.get(i);int sx=25+i%9*18,sy=24+i/9*18;String type=entry.getString("Type");var item=typeItem(type);g.renderItem(item,sx,sy);g.renderItemDecorations(font,item,sx,sy,Integer.toString(entry.getInt("Count")));if(formationCell(x,y)==i)hover=item.getHoverName().getString()+(" · "+Component.translatable("create_battle_creatures.ui.squad.count_hint").getString())+formationStatus(type,entry.getInt("Count"));}
         if(!availableTypes.isEmpty()){var type=availableTypes.get(support.getState());var item=typeItem(type.id());g.renderItem(item,30,67);g.renderItemDecorations(font,item,30,67,Integer.toString(state.getCompound("Available").getInt(type.id())));text(g,font.plainSubstrByWidth(Component.translatable(type.translation()).getString(),74),59,71,0xff404040);}
         int policy=formation().getBoolean("Incomplete")?0:1;for(int i=0;i<2;i++)policyButtons[i].green=i==policy;
+        boolean follow=formation().getBoolean("FollowPatrol");
+        formationModes[0].green=!follow;formationModes[1].green=follow;
+        text(g,font.plainSubstrByWidth(tr(follow?"squad.follow_patrol":"squad.port_requests"),74),109,102,LABEL_COLOR);
         g.pose().popPose();
     }
     private String formationStatus(String type,int wanted){

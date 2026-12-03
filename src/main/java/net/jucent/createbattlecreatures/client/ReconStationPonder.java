@@ -97,8 +97,10 @@ final class ReconStationPonder implements PonderPlugin {
         scene.overlay().chaseBoundingBoxOutline(PonderPalette.RED, "recon_target",
             new AABB(target.add(-.37, 0, -.37), target.add(.37, 1.98, .37)), 90);
         scene.overlay().showText(90).attachKeyFrame().colored(PonderPalette.RED).pointAt(target.add(0, 1.2, 0))
-            .text("Patrolling bats mark hostiles they can see. The station uses those contacts to request support.");
+            .text("Bats use sonar to mark hostiles inside their patrol area. Leaves and fluids let echoes through; solid blocks can stop them.");
         scene.idle(95);
+        scene.overlay().showText(140).attachKeyFrame().pointAt(STATION.getCenter())
+            .text("In the bat’s squad editor, choose Follow Patrol to keep combat aircraft with the bat between contacts. Port Requests launches them only when needed.");scene.idle(145);
         EquipmentPonder.finish(scene);
     }
 

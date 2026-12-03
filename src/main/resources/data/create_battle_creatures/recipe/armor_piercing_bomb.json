@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " M ",
+    "XBX",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "create:iron_sheet"
+    },
+    "X": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "create_battle_creatures:aerial_bomb"
+    }
+  },
+  "result": {
+    "id": "create_battle_creatures:armor_piercing_bomb",
+    "count": 1
+  }
+}

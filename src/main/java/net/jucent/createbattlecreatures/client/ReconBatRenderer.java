@@ -53,6 +53,7 @@ public final class ReconBatRenderer extends EntityRenderer<ReconBat> {
         switch(side){case "north"->{vertices=new float[][]{{x1,y1,z0},{x0,y1,z0},{x0,y0,z0},{x1,y0,z0}};nz=-1;}case "south"->{vertices=new float[][]{{x0,y1,z1},{x1,y1,z1},{x1,y0,z1},{x0,y0,z1}};nz=1;}case "east"->{vertices=new float[][]{{x1,y1,z1},{x1,y1,z0},{x1,y0,z0},{x1,y0,z1}};nx=1;}case "west"->{vertices=new float[][]{{x0,y1,z0},{x0,y1,z1},{x0,y0,z1},{x0,y0,z0}};nx=-1;}case "up"->{vertices=new float[][]{{x0,y1,z0},{x1,y1,z0},{x1,y1,z1},{x0,y1,z1}};ny=1;}case "down"->{vertices=new float[][]{{x0,y0,z1},{x1,y0,z1},{x1,y0,z0},{x0,y0,z0}};ny=-1;}default->throw new IllegalArgumentException("Unknown bee face "+side);}
         double[] raw=array(f,"uv",null);float width=f.getAsJsonArray("size").get(0).getAsFloat(),height=f.getAsJsonArray("size").get(1).getAsFloat();float[][] uv={{(float)raw[0]/width,(float)raw[1]/height},{(float)raw[2]/width,(float)raw[1]/height},{(float)raw[2]/width,(float)raw[3]/height},{(float)raw[0]/width,(float)raw[3]/height}};
         int turns=Math.floorMod(f.get("rotation").getAsInt()/90,4);float[][] rotated=new float[4][];for(int i=0;i<4;i++)rotated[i]=uv[(i+turns)%4];
+        MeshWinding.faceOutward(vertices,rotated);
         return new Face(RenderType.entityCutoutNoCull(texture),RenderType.entityCutoutNoCull(item),vertices,rotated,nx,ny,nz);
     }
     private static void quad(Node n,Face f,ReconBat bee,PoseStack pose,MultiBufferSource buffers,int light){

@@ -28,6 +28,11 @@ final class EquipmentPonder {
             .addStoryBoard("supply_ports", EquipmentPonder::supply);
         helper.forComponents(BionicTechMod.BEE_PORT.getId(), BionicTechMod.FLUID_BEE_PORT.getId())
             .addStoryBoard("port_refill", WorkshopPonder::refill);
+        helper.forComponents(BionicTechMod.BEE_PORT.getId(), BionicTechMod.FLUID_BEE_PORT.getId(),
+                BionicTechMod.RECON_STATION.getId(), BionicTechMod.COMMANDER.getId())
+            .addStoryBoard("supply_ports", EquipmentPonder::rebindSupplyPort);
+        helper.forComponents(BionicTechMod.RECON_STATION.getId(), BionicTechMod.BEE_PORT.getId(), BionicTechMod.FLUID_BEE_PORT.getId())
+            .addStoryBoard("supply_ports", EquipmentPonder::recoverReconNetwork);
         helper.addStoryBoard(BionicTechMod.FIELD_TOOLBOX.getId(), "field_toolbox", EquipmentPonder::toolbox);
         helper.addStoryBoard(BionicTechMod.SHULKER_TURRET.getId(), "shulker_emplacement", EquipmentPonder::turret);
         helper.addStoryBoard(BionicTechMod.SHULKER_TURRET.getId(), "shulker_emplacement", WorkshopPonder::turretNetwork);
@@ -79,6 +84,47 @@ final class EquipmentPonder {
         scene.overlay().showOutline(PonderPalette.INPUT,"port_supplies",util.select().position(items),95);
         scene.overlay().showOutline(PonderPalette.OUTPUT,"port_fluid",util.select().position(fluids),95);
         tip(scene,fluids,95,"Item ports reload ammunition and cells. Fluid ports refill sprayer bees.");
+        finish(scene);
+    }
+
+    private static void rebindSupplyPort(SceneBuilder scene, SceneBuildingUtil util) {
+        var station = new BlockPos(2, 1, 2);
+        var port = new BlockPos(2, 1, 4);
+        var commander = new ItemStack(BionicTechMod.COMMANDER.get());
+        plate(scene, "supply_port_rebind", "Rebinding a Supply Port");
+        scene.world().modifyBlockEntity(port, BeePortEntity.class, supply -> supply.displayDocked = 1);
+        reveal(scene, util, port);
+        reveal(scene, util, station);
+
+        scene.overlay().showControls(station.getCenter(), Pointing.DOWN, 45).rightClick().withItem(commander);
+        tip(scene, station, 85, "Right-click the new Recon Station with the Commander to copy its network.");
+        scene.overlay().showControls(port.getCenter(), Pointing.DOWN, 55).whileSneaking().rightClick().withItem(commander);
+        tip(scene, port, 95, "With the same Commander, sneak and right-click the placed supply port to rebind it.");
+        scene.effects().indicateSuccess(port);
+        tip(scene, port, 95, "Docked machines and supplies stay in the port. Repeat for each port you want to move to this network.");
+        finish(scene);
+    }
+
+    private static void recoverReconNetwork(SceneBuilder scene, SceneBuildingUtil util) {
+        var station = new BlockPos(2, 1, 2);
+        var items = new BlockPos(2, 1, 4);
+        var fluids = new BlockPos(4, 1, 4);
+        var replacement = new ItemStack(BionicTechMod.RECON_STATION_ITEM.get());
+        plate(scene, "recon_network_recovery", "Replacing a Recon Station");
+        reveal(scene, util, station);
+        reveal(scene, util, items);
+        reveal(scene, util, fluids);
+        scene.world().hideSection(util.select().position(station), Direction.UP);
+        tip(scene, items, 95, "Once the old Recon Station has been removed, its supply ports keep the network.");
+        scene.overlay().showControls(items.getCenter(), Pointing.DOWN, 55).rightClick().withItem(replacement);
+        tip(scene, items, 100, "Hold a new Recon Station and right-click any linked supply port to copy the network.");
+        scene.overlay().showControls(station.getCenter(), Pointing.DOWN, 45).rightClick().withItem(replacement);
+        reveal(scene, util, station);
+        scene.effects().indicateSuccess(items);
+        scene.effects().indicateSuccess(fluids);
+        tip(scene, station, 105, "Place the station in the same dimension to reconnect every port in that network.");
+        scene.overlay().showControls(station.getCenter(), Pointing.DOWN, 45).rightClick().withItem(new ItemStack(BionicTechMod.RECON_BAT_ITEM.get()));
+        tip(scene, station, 95, "Put the original bats back in to keep their patrol routes and requested squads.");
         finish(scene);
     }
 
